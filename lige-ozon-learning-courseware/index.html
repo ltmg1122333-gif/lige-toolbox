@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>跨境长安李哥 · Ozon（俄罗斯）选品定价学习课件</title>
+<style>
+:root{
+  --black:#0a0a0a; --panel:#ffffff; --panel2:#ffffff; --line:#e7e7e7;
+  --orange:#ff7a00; --orange2:#ffa040; --orange-dark:#c65300;
+  --text:#141414; --muted:#5c5c5c;
+  --yellow:#ffcc00; --cyan:#00ccff; --red:#d92d20; --green:#12805c;
+  --lav:#ccccff; --peach:#ffcc99;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#ffffff;color:var(--text);
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  font-size:18px;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select{font:inherit;min-height:44px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+/* ===== layout ===== */
+.wrap{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+.wrap>*{min-width:0}
+nav.side{position:sticky;top:0;height:100vh;overflow-y:auto;padding:26px 18px;border-right:4px solid var(--orange);
+  background:linear-gradient(180deg,#161616,#0a0a0a);color:#f5f2ec;display:flex;flex-direction:column;gap:6px;scrollbar-width:thin}
+.brand{padding:4px 2px 16px;margin-bottom:10px;border-bottom:1px solid #333}
+.brand .en{font-size:12px;font-weight:800;letter-spacing:.32em;color:var(--orange);white-space:nowrap}
+.brand .rule{display:flex;align-items:center;gap:8px;margin:10px 0}
+.brand .rule i{display:block;height:3px;background:var(--orange);flex:1}
+.brand .rule i:last-child{background:#3a3a3a;flex:2.2}
+.brand .rule span{width:9px;height:9px;background:var(--orange);transform:rotate(45deg);flex:none}
+.brand .name{font-size:30px;font-weight:900;letter-spacing:.02em;color:#fff;line-height:1.12;white-space:nowrap}
+.brand .name b{color:var(--orange)}
+.brand .sub{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-top:9px;color:#cfc4b2;font-size:13px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.brand .sub em{font-style:normal;color:#8f8574;font-size:9px;letter-spacing:.02em}
+.gsearch{width:100%;background:#1e1e1e;border:1.5px solid #3a3a3a;border-radius:12px;color:#fff;
+  padding:10px 14px;font-size:16px;margin:2px 0 8px}
+.gsearch::placeholder{color:#9a8f7d}
+.gsearch:focus{border-color:var(--orange);outline:none}
+#gResults{display:flex;flex-direction:column;gap:4px}
+#gResults:empty{display:none}
+#gResults button{background:#262626;color:#f5f2ec;border:1px solid #3a3a3a;border-radius:10px;
+  text-align:left;padding:9px 12px;font-size:15px;line-height:1.4;min-height:44px}
+#gResults button:hover{border-color:var(--orange)}
+#gResults button b{color:var(--orange)}
+#gResults .none{color:#9a8f7d;font-size:15px;padding:6px 2px}
+nav.side a{color:#f5f2ec;text-decoration:none;padding:12px 14px;border-radius:12px;font-size:19px;font-weight:700;
+  display:flex;gap:10px;align-items:center;border:1px solid transparent;transition:.2s}
+nav.side a .no{color:var(--orange);font-size:14px;font-weight:900}
+nav.side a:hover{background:#262626}
+nav.side a.on{background:var(--orange);color:#141414}
+nav.side a.on .no{color:#141414}
+.side .foot{margin-top:auto;color:#b8aa98;font-size:14px;line-height:1.6}
+main{background:#ffffff;padding:0 clamp(18px,4vw,56px) 90px;max-width:1240px;width:100%;margin:0 auto;min-width:0}
+section{padding:64px 0 10px;scroll-margin-top:10px}
+.kicker{display:inline-block;background:var(--orange);color:#141414;font-weight:900;letter-spacing:.18em;font-size:15px;padding:5px 16px;border-radius:999px}
+h1{font-size:clamp(44px,7vw,84px);line-height:1.08;margin:14px 0;font-weight:900}
+h1 .o{color:#f56a00}
+h2{font-size:clamp(34px,4.6vw,54px);margin:8px 0 10px;font-weight:900;line-height:1.15}
+.lead{color:var(--muted);font-size:clamp(18px,2vw,22px);max-width:46em;margin:0 0 26px}
+.lead b{color:var(--orange-dark)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+
+/* ===== cover ===== */
+.cover{padding-top:56px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:34px 0}
+.stat{background:linear-gradient(135deg,var(--orange),#ff9a2e);border-radius:18px;padding:20px}
+.stat .n{font-size:46px;font-weight:900;color:#141414;line-height:1;font-variant-numeric:tabular-nums}
+.stat .t{color:#3d2200;font-weight:700;margin-top:8px;font-size:16px}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:10px 0 6px}
+.step{flex:1 1 140px;background:#fff;border:2px solid #e7e7e7;border-radius:16px;padding:16px;position:relative;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.step .sn{font-size:13px;color:var(--orange-dark);font-weight:900;letter-spacing:.2em}
+.step .st{font-size:24px;font-weight:900;margin:4px 0}
+.step .sd{color:var(--muted);font-size:15px}
+.step::after{content:"›";position:absolute;right:-14px;top:38%;font-size:28px;color:var(--orange);z-index:1}
+.step:last-child::after{display:none}
+
+/* ===== controls ===== */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+.chipbtn{background:#fff;color:var(--text);border:2px solid #e0e0e0;border-radius:999px;
+  padding:10px 20px;font-weight:800;font-size:17px;transition:.15s}
+.chipbtn:hover{border-color:var(--orange);background:#f7f7f7}
+.chipbtn.on{background:var(--orange);color:#141414;border-color:var(--orange)}
+.search{background:#fff;border:2px solid #e0e0e0;border-radius:999px;color:var(--text);
+  padding:10px 20px;font-size:17px;min-width:min(320px,100%)}
+.search::placeholder{color:var(--muted)}
+
+/* ===== legend ===== */
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:22px 0}
+.leg{border-radius:18px;padding:20px;color:#141414}
+.leg .lt{font-size:26px;font-weight:900}
+.leg .ld{font-size:16px;margin-top:4px}
+.leg.y{background:var(--yellow)}
+.leg.n{background:#fff;color:var(--text);border:2px solid #e5e5e5}
+.leg.n .sw{display:inline-block;width:20px;height:20px;border-radius:6px;vertical-align:-3px;margin-right:6px;border:1px solid #cccccc}
+.note{border:2px solid #ffb066;background:var(--panel2);border-radius:16px;padding:18px 22px;font-size:18px;margin:18px 0}
+.note b{color:var(--orange-dark)}
+
+/* ===== selection ===== */
+.cat{margin:30px 0}
+.cathead{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;margin-bottom:12px}
+.cathead .cn{font-size:32px;font-weight:900}
+.cathead .cc{color:var(--muted);font-size:16px}
+.cathead .cc b{color:#8a6100}
+.sub{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.subname{font-weight:900;font-size:19px;padding:8px 12px;border-radius:10px;color:#141414;text-align:center}
+.items{display:flex;flex-wrap:wrap;gap:8px}
+.it{padding:8px 14px;border-radius:999px;font-size:17px;font-weight:700;color:#141414;border:1.5px solid transparent}
+.it.y{background:var(--yellow)}
+.it.c{background:var(--cyan)}
+.it.w{background:#fff;border-color:#dddddd}
+.it.none{background:#f5f5f5;color:#666666;border:1.5px solid #e0e0e0;font-weight:600}
+.empty{color:var(--muted);padding:30px 0;font-size:19px}
+
+/* ===== banned / commission ===== */
+.bangrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.ban{background:#fff;border:1px solid var(--line);border-left:6px solid var(--red);border-radius:14px;padding:14px 18px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.ban .bz{font-size:21px;font-weight:900}
+.ban .be{color:var(--muted);font-size:15px;word-break:break-word}
+.comrow{display:grid;grid-template-columns:minmax(180px,1.2fr) 2fr 90px;gap:16px;align-items:center;
+  padding:11px 14px;border-radius:12px;width:100%;background:transparent;border:1px solid transparent;color:var(--text);text-align:left}
+.comrow:hover{background:#f7f7f7;border-color:#e7e7e7}
+.comrow .cn2{font-size:19px;font-weight:700}
+.track{height:16px;background:#eeeeee;border-radius:999px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,var(--orange),var(--orange2));border-radius:999px;width:0;transition:width .9s ease}
+.comrow .cv{font-size:22px;font-weight:900;color:var(--orange-dark);text-align:right;font-variant-numeric:tabular-nums}
+
+/* ===== calculators ===== */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 3px 14px rgba(0,0,0,.07)}
+.card h3{margin:0 0 16px;font-size:24px;color:var(--orange-dark)}
+.frow{display:grid;grid-template-columns:1fr 170px;gap:14px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.frow:first-of-type{border-top:none}
+.frow label{font-size:18px;font-weight:700}
+.frow label small{display:block;color:var(--muted);font-weight:500;font-size:14px}
+.frow input,.frow select{background:#ffffff;border:2px solid #e0e0e0;border-radius:12px;color:var(--text);
+  padding:10px 14px;font-size:21px;font-weight:800;text-align:right;width:100%;font-variant-numeric:tabular-nums}
+.frow input:focus,.frow select:focus{border-color:var(--orange);background:#fff;outline:none}
+.out{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
+.out:first-of-type{border-top:none}
+.out .ol{color:var(--muted);font-size:17px;font-weight:700}
+.out .ov{font-size:30px;font-weight:900;font-variant-numeric:tabular-nums;text-align:right}
+.out .ov small{font-size:16px;color:var(--muted);font-weight:700}
+.out.big .ov{font-size:44px;color:#e65c00}
+.ov.bad{color:var(--red)!important}
+.ov.good{color:var(--green)!important}
+.verdict{border-radius:16px;padding:18px 22px;font-size:21px;font-weight:900;margin-top:16px;line-height:1.45}
+.verdict.bad{background:#fdecea;border:2px solid var(--red);color:#8f1d14}
+.verdict.good{background:#e6f6ee;border:2px solid var(--green);color:#0b5c40}
+.formula{background:var(--panel2);border:2px dashed #ff9a2e;border-radius:14px;padding:16px 20px;font-size:18px;margin:16px 0;line-height:1.9}
+.formula b{color:var(--orange-dark)}
+
+/* logistics */
+.chan{display:grid;grid-template-columns:1fr auto;gap:8px 18px;padding:16px 20px;border:1px solid var(--line);
+  border-radius:16px;margin-bottom:12px;background:#fff;transition:.25s}
+.chan .ct{font-size:22px;font-weight:900}
+.chan .cm{color:var(--muted);font-size:15px}
+.chan .cp{font-size:32px;font-weight:900;color:var(--orange-dark);font-variant-numeric:tabular-nums;text-align:right}
+.chan .cp small{font-size:15px;color:var(--muted)}
+.chan.off{opacity:.42}
+.chan.off .cp{color:var(--muted);font-size:17px;font-weight:700}
+.chan.best{border-color:var(--orange);background:var(--panel2);box-shadow:0 0 0 1px var(--orange)}
+.tag{display:inline-block;background:var(--orange);color:#141414;font-size:13px;font-weight:900;
+  border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:3px}
+.warnlist{margin:14px 0;padding:0;list-style:none}
+.warnlist li{padding:12px 18px;border:2px solid #ffb066;background:var(--panel2);border-radius:14px;margin-bottom:10px;font-size:18px}
+.warnlist li b{color:var(--orange-dark)}
+
+/* ledger */
+.ledwrap{overflow-x:auto;max-width:100%}
+table.led{border-collapse:collapse;width:100%;min-width:760px;font-size:17px}
+table.led th,table.led td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+table.led th{color:#555555;background:#ffffff;font-size:15px}
+table.led td:first-child,table.led th:first-child{text-align:left;font-weight:800}
+.del{background:#fff;border:1px solid #dddddd;color:var(--muted);border-radius:10px;padding:4px 12px;min-height:36px}
+.addbtn{background:var(--orange);color:#141414;border:none;border-radius:999px;padding:12px 28px;font-weight:900;font-size:18px}
+/* ===== knowledge chapters ===== */
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:20px 0}
+.kcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 3px 14px rgba(0,0,0,.06)}
+.kcard h3{margin:0 0 10px;font-size:24px;color:var(--orange-dark)}
+.kcard p{margin:8px 0;font-size:17px}
+.kcard ul,.kcard ol{margin:8px 0;padding-left:22px;font-size:17px}
+.kcard li{margin:6px 0}
+.red{color:var(--red);font-weight:900}
+.hl{animation:hlflash 2.2s ease}
+@keyframes hlflash{0%,60%{background:#fff0df;box-shadow:0 0 0 3px var(--orange)}100%{background:transparent;box-shadow:none}}
+.linkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:14px 0 26px}
+.linkgrid a{display:block;background:#fff;border:1.5px solid #e5e5e5;border-radius:14px;padding:13px 16px;
+  color:var(--text);text-decoration:none;font-weight:800;font-size:17px;overflow-wrap:anywhere}
+.linkgrid a small{display:block;color:var(--orange-dark);font-weight:600;font-size:14px;margin-top:3px}
+.linkgrid a:hover{border-color:var(--orange);background:#fffaf4}
+h3.subh{font-size:28px;font-weight:900;margin:34px 0 6px}
+footer{background:linear-gradient(135deg,var(--orange),#ff9a2e);border-radius:20px;margin-top:70px;padding:32px;color:#3d2200;font-weight:600;font-size:17px}
+footer .fb{color:#141414;font-weight:900;font-size:24px}
+footer .fb b{color:#fff}
+
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr}
+  nav.side{position:sticky;top:0;height:auto;z-index:20;padding:14px 16px 10px;border-right:none;border-bottom:4px solid var(--orange)}
+  .brand{padding-bottom:10px;margin-bottom:4px}
+  .brand .name{font-size:27px}
+  .brand .sub{display:none}
+  nav.side .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  nav.side a{padding:9px 13px;font-size:16px}
+  .side .foot{display:none}
+  .calc{grid-template-columns:1fr}
+  .sub{grid-template-columns:1fr;gap:8px}
+  .subname{text-align:left}
+  .comrow{grid-template-columns:1fr 76px}
+  .comrow .track{display:none}
+  section{padding-top:44px}
+  table.led{min-width:0;font-size:15px}
+  table.led th:nth-child(4),table.led td:nth-child(4),
+  table.led th:nth-child(5),table.led td:nth-child(5),
+  table.led th:nth-child(6),table.led td:nth-child(6){display:none}
+  .step::after{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .fill{transition:none}
+}
+</style>
+<style id="lige-reskin">
+:root{--lige-black:#0a0a0a;--lige-orange:#ff7a00;--lige-orange2:#ffa940}
+html{scroll-behavior:smooth}
+body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif!important}
+#lige-banner{position:sticky;top:0;z-index:99990;background:linear-gradient(100deg,#050505 55%,#1a1208 80%,#3a1e00);color:#fff;padding:18px 28px 16px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.35);border-bottom:3px solid var(--lige-orange)}
+#lige-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,122,0,.22) 48%,transparent 62%);transform:translateX(-120%);animation:lige-shine 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes lige-shine{0%,55%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
+#lige-banner .lige-en{color:var(--lige-orange);letter-spacing:.42em;font-size:11px;font-weight:700;animation:lige-in .7s ease both}
+#lige-banner .lige-brand{font-size:clamp(26px,4vw,40px);font-weight:900;line-height:1.15;margin:4px 0 2px;animation:lige-in .8s .08s ease both}
+#lige-banner .lige-brand b{color:var(--lige-orange)}
+#lige-banner .lige-sub{color:#d8d8d8;font-size:14px;letter-spacing:.18em;animation:lige-in .8s .16s ease both}
+#lige-banner .lige-line{display:flex;align-items:center;gap:10px;margin-top:10px}
+#lige-banner .lige-line i{display:block;height:3px;background:var(--lige-orange);width:72px;border-radius:2px;animation:lige-grow 1s .2s ease both;transform-origin:left}
+#lige-banner .lige-line s{display:block;height:1px;background:#555;flex:1;text-decoration:none}
+#lige-banner .lige-line em{width:9px;height:9px;background:var(--lige-orange);transform:rotate(45deg);flex:none}
+@keyframes lige-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes lige-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+a{color:#e65100}
+button,.btn,input[type=button],input[type=submit]{border-radius:10px!important;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+button:hover,.btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 8px 20px rgba(255,122,0,.35)}
+input,select,textarea{border-radius:10px!important}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(255,122,0,.55)!important;outline-offset:1px}
+table{border-collapse:separate;border-spacing:0}
+th{background:#111!important;color:#fff!important}
+tr{transition:background .15s ease}
+[class*=card],[class*=panel],[class*=box]{border-radius:16px}
+.lige-reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.lige-reveal.lige-on{opacity:1;transform:none}
+#lige-footer{background:var(--lige-black);color:#eee;text-align:center;padding:26px 20px;border-top:3px solid var(--lige-orange);letter-spacing:.12em}
+#lige-footer b{color:var(--lige-orange)}
+@media(max-width:640px){#lige-banner{padding:14px 16px 12px}#lige-banner .lige-en{letter-spacing:.24em}}
+</style>
+<style id="lige-polish-20261210">
+
+/* 11 按 09 抬头标准对齐 + 黑橙白美化；原表黄/青等颜色标注保留不动 */
+body{background:#f6f4f1;font-size:17px;line-height:1.65}
+.wrap{grid-template-columns:248px minmax(0,1fr)}
+nav.side{top:var(--lige-banner-h,140px);height:calc(100vh - var(--lige-banner-h,140px));
+padding:20px 16px;border-right:3px solid var(--orange);background:linear-gradient(180deg,#161616,#0a0a0a);color:#f2f2f2}
+nav.side .brand{display:none}
+.gsearch{background:#171717;border:1.5px solid #383838;border-radius:11px;color:#fff}
+.gsearch::placeholder{color:#9a9a9a}
+.gsearch:focus{border-color:var(--orange)}
+#gResults button{background:#1e1e1e;color:#f2f2f2;border-color:#383838;border-radius:10px}
+#gResults .none{color:#9a9a9a}
+nav.side a{color:#e8e8e8;padding:11px 12px;border-radius:10px;font-size:17px}
+nav.side a:hover{background:#222;color:#fff}
+nav.side a.on{background:var(--orange);color:#141414;font-weight:900}
+nav.side button:hover{transform:none;box-shadow:none;filter:none}
+.side .foot{color:#9a9a9a}
+main{background:#fff;padding:0 clamp(20px,3.5vw,48px) 84px;max-width:1180px}
+section{padding:46px 0 8px;scroll-margin-top:calc(var(--lige-banner-h,140px) + 14px)}
+section+section{border-top:1px solid #eee7db}
+.cover{padding-top:36px;border-top:none}
+.kicker{background:var(--orange);color:#141414;font-size:14px;padding:5px 16px}
+h1{font-size:clamp(38px,5.2vw,62px);line-height:1.12;letter-spacing:.01em}
+h2{font-size:clamp(30px,3.8vw,44px);line-height:1.18;letter-spacing:.01em}
+.lead{color:#555;font-size:18.5px;line-height:1.75}
+.lead b{color:#c65300}
+.stat{border-radius:16px;box-shadow:0 10px 26px rgba(255,122,0,.22)}
+.step,.card,.kcard,.ban,.linkgrid a,.chan{border-radius:16px;border-color:#e8e0d2;box-shadow:0 6px 20px rgba(20,20,20,.05)}
+.step .sn{color:#c65300}.step .sd{color:#666}
+.chipbtn{border-color:#ddd5c8;border-radius:999px}
+.chipbtn:hover{border-color:var(--orange);background:#fff8f1}
+.chipbtn.on{background:var(--orange);color:#141414;border-color:var(--orange);font-weight:900}
+.search{border-color:#ddd5c8;border-radius:999px}
+.note,.warnlist li{border-color:#f2c79b;background:#fff8f1;border-radius:14px}
+.note b,.warnlist li b{color:#c65300}
+.cathead .cn{font-size:29px}
+.comrow{border-radius:12px}
+.comrow:hover{background:#fff8f1;border-color:#f0e2cf}
+.track{background:#f0ece4}
+.comrow .cv{color:#c65300}
+.card h3,.kcard h3{color:#141414;border-left:5px solid var(--orange);padding-left:12px;line-height:1.35}
+.frow{border-top-color:#f0ece4}
+.frow input,.frow select{border-color:#ddd5c8;border-radius:11px}
+.frow input:focus,.frow select:focus{border-color:var(--orange);background:#fffdfa}
+.out{border-top-color:#f0ece4}
+.formula{border-color:#ffa940;background:#fff8f1;border-radius:14px}
+.formula b{color:#c65300}
+.chan.best{border-color:var(--orange);background:#fff8f1;box-shadow:0 0 0 1px var(--orange)}
+.chan .cp{color:#c65300}
+.tag{background:var(--orange);color:#141414}
+table.led th{background:#111;color:#fff;padding:13px 10px}
+table.led td{border-bottom-color:#f0ece4}
+table.led tbody tr:nth-child(even){background:#fffaf4}
+.del{border-radius:10px;border-color:#ddd5c8}
+.addbtn{background:var(--orange);color:#141414;border-radius:999px}
+.linkgrid a{color:#141414}
+.linkgrid a small{color:#c65300}
+.linkgrid a:hover{border-color:var(--orange);background:#fff8f1}
+h3.subh{font-size:26px}
+main footer{background:#0a0a0a;color:#e8e8e8;border-top:3px solid var(--orange);border-radius:18px;padding:30px 32px}
+main footer .fb{color:#fff}
+main footer .fb b{color:var(--orange)}
+@media(max-width:900px){
+.wrap{grid-template-columns:1fr}
+nav.side{top:var(--lige-banner-h,140px);height:auto;padding:12px 14px 10px;border-right:none;border-bottom:3px solid var(--orange);z-index:30}
+nav.side .links{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin-top:8px;padding-bottom:4px;scrollbar-width:none}
+nav.side a{white-space:nowrap;padding:8px 11px;font-size:15px}
+main{padding:0 16px 64px}
+.cover{padding-top:28px}
+section{padding-top:38px}
+h1{font-size:36px}h2{font-size:29px}.lead{font-size:17px}
+}
+
+</style>
+</head>
+<body><header id="lige-banner"><div class="lige-en">OZON · RUSSIA · CROSS-BORDER</div><div class="lige-brand">跨境长安<b>李哥</b></div><div class="lige-sub">Ozon 选品定价学习课件 · 选品 · 定价 · 物流</div><div class="lige-line"><i></i><em></em><s></s></div></header>
+<div class="wrap">
+<nav class="side" aria-label="章节导航">
+  <div class="brand">
+    <div class="en">OZON · RUSSIA</div>
+    <div class="rule"><i></i><span></span><i></i></div>
+    <div class="name">跨境长安<b>李哥</b></div>
+    <div class="sub"><span>选品·定价·物流</span><em>CROSS-BORDER</em></div>
+  </div>
+  <input class="gsearch" id="gSearch" type="search" placeholder="搜学习课件：提现 / 关税 / 节日…" aria-label="搜学习课件">
+  <div id="gResults" aria-live="polite"></div>
+  <div class="links">
+    <a href="#cover"><span class="no">00</span>总览</a>
+    <a href="#select"><span class="no">01</span>选品表</a>
+    <a href="#banned"><span class="no">02</span>禁售清单</a>
+    <a href="#commission"><span class="no">03</span>佣金表</a>
+    <a href="#logistics"><span class="no">04</span>物流运费</a>
+    <a href="#pricing"><span class="no">05</span>定价核算</a>
+    <a href="#ledger"><span class="no">06</span>订单台账</a>
+    <a href="#platform"><span class="no">07</span>平台与开店</a>
+    <a href="#register"><span class="no">08</span>注册流程</a>
+    <a href="#market"><span class="no">09</span>俄罗斯市场</a>
+    <a href="#ops"><span class="no">10</span>运营10注意</a>
+    <a href="#shipping"><span class="no">11</span>发货流程</a>
+    <a href="#sites"><span class="no">12</span>常用网站·提现</a>
+    <a href="#sourcing"><span class="no">13</span>货源网站大全</a>
+    <a href="#cheatsheet"><span class="no">14</span>速记·90天计划</a>
+  </div>
+  <div class="foot">跨境之路，咱们同行，一起加油。</div>
+</nav>
+
+<main>
+<!-- 00 总览 -->
+<section id="cover" class="cover">
+  <div class="kicker rv">跨境李哥 · Ozon（俄罗斯）学习课件</div>
+  <h1 class="rv">选品定价<br>边学边<span class="o">摸索</span></h1>
+  <p class="lead rv">这套学习课件记的是 <b>Ozon（欧众，俄罗斯平台）</b>，数据全是 Ozon 的。六张表合成一套打法：<b>先选品、查禁售、看佣金、算物流、定价格、记台账</b>；后面还有平台开店、注册流程、俄罗斯市场、运营注意、发货流程、常用网站、货源大全，最后是关键数字速记和新手 90 天计划。原表的颜色标注一个没动——标黄的是推荐品，照着颜色选，不踩坑。自己查的时候：点左边章节，或用左边搜索框搜关键词。</p>
+  <div class="stats rv">
+    <div class="stat"><div class="n" >834</div><div class="t">选品表品类（12 大类）</div></div>
+    <div class="stat"><div class="n" >460</div><div class="t">标黄推荐品</div></div>
+    <div class="stat"><div class="n" >92</div><div class="t">跨境禁售类目</div></div>
+    <div class="stat"><div class="n" >59</div><div class="t">类目佣金</div></div>
+    <div class="stat"><div class="n" >18</div><div class="t">物流渠道</div></div>
+  </div>
+  <div class="flow rv">
+    <div class="step"><div class="sn">第一步</div><div class="st">选品</div><div class="sd">只盯标黄的品深挖</div></div>
+    <div class="step"><div class="sn">第二步</div><div class="st">查禁售</div><div class="sd">92 类碰了就下架</div></div>
+    <div class="step"><div class="sn">第三步</div><div class="st">看佣金</div><div class="sd">类目不同，抽成差三倍</div></div>
+    <div class="step"><div class="sn">第四步</div><div class="st">算物流</div><div class="sd">重量货值决定走哪档</div></div>
+    <div class="step"><div class="sn">第五步</div><div class="st">定价格</div><div class="sd">利润先留足再上架</div></div>
+    <div class="step"><div class="sn">第六步</div><div class="st">记台账</div><div class="sd">每单赚多少，心里有数</div></div>
+  </div>
+</section>
+
+<!-- 01 选品 -->
+<section id="select">
+  <div class="kicker rv">01 · 选品表</div>
+  <h2 class="rv">颜色就是答案</h2>
+  <p class="lead rv">这张表 12 个大类、834 个品，<b>颜色标注和原表一模一样</b>。记住一句话：先看颜色，再看品。</p>
+  <div class="legend rv">
+    <div class="leg y"><div class="lt">标黄 = 推荐品</div><div class="ld">原表备注原话：「标黄为推荐品，大家可以在此基础上继续深度挖掘可操作的品。」共 460 个，选品先从这里下手。</div></div>
+    <div class="leg n"><div class="lt">非标黄 = 先放一放</div><div class="ld">原表备注原话：「非标黄的品为市场需求不高或者利润较低的品，大家有时间的话也可以研究下。」<br>
+      <span class="sw" style="background:#00ccff"></span>青色（车品整块）　
+      <span class="sw" style="background:#fff"></span>白色　
+      <span class="sw" style="border:1px solid #555"></span>无色　都属于非标黄。</div></div>
+  </div>
+  <div class="kgrid">
+    <div class="kcard rv"><h3>选品四步法：不靠感觉，靠数据</h3>
+      <ol><li><b>关键词入口：</b>在 Ozon 搜索栏直接输入俄语关键词，如 кухонные гаджеты（厨房工具）</li>
+      <li><b>数据筛选：</b>只看<b>销量 &gt; 500、竞争 &lt; 20</b> 的品，两个条件同时满足才继续</li>
+      <li><b>成本核算：</b>每一款记成本表，采购 + 物流 + 广告三项缺一不可</li>
+      <li><b>小批测试：</b>首批采购 <b>50 件</b>测试，先验证转化再决定加不加量；<b>每周复盘 1 个品</b>，转化率 ≥ 2% 的留下加量，转化 &lt; 1% 的直接换掉，换品时同步换关键词</li></ol>
+      <p><span class="red">凭感觉选品、跟风选品最容易囤死货；俄罗斯季节切换硬，冬天别测夏品。</span></p></div>
+    <div class="kcard rv"><h3>Listing 规范：标题、描述、图片、规格</h3>
+      <ul><li><b>标题：</b>限 <b>80 字符</b>，用俄文写，包含主搜词 + 卖点</li>
+      <li><b>描述：</b><b>大于 500 字</b>，分段书写，用条目列出卖点</li>
+      <li><b>图片：</b>尺寸 <b>1200×1200 px</b>，批量优化后再传</li>
+      <li><b>规格表：</b>必填项全部填全，避免审核退回；服饰鞋包先对俄罗斯尺码，别直接套国内尺码表</li>
+      <li><b>视频：</b>别超长，超长上传失败要重来</li></ul>
+      <p><span class="red">直译中文俄罗斯用户看不懂，转化掉得厉害，要做俄语本地化表达。</span></p></div>
+  </div>
+  <div class="bar" role="group" aria-label="选品筛选">
+    <button class="chipbtn on" data-f="all">全部 834</button>
+    <button class="chipbtn" data-f="y">只看标黄推荐 460</button>
+    <button class="chipbtn" data-f="n">只看非标黄 374</button>
+    <input class="search" id="selSearch" type="search" placeholder="搜品类，比如：花瓶 / 耳机 / 坐垫" aria-label="搜索品类">
+  </div>
+  <div class="bar" id="catBar" role="group" aria-label="大类筛选"></div>
+  <div id="selList"></div>
+</section>
+
+<!-- 02 禁售 -->
+<section id="banned">
+  <div class="kicker rv">02 · 禁售清单</div>
+  <h2 class="rv">这 92 类，别碰</h2>
+  <p class="lead rv">Ozon 跨境禁售类目。上架前拿产品名来这里搜一遍，<b>搜到了就换品</b>，别抱侥幸。注意：笔记本电脑、智能手机、耳机、扫地机器人这些看着好卖的，也在名单里。</p>
+  <div class="bar"><input class="search" id="banSearch" type="search" placeholder="搜禁售类目，比如：耳机 / GPS / 打印机" aria-label="搜索禁售类目">
+  <span id="banCount" style="color:var(--muted);font-weight:700"></span></div>
+  <div class="bangrid" id="banList"></div>
+</section>
+
+<!-- 03 佣金 -->
+<section id="commission">
+  <div class="kicker rv">03 · 佣金表</div>
+  <h2 class="rv">佣金差三倍，先查再定价</h2>
+  <p class="lead rv">59 个类目，佣金从 <b>5%</b>（Apple 智能手机）到 <b>15%</b>（药店、书籍、教育等）。点任意一行，佣金率直接带进下面第五章的定价演算。</p>
+  <div class="bar">
+    <input class="search" id="comSearch" type="search" placeholder="搜类目，比如：家具 / 玩具 / 美容" aria-label="搜索佣金类目">
+    <button class="chipbtn" id="comSort">按佣金从高到低</button>
+  </div>
+  <div id="comList"></div>
+</section>
+
+<!-- 04 物流 -->
+<section id="logistics">
+  <div class="kicker rv">04 · 物流运费</div>
+  <h2 class="rv">填重量货值，渠道自己排</h2>
+  <p class="lead rv">18 条渠道分六档：按<b>货值</b>分低客单（≤1500₽）、轻小件/大件（1501–7000₽）、高客单（7001–25万₽），每档再分特快 / 标准 / 经济。把包裹参数填进去，能走的渠道自动算价，不能走的告诉你卡在哪。</p>
+  <div class="calc">
+    <div class="card rv">
+      <h3>包裹参数</h3>
+      <div class="frow"><label for="lw">重量（克）</label><input id="lw" type="number" value="800" min="1"></div>
+      <div class="frow"><label for="lv">销售价格（卢布）<small>货值决定走哪一档</small></label><input id="lv" type="number" value="20000" min="0"></div>
+      <div class="frow"><label for="ll">长（厘米）</label><input id="ll" type="number" value="30" min="0"></div>
+      <div class="frow"><label for="lwd">宽（厘米）</label><input id="lwd" type="number" value="20" min="0"></div>
+      <div class="frow"><label for="lh">高（厘米）</label><input id="lh" type="number" value="10" min="0"></div>
+      <div class="frow"><label for="lmode">配送方式</label>
+        <select id="lmode"><option value="pick">送到自提点</option><option value="door">送货上门</option></select></div>
+      <div class="formula">体积重量 = 长 × 宽 × 高 ÷ 12000<br>
+        当前体积重量 <b id="volW">0.50</b> 公斤，实际重量 <b id="actW">0.80</b> 公斤。<br>
+        <span style="color:var(--muted)">只有大件 / 高客单大件计抛：体积重量大于实重时，按体积重量算运费。</span></div>
+    </div>
+    <div class="rv"><div id="chanList"></div></div>
+  </div>
+  <ul class="warnlist rv">
+    <li><b>小件三边超 90 厘米</b>，上不了超级轻小件渠道，换档。</li>
+    <li><b>大件计抛</b>：计抛结果大于实重，按计抛重量计算运费；只计抛大件跟高客单大件。</li>
+    <li>重量不清晰、商家报 400 多克、500 克左右的，<b>统一先按标准件成本上架，后台记得改重量 510 克</b>。</li>
+    <li><b>1.9 公斤统一先上大件</b>，后台改重量 2100 克。</li>
+    <li>设备内部装有电池、最高功率 100 瓦特的，不需要提供 MSDS；其余渠道无此限制。</li>
+  </ul>
+</section>
+
+<!-- 05 定价 -->
+<section id="pricing">
+  <div class="kicker rv">05 · 定价核算</div>
+  <h2 class="rv">价格不是拍的，是算的</h2>
+  <p class="lead rv">左边填数，右边出结果。核心就一条公式：<b>售价 = 成本 ÷（1 − 佣金 − 利润率 − 额外利润）</b>，先把利润留足，再定最终价。默认数是原表的例子，你改成自己的品现场演算。</p>
+  <div class="calc">
+    <div class="card rv">
+      <h3>填数</h3>
+      <div class="frow"><label for="pBuy">进货价（¥）</label><input id="pBuy" type="number" value="126" min="0" step="0.1"></div>
+      <div class="frow"><label for="pShip">国际物流费（¥）<small>上一章算出来的运费填这里</small></label><input id="pShip" type="number" value="61.5" min="0" step="0.1"></div>
+      <div class="frow"><label for="pCom">类目佣金（%）<small id="pComFrom">默认 20% 为原表例子；第三章点一行可带入</small></label><input id="pCom" type="number" value="20" min="0" max="99" step="0.5"></div>
+      <div class="frow"><label for="pRate">人民币兑卢布<small>1 元 = ? 卢布</small></label><input id="pRate" type="number" value="11.4" min="0" step="0.1"></div>
+      <div class="frow"><label for="pUsd">美元兑卢布<small>1 美元 = ? 卢布</small></label><input id="pUsd" type="number" value="102.4" min="0" step="0.1"></div>
+      <div class="frow"><label for="pProfit">利润率（%）</label><input id="pProfit" type="number" value="15" min="0" max="99" step="1"></div>
+      <div class="frow"><label for="pExtra">额外利润（%）<small>留足利润空间，防活动打折</small></label><input id="pExtra" type="number" value="5" min="0" max="99" step="1"></div>
+      <div class="frow"><label for="pFinal">最终定价（卢布）<small>你打算上架的价格</small></label><input id="pFinal" type="number" value="1900" min="0" step="10"></div>
+    </div>
+    <div class="card rv">
+      <h3>出结果</h3>
+      <div class="out"><span class="ol">成本价（进货 + 物流）</span><span class="ov" id="oCost">—</span></div>
+      <div class="out"><span class="ol">成本价折卢布</span><span class="ov" id="oCostR">—</span></div>
+      <div class="out big"><span class="ol">留足利润的售价</span><span class="ov" id="oPrice">—</span></div>
+      <div class="out"><span class="ol">这个售价折美元</span><span class="ov" id="oPriceU">—</span></div>
+      <div class="out"><span class="ol">最终定价折人民币</span><span class="ov" id="oFinalY">—</span></div>
+      <div class="out"><span class="ol">最终定价折美元</span><span class="ov" id="oFinalU">—</span></div>
+      <div class="out"><span class="ol">净利润（扣佣金、扣成本）</span><span class="ov" id="oNet">—</span></div>
+      <div class="out"><span class="ol">利润比</span><span class="ov" id="oRatio">—</span></div>
+      <div class="verdict" id="pVerdict"></div>
+    </div>
+  </div>
+  <div class="note rv"><b>原表例子先看明白：</b>进货 126 + 物流 61.5，成本 187.5 元，折卢布 2138₽；可最终定价只填了 1900₽，还没扣佣金就已经低于成本——这一单是亏的。正好拿它当反面例子提醒自己：<b>定价前先算留足利润的售价，再往上定。</b></div>
+</section>
+
+<!-- 06 台账 -->
+<section id="ledger">
+  <div class="kicker rv">06 · 订单台账</div>
+  <h2 class="rv">每单赚多少，记清楚</h2>
+  <p class="lead rv">台账就记这几列：购买日期、产品、订单号、SKU、平台售价、成本、运费+贴单、尾程配送、佣金、利润、利润率。其中<b>尾程配送 = 售价 × 2%</b>，<b>利润 = 售价 − 成本 − 运费 − 佣金 − 尾程</b>，<b>利润率 = 利润 ÷ 成本</b>。下面现场演算一单（本页演示，不保存）。</p>
+  <div class="card rv">
+    <h3>演算一单</h3>
+    <div class="calc">
+      <div>
+        <div class="frow"><label for="dName">产品</label><input id="dName" type="text" value="陶瓷花瓶" style="text-align:left"></div>
+        <div class="frow"><label for="dPrice">平台售价（¥）</label><input id="dPrice" type="number" value="166.7" min="0" step="0.1"></div>
+        <div class="frow"><label for="dCost">成本（¥）</label><input id="dCost" type="number" value="126" min="0" step="0.1"></div>
+      </div>
+      <div>
+        <div class="frow"><label for="dShip">运费 + 贴单（¥）</label><input id="dShip" type="number" value="61.5" min="0" step="0.1"></div>
+        <div class="frow"><label for="dCom">佣金（¥）</label><input id="dCom" type="number" value="20" min="0" step="0.1"></div>
+        <div class="frow"><label>尾程配送（售价 × 2%）</label><input id="dTail" type="text" readonly value="—"></div>
+      </div>
+    </div>
+    <div class="bar" style="margin-bottom:0">
+      <button class="addbtn" id="dAdd">记入台账</button>
+      <span id="dPreview" style="font-weight:800;font-size:19px"></span>
+    </div>
+  </div>
+  <div class="ledwrap rv" style="margin-top:20px">
+    <table class="led">
+      <thead><tr><th>产品</th><th>售价 ¥</th><th>成本 ¥</th><th>运费+贴单 ¥</th><th>尾程 ¥</th><th>佣金 ¥</th><th>利润 ¥</th><th>利润率</th><th></th></tr></thead>
+      <tbody id="ledBody"><tr><td colspan="9" style="text-align:left;color:var(--muted)">还没有记录，上面演算一单，点「记入台账」。</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 07 平台与开店 -->
+<section id="platform">
+  <div class="kicker rv">07 · 平台与开店</div>
+  <h2 class="rv">Ozon 是什么，开店要什么</h2>
+  <p class="lead rv">Ozon 是<b>俄罗斯</b>的平台。这一章把平台概况、市场潜力、入驻成本和开店门槛讲清楚。</p>
+  <div class="kgrid">
+    <div class="kcard rv"><h3>平台概况</h3>
+      <p>Ozon 是俄罗斯最大的综合性 B2C 电商平台之一，<b>成立于 1998 年</b>，早期以线上书店起家，后逐步扩展至电子产品、服装、家居等全品类，被称为「俄罗斯的亚马逊」。</p>
+      <ul><li>覆盖全俄市场，拥有 <b>1140 万活跃客户群</b></li>
+      <li>日均独立访客超 <b>300 万</b></li>
+      <li>提供覆盖 <b>11 个时区</b>的物流网络</li>
+      <li>俄罗斯唯一的多品类综合电商平台</li></ul></div>
+    <div class="kcard rv"><h3>市场潜力</h3>
+      <ul><li><b>用户基数大：</b>俄罗斯电商市场增速快（欧洲第四大电商市场），中俄贸易政策持续利好</li>
+      <li><b>热销类目：</b>电子产品（手机配件、小家电）、家居用品（收纳工具、厨房用具）、母婴用品（儿童玩具、婴童服饰）</li>
+      <li><b>流量红利：</b>平台处于跨境扩张阶段，无需缴纳保证金，竞争压力小于欧美市场</li></ul></div>
+    <div class="kcard rv"><h3>开店门槛</h3>
+      <ul><li>开店<b>没有任何门槛</b>，跨境店能做<b>多个类目</b></li>
+      <li>俄罗斯跨境店<b>没有保证金</b></li>
+      <li>不用担心关店或者封店，Ozon 平台<b>基本不罚款</b></li>
+      <li>无需俄语能力：后台支持中文界面</li>
+      <li>无需海外仓：可走中转仓代发模式</li>
+      <li>无需站外引流：平台新店有自然流量扶持</li></ul></div>
+    <div class="kcard rv"><h3>开店前准备</h3>
+      <ol><li><b>中国大陆营业执照（公司户）</b>：准备一张企业的营业执照，<span class="red">需是有限公司</span>，做俄罗斯跨境店铺</li>
+      <li>自己去线下可以<b>免费办</b>；找人代办的话 <b>500 左右</b></li>
+      <li>法人身份证正反面</li>
+      <li>联系方式（<b>需能接收国际短信</b>）</li>
+      <li>第三方收款账户（PingPong / 连连支付等）</li></ol></div>
+    <div class="kcard rv"><h3>入驻流程与成本</h3>
+      <ul><li><b>入驻条件：</b>企业营业执照；跨境收款账户（如连连支付）；参与「全球卖家」项目需通过平台资质审核</li>
+      <li><b>佣金：</b>按类目收取，以第 03 章 59 类佣金表为准，定价前先查自己类目的费率</li>
+      <li><b>无月租费</b>，初期成本主要为物流和广告投入</li></ul></div>
+    <div class="kcard rv"><h3>Ozon 的优势</h3>
+      <ol><li>无货源，不囤货，不压货，风险低，稳定长久</li>
+      <li>门槛低，一台电脑在家就能开 <b>6 家店铺</b>，传统电商模式；仅需一张营业执照，不需要交保证金；不需要花钱买流量，新号有流量扶持；技术壁垒低，操作简单，易上手</li>
+      <li>试错成本低，适合跨境电商纯新手小白</li></ol></div>
+    <div class="kcard rv"><h3>物流与仓储</h3>
+      <ul><li><b>官方物流合作：</b>推荐使用 Ozon 合作物流商（如 CDEK），可缩短配送时效至 <b>7–14 天</b></li>
+      <li><b>仓储策略：</b>优先布局莫斯科、圣彼得堡等核心城市仓库，降低配送成本 <b>30%</b></li></ul></div>
+    <div class="kcard rv"><h3>运营核心策略</h3>
+      <ol><li><b>选品本地化：</b>结合俄罗斯节日（如新年、胜利日）推出主题商品；规避敏感品类（如含酒精、宗教类商品）</li>
+      <li><b>推广优化：</b>利用 Ozon 广告工具提高曝光，关注广告 ROI（<b>2025 年起取消自动追加预算功能</b>）</li>
+      <li><b>数据分析：</b>借助工具监控竞品价格、销量趋势</li></ol></div>
+  </div>
+</section>
+
+<!-- 08 注册流程 -->
+<section id="register">
+  <div class="kicker rv">08 · 注册流程</div>
+  <h2 class="rv">先注册收款，再注册店铺</h2>
+  <p class="lead rv">顺序记牢：<b>先办连连收款账号并实名，再绑定 Ozon 店铺，最后到 Ozon 后台完成注册和授权</b>。链接不要用微信直接点开，<b>复制到 Edge 浏览器（自带翻译）打开</b>。</p>
+  <div class="kgrid">
+    <div class="kcard rv"><h3>第一步：注册连连账号</h3>
+      <ul><li>手机号或者邮箱均可注册</li>
+      <li>认证主体所在地选<b>中国大陆</b></li></ul></div>
+    <div class="kcard rv"><h3>第二步：实名认证</h3>
+      <ul><li>个人或者企业都可以实名，提交的资料不一样：<b>个人</b>交实名人身份证正反面；<b>企业</b>交公司营业执照原件电子档（<span class="red">和 Ozon 注册主体一致</span>）、法人身份证正反面</li>
+      <li>选择企业：注册店铺需要<span class="red">企业性质的工商执照，不限制公司经营范围，个体工商户不可以用</span></li>
+      <li>上传营业执照、上传法人身份证正反面</li>
+      <li>受益人信息填写，一般都是法人；如果除了法人之外还有占股（<b>25% 以上</b>）股东，另外还需要添加股东身份证正反面</li>
+      <li>选择身份为法人提交，等待审核通过</li></ul></div>
+    <div class="kcard rv"><h3>第三步：持有人与绑定店铺</h3>
+      <ol><li>如果连连实名人为个人，需要在连连后台添加店铺注册主体为账户持有人，再申请账户和 Ozon 进行绑定；如果连连实名与 Ozon 注册主体一致，则直接在连连后台申请账户和 Ozon 进行绑定</li>
+      <li>添加持有人：鼠标放在右上角不动，会出现一个持有人的框框；持有人地区选择<b>大陆</b>，持有人类型选择<b>企业</b></li>
+      <li>绑定 Ozon 店铺：连连首页选择<b>收款</b> → <b>申请收款账户</b> → 平台选择 <b>Ozon</b>，前往 Ozon 后台授权</li></ol></div>
+    <div class="kcard rv"><h3>第四步：Ozon 店铺注册</h3>
+      <ol><li>点击「注册」或「成为卖家」（Become a Seller），选择「国际卖家」模式（中国卖家）</li>
+      <li>填写基本信息：邮箱、密码、手机，Ozon 会发验证码。注册账号过程中可能收不到短信验证码，检查是否被杀毒软件拦截，可关闭杀毒软件重新接收（<span class="red">输入错误 5 次会锁定 24 小时</span>）</li>
+      <li>上传身份证明：护照扫描件（清晰，正反面）；如果是公司，可用营业执照</li>
+      <li>绑定银行：输入 Payoneer 等账户详情。Ozon 审核需 <b>1–3 天</b>，会邮件通知</li></ol></div>
+    <div class="kcard rv"><h3>填写注册信息要点</h3>
+      <ul><li><span class="red">营业执照信息直接复制过来避免出错；如果填错或者和连连国际执照不一致，审核不会通过，驳回时间较长</span></li>
+      <li>注册国家选择中国；如果没有 China，请选择 <b>Китай</b>（俄语「中国」的意思）</li>
+      <li>公司名称、统一社会信用代码等从企查查复制；店铺名称可以自定义，根据自己的喜好创建即可</li>
+      <li>点击完成后自动跳转网页，看到的就是 Ozon 卖家端后台的首页</li>
+      <li>根据提示填写信息：法人地址需和营业执照上信息一致；填写城市的拼音，然后会有选项，选择第一个即可；地址也可以用拼音的形式</li>
+      <li>联系方式填写自己的手机号即可，也可以选择不填写，不填写直接点击下一步</li>
+      <li>上传营业执照正面照片：<b>需要露出四个角，最好使用实照，不用电子营业执照</b></li></ul></div>
+    <div class="kcard rv"><h3>绑定钱包与下店</h3>
+      <ol><li>选择 <b>lianlian</b>、选择货币 <b>CNY</b>，然后点击<b>链接钱包</b></li>
+      <li>添加付款详细信息：填<b>银行储蓄卡号</b>和 <b>SWIFT 号</b>（搜一下储蓄卡所在银行 SWIFT 号）；也可以不填直接点下一步</li>
+      <li>点击完发送，等待 <b>30 秒</b>刷新一下页面</li>
+      <li>刷新完页面提示<b>已发送邀约</b>，就等于下店完成，下面进行下一步的店铺基础设置即可</li></ol></div>
+  </div>
+</section>
+
+<!-- 09 俄罗斯市场 -->
+<section id="market">
+  <div class="kicker rv">09 · 俄罗斯市场</div>
+  <h2 class="rv">先懂俄罗斯人，再选品</h2>
+  <p class="lead rv">做垂直市场，选品之前先花时间了解这个国家、市场、风土人情、用户喜好、天气气候、季节节假日——<b>这是选品的前提，更是卖家必须要掌握的</b>。</p>
+  <div class="kgrid">
+    <div class="kcard rv"><h3>市场及用户情况</h3>
+      <ul><li>消费者以年轻人为主，主要集中在 <b>24–39 岁</b>；购物人群基本来自莫斯科、圣彼得堡等大城市，主要集中在东欧地区，寒冷的西伯利亚人烟稀少、物流不便，电商人群相对较少</li>
+      <li><b>女性网购者占据主体</b>：俄罗斯女性会打扮，喜欢追赶流行，关注新款服装、鞋、包，购物倾向服装服饰、生活用品；衣服和鞋子是最大类目，然后是电子产品</li>
+      <li>消费习惯倾向<b>两个极端</b>：一个是非常便宜的产品，一个是很贵的品牌货；俄罗斯用户最喜欢薅羊毛、买低价产品，大多数消费者平均订单金额<b>不超过 30 美金</b></li>
+      <li>打法：优先选择价格低廉的产品以量取胜，运营中再拓展高客单价产品补充利润款，让店铺产品更立体，覆盖主流人群</li></ul></div>
+    <div class="kcard rv"><h3>喜好与禁忌</h3>
+      <ul><li>喜好养宠物，<b>宠物市场不错</b></li>
+      <li>喜好喝酒，<b>与酒相关的周边产品需求很大</b></li>
+      <li>喜欢文学，书籍卖得比较好，比较文艺；产品带点文艺风格容易受欢迎</li>
+      <li><span class="red">不喜欢 13，不喜欢星期五，不太喜欢黄色</span></li>
+      <li>喜欢运动，户外产品增长速度非常快：足球、冰球、排球、滑雪滑冰、拳击；运动男鞋和女鞋需求很大，<b>四五月份需求最高</b></li>
+      <li>很喜欢互赠礼品，节日送礼很频繁，很重视节假日，喜欢度假</li></ul></div>
+    <div class="kcard rv"><h3>天气情况：顺着天气卖货</h3>
+      <ul><li>冬季长而寒冷，夏季短而温暖，季节温差很大，产品销售的季节性很强，<span class="red">一定要顺着天气卖货</span></li>
+      <li>俄罗斯位于高纬地区，气温低；地域广阔横跨亚欧两大洲，各地气候差异明显，大部分地区处于北温带，温差普遍较大</li>
+      <li>1 月平均温度 <b>-1℃ 到 -37℃</b>，7 月平均温度 <b>11℃ 到 27℃</b></li>
+      <li>莫斯科：春天 4 月和 6 月 10–18 度；夏天 7 月 25–30 度、8 月 15–20 度；秋天 9 月 10–18 度、10 月 0–15 度；冬天 11 月开始下雪，白天气温维持在 0 度，晚上 -10 度，最冷的是 1 月。圣彼得堡、喀山都在欧洲部分，冬天平均气温 -11° 至 -13°</li>
+      <li>新西伯利亚、叶卡捷琳堡：叶卡捷琳堡处于亚欧分界线上，乌拉尔山脉以东，气候寒冷干燥；新西伯利亚冬季长达 <b>8 个月</b></li>
+      <li>室内供暖非常完善，每年 <b>9 月集中供暖到次年 5 月</b>，室内温度基本保持在 <b>30 度</b>左右，冬季室内也可以穿 T 恤</li>
+      <li>夏季比较炎热，但也要带一两件薄外套；夏季多雨，七至八月间最明显，气温多在 20–30℃，是旅游最佳时期</li>
+      <li>冬季保暖服装非常有需求，包括手套、围巾、帽子等配饰；冬季运动相关产品也很有市场</li></ul></div>
+    <div class="kcard rv"><h3>人口与消费力</h3>
+      <ul><li>俄罗斯东西跨度大，但 <b>70% 的人口集中在东欧地区</b>，消费能力相对更强，消费文化更贴近西方，喜欢什么就去买，花钱比较直接，不太会存钱</li>
+      <li>莫斯科的平均工资 <b>8 万卢布</b>，还是比较高的</li></ul></div>
+    <div class="kcard rv"><h3>节假日：提前两个月布局</h3>
+      <p>俄罗斯节日非常多，用户对节日非常重视。<span class="red">节假日选品一定要提前至少两个月布局</span>，尤其是第四季度发货旺季，俄罗斯物流清关往往会变慢，更要提前准备。</p>
+      <ul><li><b>新年和圣诞节：</b>1 月 1 日新年，1 月 7 日俄历圣诞节，1 月 14 日俄历新年；年初长达 3 个星期狂欢，习惯购买新年礼物、添置欢乐饰物、举办家庭派对或出国旅游；旧新年最喜欢吃饺子，会用精美餐具盛放；这期间家里装饰品、灯饰品都非常热销</li>
+      <li><b>情人节：</b>两天，2 月 14 日和 7 月 8 日（类似中国的七夕），赠送礼品、纪念爱情</li>
+      <li><b>万圣节：</b>11 月 1 日，cosplay 相关商品热销，年轻人狂欢</li></ul></div>
+    <div class="kcard rv"><h3>其他节假日</h3>
+      <ul><li>1 月 19 日洗礼节（宗教节日）</li>
+      <li>2 月 23 日祖国保卫者日（举行阅兵，也是男人的节日，女士会给男士送鲜花和礼物）</li>
+      <li>2 月底到 3 月初谢肉节（送冬，持续一周，此节过后进入长达 40 天的东正教大斋期，禁止娱乐、吃肉）</li>
+      <li>3 月 8 日妇女节（在俄罗斯比较宽泛，母亲和儿童都算）</li>
+      <li>4 月底或者 5 月初复活节（一般是周日，谢肉节过后 40 天，家庭会准备丰盛美食迎接）</li>
+      <li>5 月 9 日俄罗斯胜利日</li>
+      <li>6 月 12 日俄罗斯独立日（类似国庆盛典，各大广场活动很多）</li>
+      <li>6 月 24 日桦树节；6 月 25 日红帆节（中学生毕业日）</li></ul></div>
+    <div class="kcard rv"><h3>配送喜好</h3>
+      <ul><li>下单最多的是莫斯科和莫斯科州、圣彼得堡和列宁格勒州、克拉斯诺达尔州（俄罗斯南方）、斯维尔德洛夫斯克州（乌拉尔）、塔塔尔斯坦、罗斯托夫州（南方）</li>
+      <li>选择配送时更多倾向于<b>自提</b>：62.5% 选择直接去店铺拿货或送到取货点，17.9% 选择快递（送上门），9.8% 选择邮递（Yandex.Market/GfK）</li>
+      <li>2021 年上半年快递数量同比增加三倍，快递在所有配送方式中占 17%（同比 5%）（俄罗斯邮政）</li>
+      <li>最受欢迎的配送方式是取货点（78% 买家的选择）、俄罗斯邮政（39.4%）、快递（32.3%）、自提柜（24.7%）、零售店（9.9%）；平均最多愿意付 610 卢布（大型物品）和 192 卢布（小型物品）的配送费（RBK 市场调查）</li></ul></div>
+    <div class="kcard rv"><h3>如何更好地了解俄罗斯市场</h3>
+      <ol><li>看电商平台：速卖通俄罗斯站、Ozon、Wildberries、Joom，多看热销产品</li>
+      <li>看新闻：俄罗斯有很多本土新闻站点，可以多去看看</li>
+      <li>看社交媒体：YouTube、TikTok、国内抖音和哔哩哔哩（抖音和 B 站上有很多关于俄罗斯的 up 主）</li></ol></div>
+    <div class="kcard rv"><h3>给 Ozon 新卖家的总结</h3>
+      <ol><li>多了解俄罗斯人群消费习惯、风土人情，节假日、市场审美、季节气候都必须了解，全方位熟悉必不可少</li>
+      <li>多关注 Ozon 后台的数据报告，了解平台本身的商品热销情况</li>
+      <li>多关注俄罗斯相关的社交媒体平台，留意当地直播、娱乐渠道等网红推荐的商品，了解他们日常最关注、最常用的产品</li>
+      <li>多参与 Ozon 平台促销活动，建立对于热销产品的感觉，也是提升单品销量的利器</li></ol>
+      <p>俄罗斯用户对于中国产品的需求越来越强，个性化、特色化、功能多样化的产品需求越来越多。好好研究目标用户和产品，丰富款式，提升质量，并坚持下去就能取得一定的成绩。</p></div>
+    <div class="kcard rv"><h3>季节排品日历：跟着天气和节日排货</h3>
+      <p><span class="red">9 月就要开始上架冬季保暖品，别等 11 月下雪；节假日选品至少提前两个月备货，第四季度物流清关会变慢。</span></p>
+      <ul><li><b>9 月：</b>冬季保暖品上架（保暖服装、手套、围巾、帽子及配饰），9 月开始集中供暖到次年 5 月</li>
+      <li><b>10 月：</b>冬季品销售启动，冬季运动产品同步布局</li>
+      <li><b>11 月：</b>11 月 1 日万圣节 cosplay 热销；第四季度旺季备货提前</li>
+      <li><b>12 月：</b>年末旺季，圣诞 / 新年礼物、装饰品、灯饰品出货高峰</li>
+      <li><b>1 月：</b>保暖品主爆，1 月 1 日新年、1 月 7 日俄历圣诞、1 月 14 日旧新年连着狂欢 3 周，礼物与欢乐饰物需求暴涨</li>
+      <li><b>2 月：</b>2 月 14 日情人节、2 月 23 日祖国保卫者日，男士鲜花与礼物；冬季尾货清理</li>
+      <li><b>3 月：</b>3 月 8 日妇女节（母亲与儿童都算）；春季转换</li>
+      <li><b>4–5 月：</b>复活节（4 月底 / 5 月初）；运动户外放量，运动男鞋女鞋需求最高，备货提前一个季度</li>
+      <li><b>6 月：</b>轻薄夏季品上市；6 月 12 日独立日、6 月 25 日红帆节（中学生毕业日）</li>
+      <li><b>7–8 月：</b>户外旅游旺季，气温 20–30℃ 但多雨，户外品热卖，注意温差</li></ul></div>
+  </div>
+</section>
+<!-- 10 运营注意 -->
+<section id="ops">
+<div class="kicker rv">10 · 运营10大注意事项</div>
+<h2 class="rv">理论懂了，执行别卡壳</h2>
+<p class="lead rv">自己动手操作阶段是「实战落地」的关键期，常见问题是数据看不懂、操作出错导致小亏变大亏。下面 10 大注意事项按操作流程分层，从上手到优化。记住：<b>操作重在「执行 + 复盘」，每天花 1–2 小时监控，别急于求成（首月目标：稳定上架 + 小额测试，投资 &lt; 1 万）</b>。核心是「标准化 + 个性化」：用模板执行，再根据自己的数据微调；90% 问题源于「不会操作」或「忽略细节」。做 Ozon 店的关键是「稳扎稳打」：合规避封、数据避坑、小步快跑；80% 失败源于物流 / 合规问题。</p>
+<div class="kgrid">
+<div class="kcard rv"><h3>1. 上手准备与工具配置（启动阶段，1 周）</h3>
+<p><b>注意事项：</b>下载 Ozon Seller App（安卓 / iOS）和后台网页版，绑定多设备登录（手机 + 电脑）。安装翻译工具（如 Yandex Translate 插件）和数据抓取器（Ozon 内置 Analytics）。设置俄语键盘，避免输入错误。先练「模拟上架」模式，无风险测试。</p>
+<p><span class="red">避坑：</span>别用免费 VPN 翻墙，Ozon 检测 IP 异常率高，导致登录冻结。常见坑：工具没同步，数据乱码看不懂。</p></div>
+<div class="kcard rv"><h3>2. 店铺后台操作（日常管理，持续）</h3>
+<p><b>注意事项：</b>每天登录查订单（俄时早高峰 8–10 点），处理未读消息 &lt; 1 小时。库存及时同步，别超卖（Ozon 扣分）。提现设置自动，每周一查余额。用 SOP 模板（步骤图解）一键批量操作。</p>
+<p><span class="red">避坑：</span>忽略通知铃铛，订单延误退货率升 10%。常见坑：后台俄文不会切，误操作删 Listing。</p></div>
+<div class="kcard rv"><h3>3. 选品执行与测试（核心操作，2–4 周）</h3>
+<p><b>注意事项：</b>用 Ozon 搜索栏输入关键词（如「кухонные гаджеты」厨房工具），筛选「销量 &gt; 500、竞争 &lt; 20」的品。首批采购 50 件测试，记录成本表（Excel 模板：采购 + 物流 + 广告）。每周复盘 1 品，换掉转化 &lt; 1% 的。</p>
+<p><span class="red">避坑：</span>别凭感觉选，数据不对称易囤死货（跟风选耳机，首月亏 5000）。俄罗斯季节变，冬天别测夏品。</p></div>
+<div class="kcard rv"><h3>4. Listing 创建与上传（上架操作，1 周 / 批）</h3>
+<p><b>注意事项：</b>标题限 80 字符，包含主搜词 + 卖点（俄文）；描述 &gt; 500 字，分段 + bullet points。上传图片用 Photoshop 批量优化（尺寸 1200x1200px）。规格表必填全，避免审核退回。用俄语模板库，一键复制修改。</p>
+<p><span class="red">避坑：</span>直译中文，俄罗斯用户看不懂掉转化 30%。常见坑：视频超长，上传失败重来。</p></div>
+<div class="kcard rv"><h3>5. 物流操作与发货（执行环节，全程）</h3>
+<p><b>注意事项：</b>每单打印标签 + 拍照上传 Ozon（&lt; 24 小时）。用货代 App 追踪（如 CDEK），清关单据扫描备份。批量发货时分批，避免高峰拥堵。</p>
+<p><span class="red">避坑：</span>标签贴错，丢件率 &gt; 5%（赔付自掏腰包）。常见坑：没买保险，冬季延误赔客户。</p></div>
+<div class="kcard rv"><h3>6. 广告投放操作（流量执行，1–3 个月）</h3>
+<p><b>注意事项：</b>后台「广告」tab 创建 campaign，日预算 50–200 元，选自动 / 手动关键词（起步用高搜低竞）。监控 ACoS（广告成本 / 销量 &lt; 30%），暂停无效词。A/B 测试 2 版本，每周调价。</p>
+<p><span class="red">避坑：</span>烧钱无追踪，首周亏光预算。常见坑：关键词俄文拼错，无曝光。</p></div>
+<div class="kcard rv"><h3>7. 客服响应与订单处理（服务操作，日常）</h3>
+<p><b>注意事项：</b>用 Ozon 聊天工具回复（模板：问候 + 问题确认 + 解决方案），俄语用 AI 辅助。退货单 &lt; 48 小时处理，提供追踪号。差评及时私聊补偿（5–10% 折扣券）。</p>
+<p><span class="red">避坑：</span>拖延响应，评分降 &lt; 4.5 限流。文化坑：俄罗斯用户急性子，别用「稍等」拖时间。</p></div>
+<div class="kcard rv"><h3>8. 数据分析与复盘（监控操作，每周）</h3>
+<p><b>注意事项：</b>每周导出报告（销量、点击、退货），用 Google Sheets 分析（公式：转化率 = 订单 / 点击 &gt; 2%）。追踪竞品（搜同品，记价格 / 销量变化）。用简单仪表盘工具 + 周复盘。</p>
+<p><span class="red">避坑：</span>数据不看，问题积累（如库存预警忽略，超卖罚款）。常见误区：Excel 不会，瞎猜趋势。</p></div>
+<div class="kcard rv"><h3>9. 风险应对与合规操作（防护环节，全程）</h3>
+<p><b>注意事项：</b>备份所有单据（发票 / 物流单），遇风控暂停操作申诉（附证据）。避刷单，用真实推广。汇率查 App，每月调价。用风控 checklist 逐项核对。</p>
+<p><span class="red">避坑：</span>违规操作（如假物流），封店无救。地缘风险：备欧洲仓，避俄乌影响。</p></div>
+<div class="kcard rv"><h3>10. 迭代优化与扩展（长期操作）</h3>
+<p><b>注意事项：</b>每月测试新品 1–2 个，优化老 Listing（基于数据升关键词）。扩展时加子账号管理，SOP 文档化。规划 3–6 月目标。</p></div>
+</div>
+</section>
+
+<!-- 11 发货流程 -->
+<section id="shipping">
+<div class="kicker rv">11 · 发货流程</div>
+<h2 class="rv">出单后一步一步来</h2>
+<p class="lead rv">从采购、待备货、待发货到发货到仓库，再到争议处理和关税，一章讲完。</p>
+<div class="kgrid">
+<div class="kcard rv"><h3>一、采购</h3>
+<ol><li>一般建议寄到自己公司或者家里，或者最好自己提前有货源，然后自己验货、打包贴单</li>
+<li>如果要物流公司代贴单（目前有邮政、guoo），采购的收货地址就填物流公司的地址，或者寄到公司帮忙发，联系对应仓库工作人员，填表格进行后续发货</li></ol></div>
+<div class="kcard rv"><h3>二、待备货页面</h3>
+<ol><li>找到订单，先注意订单状态：有些是<span class="red">等待客户护照，这里不能操作</span></li>
+<li>如果状态是，可以看到备货时间和下载按钮：<b>备货时间</b>就是把货给到物流仓库的时间，尽量越早到仓库越好；<b>下载按钮</b>其实就是发货的意思，点击了就表示要发货，买家也就知道卖家发货了（实际上可以出单后根据采购时间，当天或者第二天就点击发货，这样减少买家取消订单的概率）</li></ol></div>
+<div class="kcard rv"><h3>三、待发货页面</h3>
+<ol><li>点击了发货按钮的订单，会自动跳转到待发货页面</li>
+<li>发货日期理解为把货给到物流仓库的时间，尽量越早到仓库越好</li>
+<li>点击标签按钮，如果是自己贴单，选择另存为（跳转到待发货页面，需要等待一个小时左右才会显示标签）</li>
+<li>打印需要<b>热敏纸打印机以及热敏纸</b></li></ol></div>
+<div class="kcard rv"><h3>四、发货到仓库</h3>
+<p><b>第一种，自己打包贴单：</b>把采购的商品寄到家里，将面单贴到打包好的商品的快递袋或者盒子外面，可以再包装一层；如果是多个商品就一起放到一个袋子里面，然后贴上国际面单就可以了。<span class="red">千万不要一个包裹外面又有国内面单又有平台面单，这样很容易发不到仓库。</span>收到货之后不会再拆包，只会过安检查验。</p>
+<p><b>第二种，代贴单：</b>需要贴单填写表格，索取表格和仓库地址；填写表格，计算价格，比如重量（0.1kg）× 8.8 + 3.8（杂费）= 4.68 美元。</p>
+<p><b>代打包流程：</b>选择到货仓库，并备注收件人；在快递到达仓库前，把快递单号及对应信息发过去；付款（有些快递公司是直接跟平台对接，所以不用扫码付款，后期会在后台扣款）；操作收到即操作上网。</p></div>
+<div class="kcard rv"><h3>五、订单处理结束</h3>
+<p>后续包裹到达仓库后，就会直接发货，同时物流轨迹也会自动更新，订单状态也会随着物流的变化而自动跳转。</p></div>
+<div class="kcard rv"><h3>六、订单遇到争议</h3>
+<p>需要卖家尽快处理：</p>
+<ol><li>卖家未能在规定的备货和发货时效结束前将货物交付到物流商的仓库：尽快将订单货物运输到物流商仓库，物流商验收结束后，就会进入「已发送」页面</li>
+<li>卖家没有在时效结束前交付：尽快联系快递，尽快将货物交付给仓库，验收结束后进入「已发送」页面</li>
+<li>卖家已经把商品运送到配送服务的物流仓库，但是订单没有及时进入「已发送」页面，而是出现在「争议」页面：一般仓库会在 <b>24 小时内</b>完成验收入库，耐心等待即可，然后订单就会进入「已发送」页面；如果 24 小时之内没有进入，就需要联系 Ozon 平台客服支持进行沟通（<span class="red">把订单到仓库的截图发给客服，还有跟踪单号信息全部发送，因为客服回复的时间不确定，所以尽量一次性全部发全</span>），确保订单状态正常流转</li></ol></div>
+<div class="kcard rv"><h3>七、发货关税问题</h3>
+<p>Ozon 进口规定：金额 <b>1000 欧元</b>或者重量 <b>31 公斤</b>以下的包裹免收进口关税，进口免税包裹的数量没有限制。如果包裹超过 1000 欧元或者 31 公斤，那么将要征收 <b>15% 的进口关税，这笔关税由买家承担</b>。</p>
+<p><span class="red">卖家注意：如果超过这个，是会产生关税的，而买家如果不愿意承担，则无法完成清关。</span></p></div>
+</div>
+</section>
+<!-- 12 常用网站与提现 -->
+<section id="sites">
+  <div class="kicker rv">12 · 常用网站 · 提现</div>
+  <h2 class="rv">网站存好，提现记牢</h2>
+  <p class="lead rv">卖家必备网站一览，加上提现门槛和结算时间。点任意卡片直接打开。</p>
+  <div class="kgrid">
+    <div class="kcard rv"><h3>提现与回款渠道</h3>
+      <ul><li>提现门槛是 <b>6500 块人民币</b>，一个月打款两次</li>
+      <li>可以选择<b>连连</b>或者 <b>PingPong</b> 回款渠道</li>
+      <li>Ozon 卡顿可以用浏览器工具提速</li>
+      <li>佣金按类目不一样，以第 03 章佣金表查到的自己类目费率为准</li></ul></div>
+    <div class="kcard rv"><h3>什么时候订单金额到卖家账户</h3>
+      <ul><li>当个人中心里的订单状态转为「已送达」时，款项将到达您的账户，同时将扣除 Ozon 服务佣金。您可以在订单板块找到订单状态信息</li>
+      <li>在买家退货的情况下，商品金额将从您的账户中扣除，同时我们会将佣金退还给您。您需要向买家支付商品配送金额以及商品退还至仓库所需的运费</li>
+      <li>您可以在 <b>财务 → 付款</b> 板块找到所有付款（账户）列表，那里有 Ozon 已为您加算的和即将为您加算的所有款项信息</li></ul></div>
+    <div class="kcard rv"><h3>平台结算时间（每月两次打款）</h3>
+      <ul><li>第一次付款包括 16 号之前的交易款项，Ozon 将在 <b>25 号之前</b>转款</li>
+      <li>第二次付款包括从 16 号到本月最后一天的交易款项，Ozon 将在<b>下个月的 16 号之前</b>转款</li>
+      <li>另一份资料的说法：一号出账单，15 号之前打款；16 号出账单，25 号之前打款。<b>以自己后台显示为准</b></li></ul></div>
+  </div>
+  <h3 class="subh rv">上传产品与官方文档</h3>
+  <div class="linkgrid rv">
+    <a href="https://global.ozon.ru/zh/" target="_blank" rel="noopener">Ozon 中国卖家知识中心<small>global.ozon.ru/zh</small></a>
+    <a href="https://global.ozon.ru/zh/docs/commissions/commissions.html" target="_blank" rel="noopener">Ozon 佣金<small>global.ozon.ru/zh/docs/commissions</small></a>
+    <a href="https://docs.ozon.ru/global/zh-hans/commissions/ozon-fees/commissions/?country=CN" target="_blank" rel="noopener">查佣金链接<small>docs.ozon.ru</small></a>
+    <a href="https://global.ozon.ru/zh/docs/products/upload/special-categories.html" target="_blank" rel="noopener">Ozon 商品销售限制<small>global.ozon.ru/zh/docs/products</small></a>
+    <a href="https://docs.ozon.ru/common/ozon-global/dostavka-tovarov-iz-za-rubeyoa/?country=RU" target="_blank" rel="noopener">买家如何填写护照信息<small>docs.ozon.ru</small></a>
+    <a href="https://www.ozon.ru/highlight/tovary-iz-kitaya-935133" target="_blank" rel="noopener">中国馆地址<small>ozon.ru/highlight</small></a>
+    <a href="https://translate.yandex.com" target="_blank" rel="noopener">俄语翻译<small>translate.yandex.com</small></a>
+  </div>
+  <h3 class="subh rv">尺码规格</h3>
+  <div class="linkgrid rv">
+    <a href="https://global.ozon.ru/zh/docs/products/guidebooks/clothes-shoes-accesories.html" target="_blank" rel="noopener">尺码规格网站<small>global.ozon.ru/zh/docs/products/guidebooks</small></a>
+    <a href="https://styletopik.ru/sizechart/" target="_blank" rel="noopener">俄罗斯尺码网址<small>styletopik.ru/sizechart</small></a>
+  </div>
+  <h3 class="subh rv">图片处理</h3>
+  <div class="linkgrid rv">
+    <a href="https://wampi.ru" target="_blank" rel="noopener">图片转网址<small>wampi.ru（需要翻墙）</small></a>
+    <a href="https://microsoftedge.microsoft.com/addons/detail/fatkun%E5%9B%BE%E7%89%87%E4%B8%8B%E8%BD%BD%E5%99%A8/dammmokdamnimedflemdaoamhldmldff" target="_blank" rel="noopener">图片批量下载<small>Edge 扩展商店</small></a>
+  </div>
+  <h3 class="subh rv">物流轨迹查询</h3>
+  <div class="linkgrid rv">
+    <a href="https://www.nowmsg.com" target="_blank" rel="noopener">邮编查询<small>nowmsg.com</small></a>
+    <a href="https://www.17track.net/zh-cn" target="_blank" rel="noopener">17TRACK（常用查询）<small>17track.net/zh-cn</small></a>
+    <a href="https://gdeposylka.ru/" target="_blank" rel="noopener">GdePosylka（常用查询）<small>gdeposylka.ru</small></a>
+    <a href="https://www.cdek.ru/ru/tracking" target="_blank" rel="noopener">CDEK<small>cdek.ru/ru/tracking</small></a>
+    <a href="https://www.pochta.ru/" target="_blank" rel="noopener">俄罗斯邮政<small>pochta.ru</small></a>
+    <a href="https://e-com.hecny.ru/cn" target="_blank" rel="noopener">hecny 线上物流查询<small>e-com.hecny.ru/cn</small></a>
+    <a href="https://gbs-broker.ru/en#tracking_search_results" target="_blank" rel="noopener">gbs 线上物流查询<small>gbs-broker.ru</small></a>
+  </div>
+</section>
+
+<!-- 13 货源网站大全 -->
+<section id="sourcing">
+  <div class="kicker rv">13 · 货源网站大全</div>
+  <h2 class="rv">找货源，按类目点</h2>
+  <p class="lead rv">十大类批发网站，点卡片直接打开。也可以用左边搜索框搜网站名。</p>
+  <div class="bar"><input class="search" id="srcSearch" type="search" placeholder="搜货源网站，比如：服装 / 鞋 / 玩具" aria-label="搜索货源网站"></div>
+  <div id="srcList"></div>
+</section>
+
+<!-- 14 速记与90天计划 -->
+<section id="cheatsheet">
+  <div class="kicker rv">14 · 速记 · 90天计划</div>
+  <h2 class="rv">关键数字记牢，90 天一步一步走</h2>
+  <p class="lead rv">把全课件的硬数字收成一张速记卡，再配一份新手 90 天行动计划。开店前先默背上架三数：<b>80 字符、500 字、1200×1200</b>；运营期默背三条线：<b>广告 ACoS &lt; 30%、转化率 &gt; 2%、评分 4.5</b>。</p>
+  <div class="kgrid">
+    <div class="kcard rv"><h3>关键数字速记卡 · 选品与上架</h3>
+      <ul><li><b>销量 &gt; 500、竞争 &lt; 20</b>：选品最低门槛，两条同时满足</li>
+      <li><b>首批 50 件</b>：小批测试量，先验证转化再加量</li>
+      <li><b>转化率 &gt; 2%</b> 留下加量，<b>&lt; 1%</b> 直接换掉，每周复盘 1 个品</li>
+      <li><b>标题 80 字符</b>上限（俄文，主搜词 + 卖点）</li>
+      <li><b>描述 &gt; 500 字</b>，分段 + 条目卖点</li>
+      <li><b>主图 1200×1200 px</b>，规格表必填全</li>
+      <li><b>节假日提前 2 个月</b>备货；<b>9 月</b>开始上冬季保暖品</li></ul></div>
+    <div class="kcard rv"><h3>关键数字速记卡 · 运营红线</h3>
+      <ul><li><b>广告 ACoS &lt; 30%</b>，日预算 <b>50–200 元</b>起步，暂停无效词；新手期优先做自然流</li>
+      <li><b>评分 4.5</b> 是限流线，跌破 4.5 会被限流</li>
+      <li><b>未读消息 1 小时内</b>处理；每天查订单（俄时早高峰 8–10 点）</li>
+      <li><b>退货单 48 小时内</b>处理，提供追踪号；差评及时私聊补偿</li>
+      <li><b>标签打印 + 拍照上传 &lt; 24 小时</b>；标签贴错丢件率 &gt; 5%，赔付自掏腰包</li>
+      <li><b>验证码错 5 次锁 24 小时</b>，别乱试</li></ul></div>
+    <div class="kcard rv"><h3>关键数字速记卡 · 物流、关税与回款</h3>
+      <ul><li><b>关税免税线：1000 欧元或 31 公斤</b>以下免进口关税，免税包裹数量不限；超线征收 <b>15% 进口关税，由买家承担</b>，买家不愿意承担就无法清关——选品时把单件重量和货值压在免税线以内</li>
+      <li><b>配送自提偏好：</b>取货点是 78% 买家的选择；62.5% 直接去店铺拿货或送到取货点，送货上门不是唯一答案</li>
+      <li><b>配送费上限参考：</b>大型物品 610 卢布、小型物品 192 卢布</li>
+      <li><b>提现门槛 6500 元</b>人民币，平台每月打款 2 次</li>
+      <li><b>平均订单额 ≤ 30 美金</b>，定价先对齐这个锚点</li>
+      <li><b>24–39 岁</b>是电商人群主力，70% 人口集中在东欧地区</li></ul></div>
+    <div class="kcard rv"><h3>新手 90 天行动计划</h3>
+      <ol><li><b>第 1–7 天 · 准备与开店：</b>办执照（四件套齐备）→ 注册连连并完成企业实名 → 注册 Ozon 提交审核。目标：拿到「已发送邀约」</li>
+      <li><b>第 8–14 天 · 后台与工具：</b>装齐双端 App 与翻译等工具 → 设自动提现 → 定好库存同步规则。目标：后台能独立操作</li>
+      <li><b>第 15–30 天 · 选品与首批上架：</b>按销量 &gt; 500、竞争 &lt; 20 筛 3–5 个品 → 首批 50 件 → 按 80 / 500 / 1200 规范上架。目标：稳定上架 + 小额测试</li>
+      <li><b>第 31–60 天 · 发货与客服：</b>跑通自己贴单或代贴单全流程 → 退货 48 小时内处理 → 每周复盘 1 个品。目标：首批订单妥投</li>
+      <li><b>第 61–90 天 · 优化与放量：</b>老 Listing 换关键词 → 打通自然流 → 需要时开小额广告（ACoS 压在 30% 以内）→ 扩利润款。目标：靠复盘数据决定加量</li></ol>
+      <p>三条原则：<b>首月目标是稳定上架 + 小额测试，投资控制在 1 万元以内；每天花 1–2 小时监控后台，不要急于求成；操作重在执行 + 复盘，合规避封、数据避坑、小步快跑。</b></p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="fb">跨境长安<b>李哥</b> · Ozon（俄罗斯）选品定价学习课件</div>
+  <p>今天就分享到这里，希望内容对你有帮助。跨境之路，咱们同行，一起加油。</p>
+</footer>
+</main>
+</div>
+
+<script>
+var DATA = {"groups": [{"name": "车品", "fill": "CCCCFF", "subs": [{"name": "车用电子", "fill": "CCCCFF", "items": [["记录仪", "00CCFF"], ["车载影音", "00CCFF"], ["吸尘器", "00CCFF"], ["充气泵", "00CCFF"], ["车机导航", "00CCFF"], ["车充点烟器", "00CCFF"], ["胎压监测", "00CCFF"], ["车载插座", "00CCFF"], ["车载保温杯", "00CCFF"], ["空气净化", "00CCFF"], ["倒车专用", "00CCFF"], ["定位防盗", "00CCFF"], ["车载冰箱", "00CCFF"], ["车载电商", "00CCFF"], ["车载保温箱", "00CCFF"]]}, {"name": "坐垫靠枕", "fill": "CCCCFF", "items": [["汽车座套", "00CCFF"], ["汽车坐垫", "00CCFF"], ["头枕腰枕", "00CCFF"], ["抱枕", "00CCFF"], ["真皮座套", "00CCFF"], ["安全座椅", "00CCFF"], ["凉席坐垫", "00CCFF"], ["一次性座椅", "00CCFF"]]}, {"name": "脚垫尾箱垫", "fill": "CCCCFF", "items": [["专用脚垫", "00CCFF"], ["专用尾箱垫", "00CCFF"], ["防踢垫", "00CCFF"], ["宠物垫", "00CCFF"], ["汽车地胶", "00CCFF"], ["一次性脚垫", "00CCFF"]]}, {"name": "汽车内饰", "fill": "CCCCFF", "items": [["香水香薰", "00CCFF"], ["摆件挂件", "00CCFF"], ["手机支架", "00CCFF"], ["方向盘套", "00CCFF"], ["车载旅行床", "00CCFF"], ["驾车个人", "00CCFF"], ["防滑垫", "00CCFF"], ["置物袋箱", "00CCFF"], ["遮阳挡帘", "00CCFF"], ["竹炭包", "00CCFF"], ["车用纸巾", "00CCFF"]]}, {"name": "汽车零配件", "fill": "CCCCFF", "items": [["轮胎", "00CCFF"], ["汽车照明", "00CCFF"], ["雨刮器", "00CCFF"], ["油品", "00CCFF"], ["刹车制动", "00CCFF"], ["外观配件", "00CCFF"], ["内饰配件", "00CCFF"], ["滤芯", "00CCFF"], ["火花塞", "00CCFF"], ["蓄电池", "00CCFF"], ["变速箱", "00CCFF"], ["发动机", "00CCFF"], ["车用附件", "00CCFF"], ["冷却系统", "00CCFF"]]}, {"name": "清洗美容", "fill": "CCCCFF", "items": [["洗车机", "00CCFF"], ["洗车水枪", "00CCFF"], ["补漆修复", "00CCFF"], ["镀晶打蜡", "00CCFF"], ["修车补胎", "00CCFF"], ["车掸", "00CCFF"], ["蜡拖", "00CCFF"], ["除蜡除胶剂", "00CCFF"], ["玻璃水", "00CCFF"], ["清洗养护剂", "00CCFF"], ["外观保养", "00CCFF"], ["防冻液", "00CCFF"], ["添加剂", "00CCFF"], ["洗车配件", "00CCFF"]]}, {"name": "外饰防护", "fill": "CCCCFF", "items": [["汽车车衣", "00CCFF"], ["装饰灯具", "00CCFF"], ["装饰贴", "00CCFF"], ["防爆隔热膜", "00CCFF"], ["雨眉", "00CCFF"], ["晴雨挡", "00CCFF"], ["防护密封条", "00CCFF"], ["改色膜", "00CCFF"], ["车牌架", "00CCFF"], ["轮胎防滑链", "00CCFF"], ["漆面保护膜", "00CCFF"]]}, {"name": "安全自驾", "fill": "CCCCFF", "items": [["灭火器", "00CCFF"], ["汽车维修", "00CCFF"], ["防冻抗寒", "00CCFF"], ["应急救援", "00CCFF"], ["节油省钱", "00CCFF"], ["安全座椅", "00CCFF"], ["汽车防盗", "00CCFF"], ["导航安全", "00CCFF"], ["自驾野营", "00CCFF"], ["远行必备", "00CCFF"], ["防刮防撞", "00CCFF"], ["自驾储物", "00CCFF"], ["倒车安全", "00CCFF"]]}, {"name": "电瓶车", "fill": "CCCCFF", "items": [["电动车整车", "00CCFF"], ["电动车装备", "00CCFF"], ["骑行装备", "00CCFF"], ["电动车配件", "00CCFF"], ["电动车维修", "00CCFF"]]}, {"name": "摩托及配件", "fill": "CCCCFF", "items": [["摩托车头盔", "00CCFF"], ["骑士装备", "00CCFF"], ["摩托车配件", "00CCFF"], ["摩托车雨衣", "00CCFF"], ["机油养护", "00CCFF"], ["摩托车车灯", "00CCFF"], ["摩托车电瓶", "00CCFF"], ["摩托车维修", "00CCFF"], ["摩托车整车", "00CCFF"]]}]}, {"name": "家装", "fill": "FFCC99", "subs": [{"name": "灯饰照明", "fill": "FFCC99", "items": [["吸顶灯", "FFCC00"], ["吊灯", "FFCC00"], ["台灯", "FFCC00"], ["户外庭院灯", "FFCC00"], ["简灯", "FFCC00"], ["射灯", "FFCC00"], ["壁灯", "FFCC00"], ["灯泡灯管", "FFCC00"], ["小夜灯", "FFCC00"], ["应急灯", "FFCC00"], ["落地灯", "FFCC00"], ["吊扇灯", "FFCC00"]]}, {"name": "五金工具", "fill": "FFCC99", "items": [["电动工具", "FFCC00"], ["手动工具", "FFCC00"], ["机电五金", "FFCC00"], ["测量工具", "FFCC00"], ["机械五金", "FFCC00"], ["气动工具", "FFCC00"], ["液压起重", "FFCC00"], ["紧固件", "FFCC00"], ["电气控制", "FFCC00"], ["刃具", "FFCC00"], ["安全检查", "FFCC00"], ["钢材", "FFCC00"], ["铝型材", "FFCC00"]]}, {"name": "卫浴五金", "fill": "FFCC99", "items": [["花洒龙头", "FFCC00"], ["坐便器", "FFCC00"], ["毛巾", "FFCC00"], ["置物架", "FFCC00"], ["浴室柜", "FFCC00"], ["台盆", "FFCC00"], ["蹬便器", "FFCC00"], ["地漏角阀", "FFCC00"], ["浴缸", "FFCC00"], ["晾衣架", "FFCC00"], ["卫浴配件", "FFCC00"], ["淋浴房", "FFCC00"], ["商用卫浴", "FFCC00"]]}, {"name": "电子电工", "fill": "FFCC99", "items": [["开关插座", "FFCC00"], ["接线板", "FFCC00"], ["电线", "FFCC00"], ["布线箱", "FFCC00"], ["电工配件", "FFCC00"], ["断路器", "FFCC00"]]}, {"name": "厨房五金", "fill": "FFCC99", "items": [["厨卫架类", "FFCC00"], ["水槽", "FFCC00"], ["龙头", "FFCC00"], ["沥水篮", "FFCC00"], ["拉篮", "FFCC00"], ["米桶", "FFCC00"], ["下水器", null], ["其他配件", null]]}, {"name": "监控安防", "fill": "FFCC99", "items": [["监控摄像机", "FFCC00"], ["门铃", "FFCC00"], ["监控配件", "FFCC00"], ["防盗报警", "FFCC00"], ["消防报警", "FFCC00"], ["智能家居", "FFCC00"]]}, {"name": "墙地面", "fill": "FFCC99", "items": [["墙纸背景墙", "FFCC00"], ["地板", "FFCC00"], ["美缝剂", "FFCC00"], ["油漆涂料", "FFCC00"], ["防水材料", "FFCC00"], ["瓷砖", "FFCC00"], ["环保除味", null], ["集成吊顶", null], ["板材木方", null], ["水管管材", null], ["隔音隔热", null]]}, {"name": "家用五金", "fill": "FFCC99", "items": [["指纹锁", "FFCC00"], ["机械锁", "FFCC00"], ["其他锁", "FFCC00"], ["家具五金", "FFCC00"], ["拉手", "FFCC00"], ["门用五金", "FFCC00"], ["窗用五金", "FFCC00"], ["绳子", "FFCC00"], ["链子", "FFCC00"], ["钩子", null]]}, {"name": "全屋定制", "fill": "FFCC99", "items": [["门", null], ["整体衣柜", null], ["橱柜", null], ["暖气片", null], ["榻榻米", null], ["窗", null], ["全屋空间", null], ["护墙板", null], ["淋浴房", null], ["楼梯", null], ["背景墙", null]]}, {"name": "劳保用品", "fill": "FFCC99", "items": [["足部防护鞋", null], ["安全帽", "FFCC00"], ["耳塞", null], ["呼吸防护", null], ["防护手套", null], ["防护服", null], ["消防器材", null], ["眼/面部防护", null], ["坠落防护", null], ["绳网", null], ["隔离护栏", null], ["交通安全保护", null]]}]}, {"name": "家纺", "fill": "CCCCFF", "subs": [{"name": "四件套", "fill": "CCCCFF", "items": [["四件套", "FFCC00"], ["三件套", "FFCC00"], ["纯棉件套", "FFCC00"], ["多件套", "FFCC00"], ["婚庆套件", "FFCC00"], ["提花套件", "FFCC00"], ["贡缎套件", "FFCC00"]]}, {"name": "床单被套", "fill": "CCCCFF", "items": [["被套", "FFCC00"], ["床单", "FFCC00"], ["床裙床罩", "FFCC00"], ["床笠", "FFCC00"], ["床品配件", "FFCC00"], ["床幔", "FFCC00"]]}, {"name": "杯子被芯", "fill": "CCCCFF", "items": [["化纤被", "FFCC00"], ["蚕丝被", "FFCC00"], ["棉花被", "FFCC00"], ["驼毛被", "FFCC00"], ["羽绒被", "FFCC00"], ["儿童被", "FFCC00"]]}, {"name": "蚊帐凉席", "fill": "CCCCFF", "items": [["蒙古包蚊帐", "FFCC00"], ["竹席", "FFCC00"], ["宫廷蚊帐", "FFCC00"], ["冰丝席", "FFCC00"], ["导轨蚊帐", "FFCC00"], ["圆顶蚊帐", "FFCC00"], ["拉链蚊帐", "FFCC00"], ["藤席", "FFCC00"], ["牛皮席", "FFCC00"], ["凉席", "FFCC00"], ["麻将席", "FFCC00"]]}, {"name": "毛毯床垫", "fill": "CCCCFF", "items": [["床垫", "FFCC00"], ["床褥", "FFCC00"], ["毛毯", "FFCC00"], ["绒毯", "FFCC00"], ["电热毯", "FFCC00"], ["儿童床垫", "FFCC00"]]}, {"name": "枕芯枕套", "fill": "CCCCFF", "items": [["枕头", "FFCC00"], ["枕套", "FFCC00"], ["乳胶枕", "FFCC00"], ["枕巾", "FFCC00"]]}, {"name": "坐垫沙发垫", "fill": "CCCCFF", "items": [["夏凉沙发垫", "FFCC00"], ["四季沙发垫", "FFCC00"], ["夏凉坐垫", "FFCC00"], ["四季坐垫", "FFCC00"], ["飘窗垫", "FFCC00"], ["靠垫抱枕", "FFCC00"], ["椅垫坐垫", "FFCC00"], ["美臀坐垫", "FFCC00"]]}, {"name": "门帘窗帘", "fill": "CCCCFF", "items": [["防蚊门帘", null], ["成品窗帘", null], ["定制窗帘", null], ["窗纱", null], ["百叶帘", null], ["线帘挂帘", null], ["窗帘配件", null], ["布料刺绣", null]]}, {"name": "毛巾浴巾", "fill": "CCCCFF", "items": [["毛巾", null], ["浴巾", null], ["棉质毛浴巾", null], ["干发帽", null], ["擦手巾", null], ["浴袍浴裙", null], ["毛浴巾套装", null]]}, {"name": "桌布防尘罩", "fill": "CCCCFF", "items": [["桌布桌旗", "FFCC00"], ["沙发套", "FFCC00"], ["床头罩", "FFCC00"], ["椅套", "FFCC00"], ["万能罩", "FFCC00"], ["桌椅套装", "FFCC00"], ["餐垫餐巾", "FFCC00"], ["挂毯", "FFCC00"]]}, {"name": "家居壁饰", "fill": "CCCCFF", "items": [["装饰画", "FFCC00"], ["墙贴", null], ["钟表闹钟", null], ["贴饰", null], ["挂钩壁饰", null], ["照片墙", "FFCC00"], ["相框画框", null]]}, {"name": "儿童床品", "fill": "CCCCFF", "items": [["儿童被套", "FFCC00"], ["儿童被子", "FFCC00"], ["儿童床单", "FFCC00"], ["儿童床垫", "FFCC00"], ["儿童套件", "FFCC00"], ["儿童毯子", "FFCC00"], ["儿童枕套", "FFCC00"], ["儿童枕芯", "FFCC00"], ["婴童床品", "FFCC00"], ["凉席蚊帐", null]]}, {"name": "摆件花艺", "fill": "CCCCFF", "items": [["花瓶花饰", "FFCC00"], ["装饰摆件", "FFCC00"], ["香薰蜡烛", "FFCC00"], ["装饰器皿", "FFCC00"], ["创意饰品", "FFCC00"], ["工艺伞扇", "FFCC00"], ["特色手工艺", "FFCC00"], ["雕刻工艺", "FFCC00"], ["风铃挂件", "FFCC00"]]}, {"name": "纯棉床品", "fill": "CCCCFF", "items": [["纯棉四件套", "FFCC00"], ["纯棉被套", "FFCC00"], ["纯棉床单", "FFCC00"], ["纯棉被芯", "FFCC00"], ["纯棉枕套", "FFCC00"], ["纯棉床裙", "FFCC00"], ["纯棉床笠", "FFCC00"]]}]}, {"name": "美妆", "fill": "FFCC99", "subs": [{"name": "面膜", "fill": "FFCC99", "items": [["面膜贴", null], ["撕拉式面膜", null], ["罐装式面膜", null], ["面膜粉", null]]}, {"name": "美发假发", "fill": "FFCC99", "items": [["洗发水", null], ["护法润发", null], ["染发烫发", null], ["定型造型", null], ["假发", null]]}, {"name": "美容美体仪", "fill": "FFCC99", "items": [["美容仪器", null], ["口腔护理", null], ["美体塑身", null]]}, {"name": "彩妆香氛", "fill": "FFCC99", "items": [["BB/CC霜", null], ["粉饼", null], ["粉底遮瑕", null], ["高光修容", null], ["海绵美容蛋", null], ["化妆刷", null], ["睫毛彩妆", null], ["美妆工具", null], ["眉笔眉粉", null], ["蜜粉散粉", null], ["腮红胭脂", null], ["香水香氛", null], ["眼线/眼影", null], ["指甲彩妆", null], ["妆前隔离", null], ["定妆喷雾", null]]}, {"name": "护肤套装", "fill": "FFCC99", "items": [["补水套装", null], ["谈化细纹", null], ["控油", null], ["美白", null], ["祛痘套装", null]]}, {"name": "口红唇膏", "fill": "FFCC99", "items": [["唇部护理", null], ["唇彩唇蜜", null], ["口红唇膏", null]]}, {"name": "面部清洁", "fill": "FFCC99", "items": [["T区清洁", null], ["洁面乳", null], ["面部按摩霜", null], ["去角质", null], ["卸妆", null]]}, {"name": "男士护理", "fill": "FFCC99", "items": [["男士唇膏", null], ["男士防晒", null], ["护肤", null], ["面部清洁", null], ["彩妆", null], ["面膜", null], ["香水", null], ["乳霜精华", null], ["爽肤水", null], ["剃须护理", null], ["洗护沐浴", null], ["眼部护理", null]]}, {"name": "身体清护", "fill": "FFCC99", "items": [["手部保养", null], ["精油芳疗", null], ["美胸护理", null], ["沐浴用品", null], ["女性护理", null], ["身体乳", null], ["脱毛护理", null], ["洗发护发", null], ["纤体瘦身", null], ["足部护理", null]]}, {"name": "水乳面霜", "fill": "FFCC99", "items": [["唇部护理", null], ["防晒修复", null], ["面部精华", null], ["祛斑美白", null], ["乳液面霜", null], ["爽肤水", null], ["眼部护理", null]]}]}, {"name": "家具", "fill": "CCCCFF", "subs": [{"name": "书房家具", "fill": "CCCCFF", "items": [["电脑桌", "FFCC00"], ["电脑椅", "FFCC00"], ["书桌", "FFCC00"], ["书柜", "FFCC00"], ["书架", "FFCC00"], ["按摩椅", "FFCC00"], ["书房成套", "FFCC00"]]}, {"name": "桌椅凳子", "fill": "CCCCFF", "items": [["电脑桌椅", "FFCC00"], ["餐桌餐椅", "FFCC00"], ["学习桌椅", "FFCC00"], ["矮凳", "FFCC00"], ["折叠凳躺椅", "FFCC00"], ["换鞋凳", "FFCC00"], ["折叠桌凳", "FFCC00"], ["吊篮吊椅", "FFCC00"], ["麻将桌", "FFCC00"], ["吧台", "FFCC00"], ["收纳凳", "FFCC00"]]}, {"name": "办公商用", "fill": "CCCCFF", "items": [["办公家具", "FFCC00"], ["货架", "FFCC00"], ["展柜", "FFCC00"], ["超市家具", "FFCC00"], ["城市家具", "FFFFFF"], ["服装店家具", "FFFFFF"]]}, {"name": "餐厅家具", "fill": "CCCCFF", "items": [["餐桌", "FFCC00"], ["餐椅", "FFCC00"], ["餐边柜", "FFCC00"], ["酒柜酒架", "FFCC00"], ["折叠桌", "FFCC00"], ["红木餐厅家具", "FFCC00"]]}, {"name": "儿童家具", "fill": "CCCCFF", "items": [["高低子母床", "FFCC00"], ["儿童学习桌", "FFCC00"], ["儿童床单", "FFCC00"], ["婴儿床", "FFCC00"], ["儿童沙发", "FFCC00"], ["儿童凳", "FFCC00"], ["儿童餐椅", "FFCC00"], ["儿童椅", "FFCC00"], ["儿童床垫", "FFCC00"]]}, {"name": "户外庭院", "fill": "CCCCFF", "items": [["花架花几", "FFFFFF"], ["吊床秋千", "FFCC00"], ["折叠躺椅", "FFCC00"], ["吊篮摇椅", "FFCC00"], ["休闲桌椅", "FFCC00"], ["遮阳伞", "FFCC00"], ["遮阳亭", null]]}, {"name": "门厅家具", "fill": "CCCCFF", "items": [["鞋柜鞋架", "FFCC00"], ["玄关柜", "FFCC00"], ["换鞋凳", "FFCC00"], ["屏风", "FFCC00"], ["角几角柜", null], ["博古架", null]]}, {"name": "卧室家具", "fill": "CCCCFF", "items": [["实木床", "FFCC00"], ["衣柜", "FFCC00"], ["床垫", "FFCC00"], ["床头柜", "FFCC00"], ["布艺床", "FFCC00"], ["皮艺床", "FFCC00"], ["梳妆台/凳", "FFCC00"], ["衣帽架", "FFCC00"], ["斗柜", "FFCC00"], ["乳胶床垫", "FFCC00"], ["镜子", "FFCC00"], ["床板床架", "FFCC00"]]}, {"name": "客厅家具", "fill": "CCCCFF", "items": [["沙发", "FFCC00"], ["茶几", "FFCC00"], ["电视柜", "FFCC00"], ["懒人沙发", "FFCC00"], ["沙发椅", "FFCC00"], ["角几边几", "FFCC00"], ["沙发床", "FFCC00"], ["玄关柜", "FFCC00"]]}, {"name": "柜子架子", "fill": "CCCCFF", "items": [["佛柜", "FFCC00"], ["壁柜", "FFCC00"], ["飘窗柜", "FFCC00"], ["脸盆架", "FFCC00"], ["保险箱", "FFCC00"], ["餐边柜", "FFCC00"], ["置物架", "FFCC00"]]}]}, {"name": "手机", "fill": "FFCC99", "subs": [{"name": "二手数码", "fill": "FFCC99", "items": [["二手手机", "FFCC00"], ["二手平板", "FFCC00"], ["二手笔记本", "FFCC00"], ["二手相机", "FFCC00"]]}, {"name": "耳机麦克风", "fill": "FFCC99", "items": [["蓝牙耳机", "FFCC00"], ["耳机耳麦", "FFCC00"], ["麦克风话筒", "FFCC00"], ["MP3", "FFCC00"], ["录音笔", "FFCC00"], ["复读机", "FFCC00"], ["品牌耳机", "FFCC00"]]}, {"name": "蓝牙耳机", "fill": "FFCC99", "items": [["入耳式", "FFCC00"], ["头戴式", "FFCC00"], ["商务通话", "FFCC00"], ["运动耳机", "FFCC00"], ["降噪耳机", "FFCC00"]]}, {"name": "相机", "fill": "FFCC99", "items": [["单反相机", "FFCC00"], ["微单", "FFCC00"], ["摄像机", "FFCC00"], ["拍立得 ", "FFCC00"], ["运动相机", "FFCC00"], ["胶卷相机", "FFCC00"], ["相机配件", "FFCC00"]]}, {"name": "音响影视", "fill": "FFCC99", "items": [["蓝牙音响", "FFCC00"], ["广场舞音响", "FFCC00"], ["扩音器", "FFCC00"], ["家庭影院", "FFCC00"], ["网络盒子", "FFCC00"], ["多媒体音响", "FFCC00"], ["儿童故事机", "FFCC00"], ["影音配件", "FFCC00"]]}, {"name": "手机", "fill": "FFCC99", "items": [["智能机", "FFFFFF"], ["功能机", "FFFFFF"], ["vivo", "FFFFFF"], ["OPPO", "FFFFFF"], ["小米", "FFFFFF"], ["HUAWEI", "FFFFFF"], ["iphone", "FFFFFF"], ["魅族", "FFFFFF"], ["中兴", "FFFFFF"], ["努比亚", "FFFFFF"], ["三星", "FFFFFF"]]}, {"name": "智能设备", "fill": "FFCC99", "items": [["智能健康", "FFCC00"], ["智能家居", "FFCC00"], ["翻译机", "FFCC00"], ["智能手环 智能手表", "FFCC00"], ["智能摄像", "FFCC00"], ["智能机器人", "FFCC00"], ["无人机", "FFCC00"], ["VR头盔", "FFCC00"]]}, {"name": "小米", "fill": "FFCC99", "items": [["小米", "FFFFFF"], ["红米", "FFFFFF"], ["黑鲨", "FFFFFF"]]}, {"name": "数码配件", "fill": "FFCC99", "items": [["自拍杆", null], ["充电器充电线", null], ["数码收纳包", null], ["读卡器 扩展器", null], ["手机饰品", null]]}, {"name": "充电配件", "fill": "FFCC99", "items": [["数据线", null], ["充电器充电线", null], ["排查", null]]}, {"name": "壳膜支架", "fill": "FFCC99", "items": [["手机壳", null], ["手机膜", null], ["手机支架", null]]}, {"name": "充电宝", "fill": "FFCC99", "items": [["各类充电宝", "FFCC00"]]}]}, {"name": "电器", "fill": "CCCCFF", "subs": [{"name": "电视", "fill": "CCCCFF", "items": [["电视机", "FFCC00"], ["平面电视", "FFCC00"], ["曲面电视", "FFCC00"], ["4K电视", "FFCC00"], ["LED电视", "FFCC00"], ["机顶盒", "FFCC00"]]}, {"name": "冰箱", "fill": "CCCCFF", "items": [["冰箱", "FFCC00"], ["冷柜", "FFCC00"], ["三门冰箱", "FFCC00"], ["双门冰箱", "FFCC00"], ["对开门冰箱", "FFCC00"], ["多门冰箱", "FFCC00"]]}, {"name": "厨房大电", "fill": "CCCCFF", "items": [["油烟机", "FFCC00"], ["燃气灶", "FFCC00"], ["烟灶套装", "FFCC00"], ["消毒柜", "FFCC00"], ["洗碗机", "FFCC00"], ["嵌入式厨电", "FFCC00"], ["冷柜", "FFCC00"], ["酒柜", "FFCC00"], ["集成灶", "FFCC00"]]}, {"name": "西式厨电", "fill": "CCCCFF", "items": [["微波炉", "FFCC00"], ["破壁机", "FFCC00"], ["净水器", "FFCC00"], ["电烤箱", "FFCC00"], ["多功能锅", "FFCC00"], ["面包机", "FFCC00"], ["榨汁机", "FFCC00"], ["电炸锅", "FFCC00"], ["咖啡机", "FFCC00"]]}, {"name": "中式厨电", "fill": "CCCCFF", "items": [["电饭煲", "FFCC00"], ["电压力锅", "FFCC00"], ["电磁炉", "FFCC00"], ["电热水壶", "FFCC00"], ["电火锅", "FFCC00"], ["积水即", "FFCC00"], ["豆浆机", "FFCC00"], ["电热饭盒 ", "FFCC00"], ["电煮蛋器", "FFCC00"]]}, {"name": "个体保健", "fill": "CCCCFF", "items": [["剃须刀", "FFFFFF"], ["电吹风", "FFCC00"], ["美发工具", "FFCC00"], ["保健护具", "FFCC00"], ["美容仪", "FFCC00"], ["口腔护理", "FFCC00"], ["电动牙刷", "FFCC00"], ["电子秤", "FFCC00"], ["按摩椅", "FFCC00"], ["足浴盆", "FFCC00"]]}, {"name": "生活电器", "fill": "CCCCFF", "items": [["电风扇吊扇", "FFCC00"], ["吸尘器", "FFCC00"], ["熨衣熨斗", "FFCC00"], ["灭蚊器", "FFCC00"], ["除湿机", "FFCC00"], ["取暖器", "FFCC00"], ["空气净化器", "FFCC00"], ["加湿/香薰机", "FFCC00"], ["扫地机器人", "FFCC00"], ["干衣机", "FFCC00"], ["洗地机", "FFCC00"]]}, {"name": "洗衣机", "fill": "CCCCFF", "items": [["洗衣机", "FFCC00"], ["烘干机", "FFCC00"], ["波轮洗衣机", "FFCC00"], ["滚筒洗衣机", "FFCC00"], ["双缸洗衣机", "FFCC00"], ["洗烘一体机", "FFCC00"]]}, {"name": "空调", "fill": "CCCCFF", "items": [["空调", "FFCC00"], ["壁挂式空调", "FFCC00"], ["立柜式空调", "FFCC00"], ["移动式空调", "FFCC00"], ["窗机", "FFCC00"], ["中央空调", "FFCC00"]]}, {"name": "热水器", "fill": "CCCCFF", "items": [["电热水器", "FFCC00"], ["燃气热水器", "FFCC00"], ["电热水龙头", "FFCC00"], ["厨宝", "FFCC00"], ["空气源热水器", "FFCC00"], ["太阳能热水器", "FFCC00"]]}]}, {"name": "电脑", "fill": "FFCC99", "subs": [{"name": "台式电脑", "fill": "FFCC99", "items": [["电脑整机", "FFCC00"], ["一体机", "FFCC00"], ["DIY电脑", "FFCC00"]]}, {"name": "3C配件", "fill": "FFCC99", "items": [["笔记本配件", "FFCC00"], ["电子书配件", "FFCC00"], ["平板配件", "FFCC00"], ["USB周边", "FFCC00"], ["学习机配件", "FFCC00"], ["电脑包", "FFCC00"]]}, {"name": "办公设备", "fill": "FFCC99", "items": [["办公耗材", "FFCC00"], ["办公配件", "FFCC00"], ["办公用纸", "FFCC00"], ["保险箱", "FFCC00"], ["打印机", "FFCC00"], ["点钞机", "FFCC00"], ["胶带", null], ["考勤门禁", null], ["碎纸机", "FFCC00"], ["投影仪", "FFCC00"]]}, {"name": "外设配件", "fill": "FFCC99", "items": [["键盘", "FFCC00"], ["鼠标", "FFCC00"], ["显示器", "FFCC00"], ["移动存储", "FFCC00"], ["显卡 CPU", "FFCC00"], ["摄像头", "FFCC00"], ["游戏手柄", "FFCC00"]]}, {"name": "笔记本电脑", "fill": "FFCC99", "items": [["小米笔记本", "FFCC00"], ["神舟笔记本", "FFCC00"], ["联想笔记本", "FFCC00"], ["游戏本", "FFCC00"], ["轻薄本", "FFCC00"], ["华为笔记本", "FFCC00"], ["苹果笔记本", "FFCC00"], ["戴尔笔记本", "FFCC00"], ["华硕笔记本", "FFCC00"]]}, {"name": "平板电脑", "fill": "FFCC99", "items": [["联想平板", "FFCC00"], ["ipad", "FFCC00"], ["台电平板 ", "FFCC00"], ["华为平板", "FFCC00"], ["三星平板", "FFCC00"], ["荣耀平板", "FFCC00"]]}, {"name": "网络设备", "fill": "FFCC99", "items": [["路由器", "FFCC00"], ["网络摄像头", "FFCC00"], ["网卡", null], ["交换机", null]]}, {"name": "游戏电玩", "fill": "FFCC99", "items": [["游戏机", "FFCC00"], ["电玩配件", null], ["电玩卡带", null]]}, {"name": "学习机", "fill": "FFCC99", "items": [["学习机", "FFCC00"], ["点读机", "FFCC00"], ["电子书", "FFCC00"], ["翻译笔", "FFCC00"], ["电子词典", "FFCC00"]]}]}, {"name": "运动", "fill": "CCCCFF", "subs": [{"name": "健身瑜伽", "fill": "CCCCFF", "items": [["筋膜枪", "FFCC00"], ["跳舞毯", null], ["瑜伽垫", null], ["哑铃 杠铃", null], ["跳绳", null], ["甩脂机", "FFCC00"], ["跑步机", "FFCC00"], ["拉力器", null], ["动感单车 ", "FFCC00"], ["呼啦圈", null]]}, {"name": "休闲运动", "fill": "CCCCFF", "items": [["麻将机", "FFCC00"], ["飞镖", null], ["风筝", null], ["魔方", null]]}, {"name": "垂钓装备", "fill": "CCCCFF", "items": [["钓鱼支架", "FFFFFF"], ["鱼线", "FFFFFF"], ["鱼桶渔网虾笼", "FFFFFF"], ["鱼护", "FFFFFF"], ["鱼钩", "FFFFFF"], ["鱼饵", "FFFFFF"], ["铅坠铅皮", "FFFFFF"], ["浮漂", "FFFFFF"], ["钓鱼椅/凳", "FFFFFF"], ["钓鱼伞", "FFFFFF"], ["钓箱", "FFFFFF"], ["钓竿", "FFFFFF"], ["抄网", "FFFFFF"]]}, {"name": "自行车", "fill": "CCCCFF", "items": [["修车工具", null], ["自行车整车", "FFCC00"], ["自行车装备", "FFCC00"], ["骑行装备", "FFCC00"]]}, {"name": "竞技体育", "fill": "CCCCFF", "items": [["跆拳道武术", "FFCC00"], ["轮滑滑板", "FFCC00"], ["运动护具", "FFCC00"], ["游泳用具", "FFCC00"]]}, {"name": "户外装备", "fill": "CCCCFF", "items": [["帐篷", "FFCC00"], ["野餐烧烤", null], ["望远镜", null], ["睡袋", null], ["户外照明", null]]}, {"name": "运动配件", "fill": "CCCCFF", "items": [["双肩包", null], ["手套", null], ["防水箱包", null], ["腰包臂包", null], ["雨衣雨被", null], ["旅行箱包", null], ["头巾围巾", null], ["单肩背包", null], ["运动水壶", null], ["户外摄影包", null]]}, {"name": "游泳用品", "fill": "CCCCFF", "items": [["女士泳衣", null], ["儿童泳衣", null], ["泳镜泳帽", null], ["沙滩帽", null], ["沙滩裤", null], ["男士泳衣", null], ["救生衣", null]]}]}, {"name": "百货", "fill": "FFCC99", "subs": [{"name": "水杯餐具", "fill": "FFCC99", "items": [["保温杯壶", null], ["水杯水壶", null], ["碗碟盘子", null], ["叉勺筷子", null], ["茶杯茶具", "FFCC00"], ["酒杯酒具", null], ["餐具", null], ["保温保鲜饭盒", null], ["厨房用盆", null], ["餐具配件收纳", null]]}, {"name": "宠物用品", "fill": "FFCC99", "items": [["猫窝狗窝", "FFCC00"], ["水族鱼缸", "FFCC00"], ["猫粮狗粮", null]]}, {"name": "厨房烹饪", "fill": "FFCC99", "items": [["锅具水壶", null], ["厨房置物架", null], ["厨房小工具", null], ["碗碟筷子", null], ["刀具", null], ["菜板砧板", null], ["烹饪勺铲", null], ["厨房储物", null], ["烧烤用具", "FFCC00"], ["烘焙用具", "FFCC00"]]}, {"name": "日用百货", "fill": "FFCC99", "items": [["防护用品", null], ["雨伞雨具", null], ["电风扇", "FFCC00"], ["毛巾浴巾", null], ["居家鞋", null], ["家用五金", null], ["香薰除臭", null], ["钟表", null]]}, {"name": "节庆礼品", "fill": "FFCC99", "items": [["婚庆用品", null], ["孔明灯", null]]}, {"name": "个人护理", "fill": "FFCC99", "items": [["洗发洗护", null], ["沐浴清洁", null], ["口腔护理", null], ["身体护理", null]]}, {"name": "收纳整理", "fill": "FFCC99", "items": [["收纳篓", null], ["收纳包", null], ["防尘罩", null], ["收纳箱", "FFCC00"], ["收纳盒", "FFCC00"], ["熨烫洗晒", "FFCC00"], ["衣架", null]]}, {"name": "锅具水壶", "fill": "FFCC99", "items": [["炒锅", "FFCC00"], ["汤煲", "FFCC00"], ["锅组套装", "FFCC00"], ["平底锅", "FFCC00"], ["蒸锅", "FFCC00"], ["烧水壶", "FFCC00"], ["压力锅", "FFCC00"], ["不粘锅", "FFCC00"]]}, {"name": "清洁工具", "fill": "FFCC99", "items": [["拖把", null], ["扫帚", null], ["卫浴用品", null], ["剃须刀", "FFCC00"], ["垃圾袋垃圾桶", null], ["清洁用刷", null], ["脸盆水桶", null], ["玻璃清洁", null]]}, {"name": "文具教具", "fill": "FFCC99", "items": [["笔类", null], ["纸类", null], ["学生文教", null], ["计算器", null]]}, {"name": "纸品湿巾", "fill": "FFCC99", "items": [["抽纸", null], ["湿巾", null], ["厨房用纸", null], ["吸油纸", null], ["商用纸品", null]]}]}, {"name": "饰品", "fill": "CCCCFF", "subs": [{"name": "眼镜", "fill": "CCCCFF", "items": [["太阳镜", "FFCC00"], ["光学眼镜", "FFCC00"], ["防蓝光镜", "FFCC00"], ["眼镜配件", "FFCC00"]]}, {"name": "戒指", "fill": "CCCCFF", "items": []}, {"name": "耳饰", "fill": "CCCCFF", "items": []}, {"name": "颈饰", "fill": "CCCCFF", "items": []}, {"name": "摆件收纳", "fill": "CCCCFF", "items": []}, {"name": "手镯手链", "fill": "CCCCFF", "items": [["手链", "FFCC00"], ["佛珠手串", "FFCC00"]]}, {"name": "腕表", "fill": "CCCCFF", "items": [["智能手表", "FFCC00"], ["机械手表", "FFCC00"], ["儿童手表", "FFCC00"], ["石英手表", "FFCC00"]]}, {"name": "邮品字画", "fill": "CCCCFF", "items": [["书法绘画", null], ["邮品", null]]}]}, {"name": "母婴", "fill": "FFCC99", "subs": [{"name": "儿童喂养", "fill": "FFCC99", "items": [["水杯水壶", null], ["奶瓶奶嘴", null], ["儿童餐具", null]]}, {"name": "儿童寝居", "fill": "FFCC99", "items": [["凉席蚊帐", "FFCC00"], ["睡袋抱被", "FFCC00"], ["婴儿床", "FFCC00"], ["宝宝餐椅", "FFCC00"], ["儿童床品", "FFCC00"], ["儿童家具", "FFCC00"], ["摇篮摇椅", "FFCC00"]]}, {"name": "孕妈专区", "fill": "FFCC99", "items": [["孕妇装", null], ["孕妇裤", null]]}, {"name": "玩具文娱", "fill": "FFCC99", "items": [["积木乐高", "FFCC00"], ["早教益智", "FFCC00"], ["婴幼玩具", "FFCC00"], ["遥控模型", "FFCC00"], ["过家家玩具", "FFCC00"], ["变形人偶", "FFCC00"], ["公仔", "FFCC00"], ["沙画", "FFCC00"]]}, {"name": "潮玩动漫", "fill": "FFCC99", "items": [["盲盒", "FFCC00"], ["高达机甲", "FFCC00"], ["卡牌桌游", "FFCC00"], ["手办兵人", "FFCC00"], ["BJD娃娃", "FFCC00"]]}, {"name": "童车", "fill": "FFCC99", "items": [["电动车", "FFCC00"], ["头盔护具", "FFCC00"], ["轮滑", "FFCC00"], ["滑板车", "FFCC00"], ["三轮车", "FFCC00"], ["推车", "FFCC00"], ["自行车", "FFCC00"]]}, {"name": "书包文具", "fill": "FFCC99", "items": [["学习文具", null], ["书包背包", null], ["绘画用品", null], ["绘本图书", null]]}, {"name": "儿童洗护", "fill": "FFCC99", "items": [["洗澡用具", null], ["牙刷牙膏", null], ["洗浴护肤", null]]}]}], "com": [["汽车和摩托车", 0.1], ["汽车用品", 0.1], ["电器配件", 0.15], ["药店", 0.15], ["音频设备和音频、视频设备的配件", 0.08], ["食品杂货", 0.09], ["剃须刀和刀片", 0.11], ["日用化学品", 0.1], ["成年人的兴趣爱好", 0.1], ["维生素和膳食补充剂", 0.15], ["宠物卫生护理用品", 0.09], ["婴儿用品", 0.1], ["儿童的爱好兴趣", 0.1], ["房子和花园", 0.12], ["玩具", 0.1], ["存储卡和U盘", 0.08], ["书籍", 0.15], ["电脑配件", 0.08], ["电脑配件和笔记本电脑、电脑的外围设备", 0.08], ["电脑和笔记本电脑", 0.06], ["甜食制品", 0.09], ["隐形眼镜", 0.08], ["婴儿喂养", 0.09], ["美容设备", 0.12], ["美容和健康", 0.12], ["大家电", 0.08], ["个人卫生用品", 0.11], ["小家电", 0.08], ["家具", 0.12], ["医疗服务", 0.15], ["显示器", 0.08], ["热饮", 0.09], ["非嵌入式电器", 0.08], ["笔记本电脑", 0.06], ["教育", 0.15], ["服装、鞋子和配饰", 0.11], ["矫形器", 0.15], ["副药用商品", 0.15], ["卖家的礼券", 0.08], ["食品", 0.09], ["专业口腔护理用品", 0.15], ["Apple 智能手机", 0.05], ["智能手机和平板电脑", 0.08], ["宠物床", 0.09], ["儿童运动品", 0.09], ["运动营养", 0.15], ["康复器具", 0.08], ["制造与维修", 0.1], ["儿童纺织品", 0.09], ["电视机", 0.08], ["成人用品", 0.15], ["宠物用品", 0.09], ["新生儿用品", 0.09], ["宠物训练用品", 0.09], ["运动休闲用品", 0.11], ["学校用品、文具、设备", 0.1], ["数字商品", 0.11], ["轮胎", 0.1], ["电子烟和加热系统", 0.15]], "ban": [["Processor", "处理器"], ["Quadcopter Replacement Parts", "四轴飞行器更换部件"], ["Thermal Imager, Temperature Scanner", "热像仪，温度扫描仪"], ["Microcomputer", "微型计算机"], ["Echo Sounder", "回声测深仪"], ["Hifi Amplifier", "Hifi放大器"], ["Night Vision Device", "夜视仪"], ["Car Power Inverter", "车载电源逆变器"], ["Spare parts and consumables for 3D printer (not a pen)", "3D打印机的备件和消耗品（不是笔）"], ["LED Strip Light", "LED灯带"], ["Rangefinder", "测距仪"], ["Car Compressor", "汽车压缩机"], ["Radio", "无线电"], ["Airsoft & Pneumatics Accessories", "气枪及气动配件"], ["Laptop Matrix", "笔记本电脑矩阵"], ["Antennas & GSM Signal Amplifiers", "天线&GSM信号放大器"], ["Bulletproof Vest, Body Armor Helmet", "防弹背心，防弹衣头盔"], ["Hi-Fi Receiver", "高保真接收器"], ["Fuses & Relays", "保险丝和继电器"], ["Spare parts and accessories for hunting weapons", "狩猎武器的备件和配件"], ["Shooting Tripod", "拍摄三脚架"], ["Walkie-Talkie, Radio Station Antenna", "对讲机、电台天线"], ["Tactical, Weapon-Mounted Light", "战术的，武器装备的"], ["GPS Tracker", "GPS追踪器"], ["Manifold & Turbine", "歧管及涡轮"], ["Audio Power Amplifier", "音频功率放大器"], ["Car GPS Navigator", "车载GPS导航仪"], ["Auto ECU & Components", "汽车ECU及零部件"], ["Building Compressor", "建筑压缩机"], ["Car Antenna", "汽车天线"], ["Equipment Unloading System", "设备卸货系统"], ["Electrical Product Tips & Terminals", "电气产品提示及终端"], ["Gun Holster", "枪套,枪套"], ["Airsoft Bulletproof Vest, Unloading System", "气枪防弹背心，卸载系统"], ["Control, Measuring & Automation Equipment Components", "控制、测量和自动化设备组件"], ["TV Antenna", "电视天线"], ["Armory Bracket, Base", "军械库支架，底座"], ["Walkie-Talkie, Radio Station Accessories", "对讲机、电台配件"], ["Pipe Welding Machine", "管道焊接机"], ["Gun Buttstock", "枪托"], ["Rail Mount", "铁路安装"], ["Gun Handle", "枪柄"], ["Electrics for special equipment", "特殊设备用电器"], ["Road-building machinery", "筑路机械"], ["Wheel Hub, Wheel Bearing", "轮毂、轮毂轴承"], ["DECT Radiophone", "DECT无线电话"], ["Airsoft Weapon External Holster", "气枪武器外枪套"], ["LED Module", "LED模组"], ["Copy Machine", "复印机"], ["Car Bearings", "汽车轴承"], ["Professional Video Equipment", "专业视频设备"], ["Weapon Cleaning Machine, Box, Mat", "武器清洗机，盒子，垫子"], ["Gun Safe", "枪安全装置"], ["DVB-T2 Receiver", "DVB-T2接收器"], ["Bicycle Bearing", "自行车轴承"], ["Ship Sound Equipment", "船舶音响设备"], ["VoIP Phone", "VoIP电话"], ["Concrete Milling Machine, Grinding Machine", "混凝土铣床、磨床"], ["Mechanical, hydraulic wood splitter", "机械、液压劈木机"], ["LED Strip End Cap", "LED条形端盖"], ["Weapon Chamber", "武器室"], ["Vapor Barriers (In Sheets)", "蒸汽屏障(单张)"], ["Laptop", "笔记本电脑"], ["Assembled Computer", "装配中的计算机"], ["Server", "服务器"], ["Computer System Unit", "系统单元"], ["Action Camera", "运动相机"], ["Video Camera", "摄像机"], ["VR Headset", "VR眼镜"], ["Printer", "打印机"], ["3D Printer", "3D打印机"], ["Smart Watch", "智能手表"], ["Monitor", "显示器"], ["Barcode Scanner", "条码扫描器"], ["Camera Lens", "相机镜头"], ["Graphics Card", "显卡"], ["Game Console", "游戏机"], ["SSD/HDD Docking Station", "固态硬盘/硬盘扩展坞"], ["Projector", "放映机"], ["Headphones", "耳机"], ["Smartphone", "智能手机"], ["Compact Camera", "紧凑型摄像机"], ["Reflex Camera", "反光相机"], ["Electric Guitar", "电吉他"], ["Acoustic Guitar", "原声吉他"], ["Cooktop", "灶具面板"], ["Robot Vacuum Cleaner", "扫地机器人"], ["Household Vacuum Cleaner", "家用吸尘器"], ["Vertical Vacuum Cleaner", "立式吸尘器"], ["Capsule Coffee Machine", "胶囊咖啡机"], ["Built-In Coffee Machine", "嵌入式咖啡机"], ["Automatic Coffee Machine", "全自动咖啡机"]]};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fmt(n,d){return n.toLocaleString('zh-CN',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+
+/* reveal + count */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
+  }})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+
+/* nav highlight */
+var links=document.querySelectorAll('nav.side a');
+var so=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting){links.forEach(function(a){
+    a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section').forEach(function(s){so.observe(s)});
+
+/* ===== 选品 ===== */
+var selFilter='all', selCat='全部', selQ='';
+var catBar=$('catBar');
+['全部'].concat(DATA.groups.map(function(g){return g.name})).forEach(function(name){
+  var b=document.createElement('button');b.className='chipbtn'+(name==='全部'?' on':'');b.textContent=name;
+  b.onclick=function(){selCat=name;catBar.querySelectorAll('.chipbtn').forEach(function(x){x.classList.toggle('on',x===b)});renderSel()};
+  catBar.appendChild(b)});
+document.querySelectorAll('[data-f]').forEach(function(b){
+  b.onclick=function(){selFilter=b.dataset.f;
+    document.querySelectorAll('[data-f]').forEach(function(x){x.classList.toggle('on',x===b)});renderSel()}});
+$('selSearch').addEventListener('input',function(){selQ=this.value.trim();renderSel()});
+function itemCls(f){return f==='FFCC00'?'y':f==='00CCFF'?'c':f==='FFFFFF'?'w':'none'}
+function renderSel(){
+  var html='',shown=0;
+  DATA.groups.forEach(function(g){
+    if(selCat!=='全部'&&g.name!==selCat)return;
+    var total=0,yellow=0,subsHtml='';
+    g.subs.forEach(function(s){
+      var items=s.items.filter(function(it){
+        if(selFilter==='y'&&it[1]!=='FFCC00')return false;
+        if(selFilter==='n'&&it[1]==='FFCC00')return false;
+        if(selQ&&it[0].indexOf(selQ)<0)return false;
+        return true});
+      s.items.forEach(function(it){total++;if(it[1]==='FFCC00')yellow++});
+      if(!items.length)return;
+      shown+=items.length;
+      subsHtml+='<div class="sub"><div class="subname" style="background:#'+(s.fill||'FFCC99')+'">'+esc(s.name)+'</div><div class="items">'
+        +items.map(function(it){return '<span class="it '+itemCls(it[1])+'">'+esc(it[0])+'</span>'}).join('')
+        +'</div></div>'});
+    if(subsHtml)html+='<div class="cat"><div class="cathead"><span class="cn">'+esc(g.name)
+      +'</span><span class="cc">共 '+total+' 个品，<b>标黄推荐 '+yellow+' 个</b></span></div>'+subsHtml+'</div>'});
+  $('selList').innerHTML=html||'<div class="empty">没搜到这个品，换个词试试。</div>';
+}
+renderSel();
+
+/* ===== 禁售 ===== */
+function renderBan(){
+  var q=$('banSearch').value.trim().toLowerCase();
+  var list=DATA.ban.filter(function(b){return !q||b[1].indexOf(q)>=0||b[0].toLowerCase().indexOf(q)>=0});
+  $('banCount').textContent='共 '+list.length+' 类';
+  $('banList').innerHTML=list.length?list.map(function(b){
+    return '<div class="ban"><div class="bz">'+esc(b[1])+'</div><div class="be">'+esc(b[0])+'</div></div>'}).join('')
+    :'<div class="empty">名单里没有这个词——但上架前再核对一遍类目名。</div>';
+}
+$('banSearch').addEventListener('input',renderBan);renderBan();
+
+/* ===== 佣金 ===== */
+var comSorted=false;
+function renderCom(){
+  var q=$('comSearch').value.trim();
+  var list=DATA.com.filter(function(c){return !q||c[0].indexOf(q)>=0});
+  if(comSorted)list=list.slice().sort(function(a,b){return b[1]-a[1]});
+  $('comList').innerHTML=list.length?list.map(function(c){
+    return '<button class="comrow" data-rate="'+(c[1]*100)+'" data-name="'+esc(c[0])+'" title="点一下带入定价演算">'
+      +'<span class="cn2">'+esc(c[0])+'</span>'
+      +'<span class="track"><span class="fill" style="display:block" data-w="'+(c[1]/0.15*100)+'"></span></span>'
+      +'<span class="cv">'+Math.round(c[1]*100)+'%</span></button>'}).join('')
+    :'<div class="empty">没搜到这个类目。</div>';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    document.querySelectorAll('#comList .fill').forEach(function(f){f.style.width=f.dataset.w+'%'})})});
+  document.querySelectorAll('#comList .comrow').forEach(function(r){
+    r.onclick=function(){
+      $('pCom').value=r.dataset.rate;
+      $('pComFrom').textContent='已带入：'+r.dataset.name+' '+r.dataset.rate+'%';
+      calcPrice();
+      document.getElementById('pricing').scrollIntoView({behavior:'smooth'});
+    }});
+}
+$('comSearch').addEventListener('input',renderCom);
+$('comSort').onclick=function(){comSorted=!comSorted;
+  this.textContent=comSorted?'恢复原表顺序':'按佣金从高到低';
+  this.classList.toggle('on',comSorted);renderCom()};
+renderCom();
+
+/* ===== 物流 ===== */
+/* 档位: [名称, 说明, 最小重g, 最大重g, 三边和上限, 最长边上限, 货值下限, 货值上限, 计抛?] */
+var TIERS=[
+ ['超级轻小件','Extra Small · 1–500克 · 货值≤1500₽',1,500,90,60,0,1500,false],
+ ['低客单标准件','Budget · 501克–25公斤 · 货值≤1500₽',501,25000,150,60,0,1500,false],
+ ['轻小件','Small · 1克–2公斤 · 货值1501–7000₽',1,2000,150,60,1501,7000,false],
+ ['大件','Big · 2.001–25公斤 · 货值1501–7000₽ · 计抛',2001,25000,250,150,1501,7000,true],
+ ['高客单轻小件','Premium Small · 1克–5公斤 · 货值7001–25万₽',1,5000,250,150,7001,250000,false],
+ ['高客单大件','Premium Big · 5.001–25公斤 · 货值7001–25万₽ · 计抛',5001,25000,310,150,7001,250000,true]
+];
+/* 每档三条: [速度, 时效, 自提首重, 自提每克, 上门首重, 上门每克] */
+var CHANS=[
+ [['特快 Express','5–10天',3,.045,null,null],['标准 Standard','10–15天',3,.035,null,null],['经济 Economy','20–25天',3,.025,null,null]],
+ [['特快 Express','5–10天',23,.033,null,null],['标准 Standard','10–15天',23,.025,null,null],['经济 Economy','20–25天',23,.017,null,null]],
+ [['特快 Express','5–10天',16,.045,19.5,.045],['标准 Standard','10–15天',16,.035,19.5,.035],['经济 Economy','12–17天',16,.025,19.5,.025]],
+ [['特快 Express','5–10天',36,.033,39.5,.033],['标准 Standard','10–15天',36,.025,39.5,.025],['经济 Economy','20–25天',36,.017,39.5,.017]],
+ [['特快 Express','5–10天',22,.045,25.5,.045],['标准 Standard','10–15天',22,.035,25.5,.035],['经济 Economy','13–18天',22,.025,25.5,.025]],
+ [['特快 Express','5–10天',62,.033,65.5,.033],['标准 Standard','10–15天',62,.028,65.5,.028],['经济 Economy','20–25天',62,.023,65.5,.023]]
+];
+function calcLogi(){
+  var w=+$('lw').value||0,v=+$('lv').value||0;
+  var L=+$('ll').value||0,W=+$('lwd').value||0,H=+$('lh').value||0;
+  var mode=$('lmode').value, vol=L*W*H/12000;
+  $('volW').textContent=vol.toFixed(2);$('actW').textContent=(w/1000).toFixed(2);
+  var rows=[];
+  TIERS.forEach(function(t,ti){
+    CHANS[ti].forEach(function(c){
+      var billW=t[8]?Math.max(w,vol*1000):w;
+      var base=mode==='door'&&c[4]!=null?c[4]:c[2];
+      var per=mode==='door'&&c[5]!=null?c[5]:c[3];
+      var reasons=[];
+      if(w<t[2]||w>t[3])reasons.push('重量不在 '+t[2]+'–'+t[3]+' 克');
+      if(v<t[6]||v>t[7])reasons.push('货值不在本档');
+      if(L+W+H>t[4])reasons.push('三边和超 '+t[4]+' 厘米');
+      if(Math.max(L,W,H)>t[5])reasons.push('最长边超 '+t[5]+' 厘米');
+      if(mode==='door'&&c[4]==null)reasons.push('本渠道只送自提点');
+      rows.push({tier:t[0],desc:t[1],name:c[0],eta:c[1],base:base,per:per,
+        price:base+per*billW,billW:billW,vol:vol*1000>w&&t[8],ok:!reasons.length,why:reasons[0]||''});
+    })});
+  var okRows=rows.filter(function(r){return r.ok});
+  var best=okRows.length?Math.min.apply(null,okRows.map(function(r){return r.price})):null;
+  rows.sort(function(a,b){return (b.ok-a.ok)||(a.price-b.price)});
+  $('chanList').innerHTML=rows.map(function(r){
+    if(!r.ok)return '<div class="chan off"><div><div class="ct">'+r.tier+' · '+r.name+'</div>'
+      +'<div class="cm">'+r.desc+' · 时效 '+r.eta+'</div></div><div class="cp">'+r.why+'</div></div>';
+    return '<div class="chan'+(r.price===best?' best':'')+'"><div><div class="ct">'+r.tier+' · '+r.name
+      +(r.price===best?'<span class="tag">最便宜</span>':'')+'</div>'
+      +'<div class="cm">'+r.desc+' · 时效 '+r.eta+' · '+r.base+' 元 + '+r.per+' 元/克'
+      +(r.vol?' · 按体积重量 '+fmt(Math.round(r.billW))+' 克计费':'')+'</div></div>'
+      +'<div class="cp">'+fmt(r.price,2)+' <small>元</small></div></div>'}).join('');
+}
+['lw','lv','ll','lwd','lh','lmode'].forEach(function(id){
+  $(id).addEventListener('input',calcLogi);$(id).addEventListener('change',calcLogi)});
+calcLogi();
+
+/* ===== 定价 ===== */
+function calcPrice(){
+  var buy=+$('pBuy').value||0,ship=+$('pShip').value||0,com=(+$('pCom').value||0)/100,
+      rate=+$('pRate').value||0,usd=+$('pUsd').value||0,
+      prof=(+$('pProfit').value||0)/100,extra=(+$('pExtra').value||0)/100,
+      fin=+$('pFinal').value||0;
+  var cost=buy+ship, costR=cost*rate;
+  var denom=1-com-prof-extra;
+  var price=denom>0?cost/denom*rate:NaN;
+  var finY=rate?fin/rate:NaN, net=finY*(1-com)-cost, ratio=finY?net/finY:NaN;
+  $('oCost').innerHTML=fmt(cost,2)+' <small>元</small>';
+  $('oCostR').innerHTML=fmt(costR)+' <small>₽</small>';
+  $('oPrice').innerHTML=isNaN(price)?'算不了':fmt(price)+' <small>₽</small>';
+  $('oPriceU').innerHTML=isNaN(price)||!usd?'—':fmt(price/usd,2)+' <small>美元</small>';
+  $('oFinalY').innerHTML=isNaN(finY)?'—':fmt(finY,2)+' <small>元</small>';
+  $('oFinalU').innerHTML=usd?fmt(fin/usd,2)+' <small>美元</small>':'—';
+  var netEl=$('oNet');netEl.innerHTML=fmt(net,2)+' <small>元</small>';
+  netEl.className='ov '+(net>=0?'good':'bad');
+  var rEl=$('oRatio');rEl.textContent=isNaN(ratio)?'—':(ratio*100).toFixed(1)+'%';
+  rEl.className='ov '+(ratio>=0?'good':'bad');
+  var v=$('pVerdict');
+  if(denom<=0){v.className='verdict bad';v.textContent='佣金 + 利润率 + 额外利润已经超过 100%，这个价没法定，先降利润预期。'}
+  else if(net<0){v.className='verdict bad';
+    v.textContent='这个定价是亏的：每单亏 '+fmt(-net,2)+' 元。想留足利润，售价至少定到 '+fmt(price)+'₽。'}
+  else{v.className='verdict good';
+    v.textContent='这个定价能赚：每单净利润 '+fmt(net,2)+' 元，利润比 '+(ratio*100).toFixed(1)+'%。'}
+}
+['pBuy','pShip','pCom','pRate','pUsd','pProfit','pExtra','pFinal'].forEach(function(id){
+  $(id).addEventListener('input',calcPrice)});
+calcPrice();
+
+/* ===== 台账 ===== */
+var ledRows=[];
+function ledCalc(){
+  var price=+$('dPrice').value||0,cost=+$('dCost').value||0,
+      ship=+$('dShip').value||0,com=+$('dCom').value||0;
+  var tail=price*0.02, profit=price-cost-ship-com-tail;
+  return {name:$('dName').value||'未命名',price:price,cost:cost,ship:ship,com:com,
+          tail:tail,profit:profit,ratio:cost?profit/cost:NaN};
+}
+function ledPreview(){
+  var r=ledCalc();
+  $('dTail').value=fmt(r.tail,2)+' 元';
+  $('dPreview').innerHTML='这一单利润 <span style="color:'+(r.profit>=0?'var(--green)':'var(--red)')+'">'
+    +fmt(r.profit,2)+' 元</span>，利润率 '+(isNaN(r.ratio)?'—':(r.ratio*100).toFixed(1)+'%');
+}
+function renderLed(){
+  $('ledBody').innerHTML=ledRows.length?ledRows.map(function(r,i){
+    return '<tr><td>'+esc(r.name)+'</td><td>'+fmt(r.price,2)+'</td><td>'+fmt(r.cost,2)+'</td><td>'
+      +fmt(r.ship,2)+'</td><td>'+fmt(r.tail,2)+'</td><td>'+fmt(r.com,2)+'</td>'
+      +'<td style="font-weight:900;color:'+(r.profit>=0?'var(--green)':'var(--red)')+'">'+fmt(r.profit,2)+'</td>'
+      +'<td>'+(isNaN(r.ratio)?'—':(r.ratio*100).toFixed(1)+'%')+'</td>'
+      +'<td><button class="del" data-i="'+i+'">删</button></td></tr>'}).join('')
+    :'<tr><td colspan="9" style="text-align:left;color:var(--muted)">还没有记录，上面演算一单，点「记入台账」。</td></tr>';
+  document.querySelectorAll('.del').forEach(function(b){
+    b.onclick=function(){ledRows.splice(+b.dataset.i,1);renderLed()}});
+}
+['dName','dPrice','dCost','dShip','dCom'].forEach(function(id){
+  $(id).addEventListener('input',ledPreview)});
+$('dAdd').onclick=function(){ledRows.push(ledCalc());renderLed()};
+ledPreview();
+
+/* ===== 货源网站大全 ===== */
+var SOURCING=[
+['1 综合批发',[['阿里巴巴','http://1688.com'],['环球资源','http://qqzyw.com'],['环球华品','http://chinabrands.cn'],['义乌购','http://yiwugo.com'],['53货源','http://53shop.com'],['买购网','http://maigoo.com'],['乐万汇批发城','http://sphunpi.com'],['北极光供应链','http://aurorascm.com'],['浙江名营企业网','http://zj123.com']]],
+['2 五金 工业 机械 电子批发网',[['中国制造网','https://cn.made-in-china.com'],['中国供应商网','https://cn.china.cn'],['慧聪网','https://hc360.com'],['工品汇','https://vipmro.com'],['工邦邦','https://gongbangbang.com'],['西域','https://ehsy.com'],['网商网','https://onwsw.com'],['八方资源网','https://b2b168.com'],['世界工厂网','https://gongchang.com'],['环球贸易网','https://china.herostart.com'],['汽配人','https://qipeiren.com/peijian'],['产品网','https://2i-mars.com'],['一呼百应网','https://b2b.youboy.com'],['华强电子网','https://hqew.com'],['猎芯网','https://ichunt.com']]],
+['3 服装批发网',[['四季星座','https://571xz.com'],['骏韵服饰批发网','http://shuiyipifa.cn'],['中国服装','https://efu.com.cn'],['中国女装网','https://43er.com'],['档口网','https://dangkou.net'],['聚衣网','https://juyi5.cn'],['货捕头','https://hznzcn.com'],['搜款网','https://vvic.com/gz'],['杭州的网商园','https://wsy.com'],['广州17网','https://gz.17zwd.com'],['衣联网','https://eelly.com'],['一起做网店','https://51zwd.com'],['杭州女装网','https://hznzcn.com'],['315货源网','https://315hyw.com'],['深圳地摊网','https://szbdt.com'],['聚衣网（中老年女装）','https://juyi5.cn'],['批批网','https://pipipifa.com'],['全球内衣网','https://www.ny.ch']]],
+['4 美妆批发网',[['NALA美妆网','https://nala.com.cn'],['个秀名妆网','https://geshow.com'],['中妆网','https://zghzp.com'],['优分销','https://alifenxiao.com']]],
+['5 珠宝首饰批发网',[['批发户','https://pfhoo.com']]],
+['6 食品批发网',[['先冻网','http://xiandongmall.com/xdmall'],['58食品网','https://58food.com'],['食品代理网','https://spdl.com'],['众人店','https://zhongrendian.com']]],
+['7 医药批发网',[['360好药网','http://360haoyao.com']]],
+['8 母婴童装、玩具批发网',[['挚爱母婴网','https://babyzhiai.net'],['玩具巴巴','https://toybaba.com'],['生意网','https://3e3e.cn'],['乐贝贝童装批发网','https://lebeibei.com'],['织里童装网','https://zhilitongzhuang.com']]],
+['9 家纺家居批发网',[['191家纺网','https://91jf.com']]],
+['10 鞋包批发网',[['台州的开山网','https://k3.ch/web/welcome'],['中国鞋网','https://cnxz.cn'],['鞋都网','https://800vi.com'],['爱搜鞋','https://sooxie.com'],['新款网','https://xingfujie.cn/web'],['爱买卖','https://2mm.cn'],['美美淘','https://mmgg.com'],['中国鞋库网','https://cnxieku.com/index'],['购途网','https://go2.cn'],['鞋裤网','https://cnxieku.com/index'],['环球鞋网','https://shoes.net.cn'],['货源之家','https://huoyuanzhijia.com'],['箱包网','https://31bag.com'],['包牛牛','https://bao66.cn/web'],['郭煌网','https://seller.dhgate.com']]]
+];
+function renderSourcing(q){
+  q=(q||'').trim().toLowerCase();
+  var html='';
+  SOURCING.forEach(function(cat){
+    var items=cat[1].filter(function(it){
+      return !q||cat[0].toLowerCase().indexOf(q)>-1||it[0].toLowerCase().indexOf(q)>-1||it[1].toLowerCase().indexOf(q)>-1;});
+    if(!items.length)return;
+    html+='<h3 class="subh">'+esc(cat[0])+'</h3><div class="linkgrid">'
+      +items.map(function(it){return '<a href="'+it[1]+'" target="_blank" rel="noopener">'+esc(it[0])
+        +'<small>'+esc(it[1].replace(/^https?:\/\//,''))+'</small></a>'}).join('')+'</div>';
+  });
+  $('srcList').innerHTML=html||'<div class="empty">没搜到，换个词试试。</div>';
+}
+renderSourcing('');
+$('srcSearch').addEventListener('input',function(){renderSourcing(this.value)});
+
+/* ===== 全课件搜索 ===== */
+(function(){
+  var input=$('gSearch'),box=$('gResults');
+  var targets=[].slice.call(document.querySelectorAll('main section h2, main .kcard, main .step, main .ban, main .linkgrid a'));
+  function secName(el){var s=el.closest('section');var k=s?s.querySelector('.kicker'):null;return k?k.textContent.trim():'';}
+  input.addEventListener('input',function(){
+    var q=input.value.trim().toLowerCase();
+    if(q.length<1){box.innerHTML='';return;}
+    var hits=targets.filter(function(el){return el.textContent.toLowerCase().indexOf(q)>-1;}).slice(0,24);
+    if(!hits.length){box.innerHTML='<div class="none">没搜到「'+esc(input.value.trim())+'」</div>';return;}
+    box.innerHTML='';
+    hits.forEach(function(el){
+      var t=el.textContent.replace(/\s+/g,' ').trim();
+      var i=t.toLowerCase().indexOf(q);
+      var snip=(i>14?'…':'')+t.slice(Math.max(0,i-14),i+34)+'…';
+      var b=document.createElement('button');b.type='button';
+      b.innerHTML='<b>'+esc(secName(el))+'</b><br>'+esc(snip);
+      b.onclick=function(){
+        el.scrollIntoView({behavior:'smooth',block:'center'});
+        el.classList.remove('hl');void el.offsetWidth;el.classList.add('hl');
+      };
+      box.appendChild(b);
+    });
+  });
+})();
+
+</script>
+<footer id="lige-footer"><b>跨境长安李哥</b> · CROSS-BORDER · 今天就分享到这里，希望内容对你有帮助。跨境之路，咱们同行，一起加油。</footer>
+<script id="lige-reskin-js">
+(function(){try{
+ var els=document.querySelectorAll('section,article,[class*=card],[class*=panel]');
+ if(!('IntersectionObserver' in window)||!els.length)return;
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('lige-on');io.unobserve(e.target);}})},{threshold:.06});
+ els.forEach(function(el,i){if(i<400){el.classList.add('lige-reveal');io.observe(el);}});
+ setTimeout(function(){document.querySelectorAll('.lige-reveal').forEach(function(el){el.classList.add('lige-on');});},3500);
+}catch(e){}})();
+</script>
+<script id="lige-polish-js">
+(function(){var b=document.getElementById('lige-banner');if(!b)return;
+function set(){document.documentElement.style.setProperty('--lige-banner-h',b.offsetHeight+'px');}
+set();window.addEventListener('resize',set);
+if('ResizeObserver' in window)new ResizeObserver(set).observe(b);})();
+</script>
+</body>
+</html>
