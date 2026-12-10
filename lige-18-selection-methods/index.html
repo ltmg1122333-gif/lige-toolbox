@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跨境长安李哥 · 18条选品方法</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:#f4f4f4;color:#1a1a1a}
+#lige-banner{position:sticky;top:0;z-index:99;background:linear-gradient(100deg,#050505 55%,#1a1208 80%,#3a1e00);color:#fff;padding:18px 28px 16px;overflow:hidden;border-bottom:3px solid #ff7a00}
+#lige-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,122,0,.22) 48%,transparent 62%);transform:translateX(-120%);animation:shine 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,55%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
+.lige-en{color:#ff7a00;letter-spacing:.42em;font-size:11px;font-weight:700}
+.lige-brand{font-size:clamp(26px,4vw,40px);font-weight:900;line-height:1.15;margin:4px 0 2px}
+.lige-brand b{color:#ff7a00}
+.lige-sub{color:#d8d8d8;font-size:14px;letter-spacing:.18em}
+.lige-line{display:flex;align-items:center;gap:10px;margin-top:10px}
+.lige-line i{display:block;height:3px;background:#ff7a00;width:72px;border-radius:2px}
+.lige-line s{display:block;height:1px;background:#555;flex:1;text-decoration:none}
+.lige-line em{width:9px;height:9px;background:#ff7a00;transform:rotate(45deg);flex:none}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 20px 48px}
+.notice{background:#0a0a0a;color:#fff;border-left:6px solid #ff7a00;border-radius:12px;padding:18px 22px;line-height:1.8;font-size:15.5px}
+.notice b{color:#ffa940}
+.toolbar{position:sticky;top:132px;z-index:50;background:#fff;border:1px solid #e3e3e3;border-radius:12px;padding:12px;margin:18px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.toolbar input{flex:1;min-width:200px;padding:11px 14px;border:1.5px solid #ddd;border-radius:10px;font-size:16px}
+.toolbar input:focus{outline:none;border-color:#ff7a00}
+.chip{padding:9px 16px;border-radius:99px;border:1.5px solid #0a0a0a;background:#fff;font-weight:700;cursor:pointer;font-size:14px}
+.chip:hover,.chip.on{background:#ff7a00;border-color:#ff7a00;color:#fff}
+.count{color:#888;font-size:13px}
+.part h2{background:#0a0a0a;color:#fff;padding:16px 22px;border-radius:12px;font-size:22px;margin:34px 0 16px;border-bottom:3px solid #ff7a00}
+.card{background:#fff;border:1px solid #e6e6e6;border-radius:14px;padding:22px 26px;margin-bottom:16px;line-height:1.85;font-size:15.5px}
+.card h3{margin:0 0 12px;font-size:19px;border-left:5px solid #ff7a00;padding-left:12px}
+.card p{margin:8px 0}.card b{color:#c25300}
+.card ul,.card ol{margin:8px 0;padding-left:24px}.card li{margin:5px 0}
+.card li.sub{list-style:none;margin-left:-6px;color:#444}
+.quote{background:#fff4e8;border-left:4px solid #ff7a00;padding:12px 16px;border-radius:0 10px 10px 0;font-weight:700}
+blockquote{background:#fff4e8;border-left:4px solid #ff7a00;margin:12px 0;padding:12px 16px;border-radius:0 10px 10px 0}
+code{background:#f0f0f0;padding:1px 6px;border-radius:5px;font-size:14px}
+.twrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{background:#0a0a0a;color:#ffa940;padding:11px 13px;text-align:left;white-space:nowrap}
+td{border-bottom:1px solid #eee;padding:10px 13px;vertical-align:top}
+tr:nth-child(even) td{background:#fafafa}
+.hide{display:none}
+#lige-footer{background:#0a0a0a;color:#eee;text-align:center;padding:26px 20px;border-top:3px solid #ff7a00;letter-spacing:.12em}
+#lige-footer b{color:#ff7a00}
+@media(max-width:640px){#lige-banner{padding:14px 16px 12px}.lige-en{letter-spacing:.24em}.toolbar{top:118px}.card{padding:18px}}
+</style></head><body>
+<header id="lige-banner"><div class="lige-en">PRODUCT SELECTION · 18 METHODS</div><div class="lige-brand">跨境长安<b>李哥</b></div><div class="lige-sub">18条选品方法 · 选品 · 定价 · 物流</div><div class="lige-line"><i></i><em></em><s></s></div></header>
+<div class="wrap">
+<div class="notice"><b>先说清来源：</b>这 18 条整理自一位博主的选品分享视频，他做的是 <b>Shopee / TikTok 东南亚站（虾皮、TK）</b>，不是亚马逊。选品理念通用、值得学；但里面的具体参数（佣金、广告占比、加购率阈值、站点规则）<b>不能直接套到亚马逊</b>。文末第四部分专门做了「对亚马逊的适配判断」，哪些能用、哪些要改造，一条条写清了。整理日期：2026-11-22。</div>
+<div class="toolbar"><input id="q" type="search" placeholder="搜索关键词，如：加购率 / 九宫格 / 滞销">
+<button class="chip on" data-p="all">全部</button><button class="chip" data-p="part1">18条逐条</button><button class="chip" data-p="part2">方法论汇总</button><button class="chip" data-p="part3">Skill候选</button><button class="chip" data-p="part4">亚马逊适配</button>
+<span class="count" id="cnt"></span></div>
+<section class="part" id="part1"><h2>第一部分：18条逐条整理</h2>
+<article class="card"><h3>01 · 一个人做跨境电商：大胆犯错，慢慢赢</h3>
+<p><b>核心观点</b>：新手第一步不是找货源、问什么好卖，而是先搞清「适合自己的模式」。模式没想清，选再多品白搭。</p>
+<p><b>方法/步骤</b>：</p>
+<ol>
+<li><b>三种模式</b>要先定：</li>
+<li class="sub">一件代发：不囤货、风险低，适合新手跑通流程；</li>
+<li class="sub">自发货：适合珠三角沿海（离货源近、物流便宜），拿货价能压下来；</li>
+<li class="sub">海外仓：新手误以为要投很多，其实最初 7个产品、5000元、每款备30多件就能起步，但需 3-4个月运营经验。</li>
+<li><b>选平台</b>：推荐 Shopee / TikTok 东南亚，门槛低、不轻易封店；一张个人独资企业执照即可入驻。</li>
+<li><b>选品法一</b>：官方学习中心搜「周报」，看平台每周推的热搜热销款（找方向，不是照抄）→ 1688跨境专区找同类货，重点看三个指标：48小时揽收率&gt;98%、回头率高、产能稳（防断货）。<b>坑</b>：1688重量瞎填（1kg写500g），定价必亏。</li>
+<li><b>选品法二</b>：店雷达1688选品库，看近7天订单增长率高的款 → 点「全网投诉」功能，看它在东南亚各站点卖不卖得动 → 有销量+有利润+竞争不大，三个都满足就上。</li>
+<li><b>上架三个基础面</b>：标题写对（复制高销量标题再用AI优化）、价格对照市场区间价、广告要开（出过单的产品开自动广告，预算20-30，晚上6点后追加预算因为是购物高峰）。</li>
+<li>单店稳定日出10-20单后，多开店让工作密度饱和。</li>
+</ol>
+<p class="quote"><b>金句</b>：「跨境难的是无法说服那个一直在做准备的自己，其他的都不叫事。」</p>
+</article>
+<article class="card"><h3>02 · 一个店顶我三个不止：被表哥一句话干沉默</h3>
+<p><b>核心观点</b>：赚多赚少跟技术、货源、做多久都没关系。真正的差距是<b>选品逻辑</b>。</p>
+<p><b>方法/步骤</b>：</p>
+<ul>
+<li>表哥的做法：10个款各备50件，数据好空运跟200、海运同时走500，10个款里有3-4个卖得好，一周就追回成本。</li>
+<li><b>关键一句</b>：「我从来不选可能爆的款，我只选不可能滞销的款。」</li>
+<li>逻辑：猫抓板——养猫人必买、不买猫抓沙发，刚需高复购；单只只赚5个点没关系，它是流量入口，后面的猫窝、外出包才赚钱（二次消费）。</li>
+</ul>
+<p class="quote"><b>金句</b>：「不从可能爆的角度选，而从不可能滞销的角度选。」「你现在选品是靠猜，还是靠测？」</p>
+</article>
+<article class="card"><h3>03 · 上200个品一单没有，上5个却爆俩</h3>
+<p><b>核心观点</b>：不是上了多少，而是有没有看懂用户为什么买单。<b>不从国内热销里找，从刚冒头的第二三梯队找 + 看别人在骂什么</b>。</p>
+<p><b>方法/步骤</b>：</p>
+<ol>
+<li>第一步：不看卖爆的，只看1688趋势榜/生意参谋里<b>刚冒头、第二三梯队</b>的款（还没爆就发现）。</li>
+<li>第二步（关键）：<b>去看别人在骂什么</b>。案例：国内折叠行李架销量慢涨 → 到泰国搜同类，发现出租屋/公寓没衣帽间、雨季地面返潮会发霉，国内平平无奇的品在泰国是刚需 → 买家吐槽两点：没锁会自己弹开、底部空间浪费 → 找到升级款（布袋隔开能放鞋衣毛巾、上面锁住不弹开），一个品解决两个痛点，稳定日出10-20单。</li>
+</ol>
+<p class="quote"><b>金句</b>：「选品从来不是说你上了多少，而是你有没有看懂用户到底为什么买单。」</p>
+</article>
+<article class="card"><h3>04 · 做跨境最低启动成本：怎么分配、一个人能做吗</h3>
+<p><b>核心观点</b>：把账从头算一遍，东南亚从开店到出单每笔都有数。</p>
+<p><b>成本清单</b>：</p>
+<ul>
+<li>个人独资企业户：线上300，工商免费（需办公室租赁合同）；</li>
+<li>电脑：低配3000；</li>
+<li>网络：中国执照注册的TK/虾皮跨境店，自家WiFi就能登录（<b>坑</b>：所谓「本土店流量更大」是骗局，1000-1500卖店，流量大小跟店铺类型无关）；</li>
+<li>店铺保证金：虾皮3000，TK一国600（都有90天豁免，但仍先准备）；</li>
+<li>选品工具：月租/天租100；</li>
+<li>妙手ERP：60/3个月；</li>
+<li>广告：出单后要舍得开（1000左右），否则销量优势被别人抢走；</li>
+<li>流动资金：新手第一个月3000。</li>
+<li><b>合计8000多</b>。</li>
+</ul>
+<p><b>电商三要素</b>（类比餐馆）：产品力（菜好不好吃）、履约能力（上菜快不快）、达人视频（有没有人推荐）。三者强，新店一样出单。</p>
+<p class="quote"><b>金句</b>：「创业从来不是一开始就成功，而是用最小代价先看清楚一件事：你到底适不适合。」</p>
+</article>
+<article class="card"><h3>05 · 做跨境没有合作伙伴，只有还没下场的对手</h3>
+<p><b>核心观点</b>：做起来后，四类人会「吃你」——信息隔离是保护自己也是保护别人。</p>
+<p><b>四类风险</b>：</p>
+<ol>
+<li><b>供应商</b>：盯着你的补货量，量越集中他下场做同款的底气越足 → 分两家，每家只看一半；</li>
+<li><b>海外仓</b>：老板不会害你，但员工会截图卖你的品/国家/旺季/备货节奏 → 多用几家，每家只看一部分；</li>
+<li><b>最信任的人</b>：他不知道自己有多危险，随口说漏你的成本利润 → 别把全局告诉他，只让他知道自己卖了多少、拿多少（<b>这不是防他，是保护他</b>）；</li>
+<li><b>你自己</b>：晒收入、换车、升级办公室，把竞争风险全吸引过来，这双筷子最难防。</li>
+</ol>
+<p class="quote"><b>金句</b>：「这行没有合作伙伴，有的只是还没下场的竞争对手。知道全局的永远只能是你自己一个人。」</p>
+</article>
+<article class="card"><h3>06 · 能进场不算本事，扛得住在场、付得起下场才算</h3>
+<p><b>核心观点</b>：新手选品卖不动，是因为看到的新品背后都是预算充足的老卖家——你冲进去，广告成本下不来，动弹不得。</p>
+<p><b>方法/步骤</b>：</p>
+<ol>
+<li>案例：paper airplane（纸飞机）首批200清空、补1000，但ACOS 28%、毛利30%，投不起第二轮 → 停掉第三批。</li>
+<li><b>判断动作</b>：把类目前100名的新品全扒出来重看，看背后是不是老店铺（有其他盈利项目对冲）。</li>
+<li><b>正确思路</b>：搞清楚这个类目是「需要不断砸钱才能站稳」还是「比别人多发现一点需求/做差异化就有机会」。</li>
+<li>案例：国外老物件视频里，拉链钩子评论区高赞「对长美甲的人太友好」→ 围绕长美甲人群，去国外社媒搜吐槽（洗车卡拔不出、银行卡拔不出、鸡蛋不好拿）→ 专门围绕这群人做一系列产品，几乎没推广成本，利润自然上来。</li>
+</ol>
+<p class="quote"><b>金句</b>：「你光进去没用，你得站稳；站得稳没用，你还要下得了场。」</p>
+</article>
+<article class="card"><h3>07 · 烂到没救的品，也可能是金子（加购率）</h3>
+<p><b>核心观点</b>：新手有好的产品自己都发现不了——<b>看加购率</b>。</p>
+<p><b>方法/步骤</b>：</p>
+<ol>
+<li>案例：上了80几个产品一单没有，后台有个链接流量很低但<b>加购率16%</b>。</li>
+<li>判据：<b>非低价消耗品，加购率超过13%就有潜力</b>，离出单只差一小步。</li>
+<li>不出单只有两个原因：①没好评，买家不敢做第一个试错；②价格比竞品高一点点，被货比三家。</li>
+<li><b>好评要有本地元素</b>：买家好评图里背景是薄荷绿墙（东南亚热带风）、同色系墙裙（菲律宾常见设计）、地砖400×400；国内找的图一眼假。</li>
+<li>结果：一周后出了11单。</li>
+</ol>
+<p class="quote"><b>金句</b>：「看你是不是也是抱着金子的小孩。」</p>
+</article>
+<article class="card"><h3>08 · 老卖家心照不宣但不公开讲：怎么在品没火前找到它</h3>
+<p><b>核心观点</b>：真正找到早期品的方法，跟「数据工具看热销+1688搜同款」完全不同。</p>
+<p><b>方法/步骤</b>：</p>
+<ol>
+<li>反面案例：花2万开浴室置物架模具，月走2000+，4个月后1688出一模一样的。为什么？你卖得好→被人跟卖→跟卖的人去1688找厂家→厂家出货数据变漂亮→更多同行进来→一年变成5-10家。</li>
+<li><b>关键判据</b>：当1688上一个品有几十个厂家都能做、都有模具时，<b>这个数字本身就说明品已到末期</b>，此时进去只能比拿货量和价格。</li>
+<li><b>正确方法</b>：1688搜产品，盯紧「来图加工」「支持OEM」的真正厂家，看他们什么时候推出新模具/新品，且<b>只有1-2家在做时</b>要留意——扎根产业带的老师傅鼻子最灵，比平台/数据工具早3个月知道什么要火。</li>
+<li>看这个品国内刚有起色/验证过、国外还没火，就大胆做，越早越没人争，把时间差发挥到极致。</li>
+</ol>
+<p class="quote"><b>金句</b>：「那些产业带老师傅，才是选品界的真正祖师爷。」</p>
+</article>
+<article class="card"><h3>09 · 两个问题答错的人不适合干跨境（广告费与佣金）</h3>
+<p><b>核心观点</b>：广告费和达人佣金<b>不该摊进单品价格</b>，这是新手与老手的根本认知差。</p>
+<p><b>方法/步骤</b>：</p>
+<ol>
+<li><b>广告费</b>：类比外卖大战（满30减28，阿里买的不是单，是使用习惯和停留时长）。广告不是一锤子买卖：投1000跑100单=获客10块（微亏），但品跑起来后同样1000能跑500单=获客2块。→ 广告单独做表算，长期以<b>广告费占总销售额5%-8%</b>为目标优化，站上这个区间店就稳了。</li>
+<li><b>达人佣金</b>：佣金不是成本，是分润。案例利润率18%、月卖1万件，5000件自店、5000件达人带来给10%佣金 → 新手觉得少挣500件的10%，老手看到「又多挣了本该没有的5000件的8%」。把未来没发生的广告费、佣金全加进价格，价格太高，买家不买、达人也不愿带。</li>
+</ol>
+<p class="quote"><b>金句</b>：「边际成本递减——做生意必须懂这个逻辑。」</p>
+</article>
+<article class="card"><h3>10 · 10个品跑出7个就两步：不问什么能卖，只问什么在卖</h3>
+<p><b>核心观点</b>：从「靠感觉选」到「一选一个准」，只换了一个问题——<b>不问什么能卖，只问什么在卖</b>。</p>
+<p><b>方法/步骤</b>（以泰国女士帽子为例）：</p>
+<ol>
+<li>第一步：打开1688搜品类，先别急着找产品，看左边栏列出的款式/功能/材质（渔夫帽还是草帽、透气还是防晒），<b>把这些维度直接建成表头，并加上价格维度</b>。</li>
+<li>第二步：用工具/前台搜索该类目卖得好的 <b>Top 30</b>，一个个点开抄作业：第1名渔夫帽/防晒/纯棉/28块→填进去……填完30条抬头看：80%是渔夫帽、80%有防晒透气、价格集中25-40。</li>
+<li><b>这不是你猜的，是消费者用钱投票投出来的答案。</b></li>
+</ol>
+<p class="quote"><b>金句</b>：「不问什么能卖，只问什么在卖。」</p>
+</article>
+<article class="card"><h3>11 · 不要研究同行（四种定位策略）</h3>
+<p><b>核心观点</b>：饭桌上工厂老板一句话——「不要研究同行」。用透明发圈盒的四种人讲<b>选品四种定位策略</b>。</p>
+<p><b>四种策略</b>：</p>
+<ol>
+<li><b>对抗</b>：看别人卖得好就降价，少挣甚至不挣也要卖 → 活不长；</li>
+<li><b>并列</b>：不降价，加大一号、多出几个颜色 → 活不长；</li>
+<li><b>重新定位</b>：下面开口加小碗，卖给养猫的当宠物饮水机；</li>
+<li><b>填补</b>：下面加软管分出去，卖到越南给「出远门家里花没人浇」的需求。</li>
+</ol>
+<p><b>关键</b>：前两种（对抗、并列）是小卖家盯着同行的必然结果，也是内卷的开始；后两种（重新定位、填补）才是活路。</p>
+<p class="quote"><b>金句</b>：「对小卖家来说，盯着同行，你大概就只能走到并列和对抗，这往往就是内卷的开始。」</p>
+</article>
+<article class="card"><h3>12 · 最不适合干跨境的人，却成了选品最准的人（主图心理）</h3>
+<p><b>核心观点</b>：数据工具告诉你「结果」（别人验证过的爆款），但永远告诉不了你「买家为什么买」。方法：<b>模拟买家身份刷购物APP做记录</b>。</p>
+<p><b>方法/步骤</b>：</p>
+<ol>
+<li>晚上洗漱完，模拟买家，边刷东南亚购物APP边用小本子记：假如自己要买，第一眼看主图哪个位置、为什么停、第二眼看什么、最后为什么点进去。</li>
+<li>案例挑眉笔：第一眼不是看产品，是看效果图够不够大够清楚（2-3秒潜意识）；再看眉毛自然不自然；两关都过才看价格/销量/产品。</li>
+<li>大量练习后，刷到任何竞品主图马上能看出哪里不好，就有机会超过它。</li>
+<li>背后是卡尼曼的「快思考」（诺奖研究）。</li>
+</ol>
+<p class="quote"><b>金句</b>：「用户看主图不仅视觉习惯，背后更有用户自己都察觉不到的心理需求。」</p>
+</article>
+<article class="card"><h3>13 · 永远快别人一拍：跨境选品三层次（物理层/交互层/心理层）</h3>
+<p><b>核心观点</b>：看到产品卖得好，第一反应「算价格、做便宜点、改主图、送小东西」→ 永远慢一拍。<b>真正发现机会的角度是三层分析</b>。</p>
+<p><b>方法/步骤</b>（可乐开罐故事）：</p>
+<ul>
+<li>开可乐动作 → 做完美甲的女友怕弄坏指甲、大爷手关节不方便、餐厅服务员一天重复几十次 → 有需求，但「有需求」和「愿掏钱」是两回事。</li>
+<li><b>竞品分析三层次</b>：</li>
+<li class="sub"><b>物理层</b>：产品本身怎么样；</li>
+<li class="sub"><b>交互层</b>：用户从搜索、下单到回家使用，会不会遇到麻烦；</li>
+<li class="sub"><b>心理层</b>：用户为什么需要买、为什么愿为它花钱。</li>
+<li>用法：把这套思路拆成指令发给AI，让它把三层次一项项列出来 → 找3-5个竞品对着填。</li>
+</ul>
+<p class="quote"><b>金句</b>：「有需求和愿不愿意掏钱，是两回事。」</p>
+</article>
+<article class="card"><h3>14 · 豆包：依赖AI做跨境翻车现场（标题关键词）</h3>
+<p><b>核心观点</b>：新手最大误解——标题直接丢给AI翻译。案例：硬怼500个链接一单没有，因为自己都搜不到自己的产品。</p>
+<p><b>方法/步骤</b>：</p>
+<ol>
+<li>案例：包装板，豆包直接翻译的词 vs 关键词工具查的真实本地词（越南本地月搜索量约2.3万）。类比「手机贴膜」vs「iPhone 16钢化膜」——没人搜前者。</li>
+<li><b>正确两步</b>：</li>
+<li class="sub">①先用关键词工具核准搜索量，有数据才用；</li>
+<li class="sub">②把核准后的词丢给Gemini/GPT，要求<b>核心词不动</b>，只翻译后面的卖点/参数/场景。</li>
+<li>自己查过的词，换新类目还能用；抄别人的抄100遍还是不懂结构。</li>
+<li><b>违规重灾区</b>：核心关键词只能放一个。卖渔夫帽为了流量又加「登山帽」→ 违规（Shopee/TK都一样）。</li>
+</ol>
+<p class="quote"><b>金句</b>：「自己查过的下次还能用，抄别人的抄100遍还是不会。」</p>
+</article>
+<article class="card"><h3>15 · 跨境不是开个店挂几个链接就出单（三件事）</h3>
+<p><b>核心观点</b>：找不到方向时，日常就干三件事。</p>
+<p><b>方法/步骤</b>：</p>
+<ol>
+<li><b>选增长的类目</b>：宠物喂食器（陪伴经济，一直在增长，晚进半年一年都能活）；反面指尖陀螺（搜的人在减少，进去是接盘）。「增长期猪都能飞，饱和期你帮市场填坑。」</li>
+<li><b>做拼脑子的品</b>：手机壳/数据线长一模一样只能降价（比谁命长）；宠物用品/居家收纳升级/功能改良类可以升级功能、优化材质、做组合——不再拼便宜，拼脑子。<b>只能靠降价才卖得动=选错了。</b></li>
+<li><b>单子不是等来的，主动做两个操作</b>：</li>
+<li class="sub">①产品至少要有好评（一拖三人工干预，没人想做第一个试错的）；</li>
+<li class="sub">②后台商业分析里，把点击率、加购率最高的那批拿去推广（很多商品就差这一脚油门）。</li>
+</ol>
+<p class="quote"><b>金句</b>：「那些做得好的卖家，只不过是提前想清楚了而已。」</p>
+</article>
+<article class="card"><h3>16 · 老卖家心照不宣的找货源思路（不是找源头）</h3>
+<p><b>核心观点</b>：几乎所有人都教「避开二道贩子找源头」，<b>这从根本上就是错的</b>。</p>
+<p><b>方法/步骤</b>：</p>
+<ol>
+<li>案例：浴室置物架，越南卖38，1688拿货17扣物流几乎没挣；跑到温州产业带找到11块的厂，但<b>起订量2000</b>，100件做不了 → 工厂只接大单，二道贩子吃下大单拆成小单卖给档口。</li>
+<li><b>正确顺序</b>：不是一上来找源头，也不是懵懂去1688测品；而是<b>先想好这个品我要做 → 探出/套出成本底价 → 暂时拿不到工厂起订量时，先用1688/拼多多的现货过渡跑起来</b> → 半个月后每周出70多件、链接有数据支撑 → 再压拿货价和物流，利润自然上来。</li>
+<li><b>两个风险</b>：①利润微薄≠一定能爆；②前期1688测款货和后来的工厂货质量可能不一样——工厂做之前一定拿样品回来自己摸。</li>
+</ol>
+<p class="quote"><b>金句</b>：「先跑起来，有数据做支撑，你才有底去压成本。」</p>
+</article>
+<article class="card"><h3>17 · 九宫格选品（努力做 vs 吃苦做）</h3>
+<p><b>核心观点</b>：每周选一次品，一个月流量订单都有了。很多人每天忙但靠感觉选，这叫吃苦不叫努力。</p>
+<p><b>方法/步骤</b>（宠物外出背包案例，别人月销5-6千且售价比你拿货价低）：</p>
+<ol>
+<li>画<b>九宫格</b>：产品放中间，周围填尺寸、价格、功能、材质、外观、售后等。</li>
+<li>下载10个竞品的全部评论，一条条看买家在骂什么 → 填到对应格子（太闷不透气→材质；背带太勒→功能；开口太小猫进不去→尺寸）。</li>
+<li><b>哪一格骂得最多，钱就在哪一格。</b></li>
+<li>不是让你开模改款，而是拿这些缺点去1688/国内会员平台找<b>已经解决了这个问题的产品</b>上架就行。</li>
+<li>提效：豆包数据分析模式3分钟扒评论，1分钟发给豆包，1分钟填九宫格。</li>
+</ol>
+<p class="quote"><b>金句</b>：「28×26等于多少？你写在纸上再算呢——真正去做它就不麻烦。」</p>
+</article>
+<article class="card"><h3>18 · 遇到跨境狠人：新手为什么挖不到不内卷有利润的品</h3>
+<p><b>核心观点</b>：靠脑袋想，只能想出你见过的；翻热搜词，很多细分需求工具根本不收录——<b>真正好的品都是悄悄卖的</b>。</p>
+<p><b>方法/步骤</b>（渔具类三步法）：</p>
+<ol>
+<li>第一步：把一套指令给AI，让它捋「一个钓鱼人从出门到地方下杆、再收拾装备回家，每个环节需要什么、担心什么」全列出来。AI写的不一定对，我们不要它告诉什么品好卖，要的是<b>里面的动作</b>（如中鱼后把鱼取下来→「取」这个动作）。</li>
+<li>第二步：拿这个动作去拼多多搜（如「取鱼」），看下面冒出来的一堆产品（抓鱼怕手脏→抓鱼毛巾；怕被刺→防刺手套）。</li>
+<li>第三步（重要）：<b>验证国外买家买不买单</b> → 拿海外购物APP图搜同款，有1-2家在卖、有销量有利润就放心做；没人卖就去海外社媒看评论找需求、测一测，说不准你第一个做、第一个吃肉。</li>
+<li>案例对照：越南浴室用品，靠想只能说置物架/三脚架；真正有销量的是「浴室追剧神器」「浴室衣物防水挂袋」——热搜词上根本没有。</li>
+</ol>
+<p class="quote"><b>金句</b>：「当你习惯性靠脑袋想，你只能想出你见到的那些东西；真正好的品都是悄悄卖的。」</p>
+</article>
+</section>
+<section class="part" id="part2"><h2>第二部分：跨视频方法论汇总（15套可复用方法）</h2>
+<article class="card"><p>把18条里反复出现、真正可沉淀的方法抽出来，去重合并：</p>
+<div class="twrap"><table><thead><tr><th>#</th><th>方法名</th><th>核心逻辑</th><th>出自</th></tr></thead><tbody>
+<tr><td>1</td><td><b>模式优先</b></td><td>先定一件代发/自发货/海外仓，再选平台、选品</td><td>01</td></tr>
+<tr><td>2</td><td><b>不可能滞销法</b></td><td>不选「可能爆」的，选「刚需高复购、不可能滞销」的，前端引流后端赚钱</td><td>02</td></tr>
+<tr><td>3</td><td><b>刚冒头+看差评</b></td><td>只看第二三梯队，去目标市场看买家在骂什么，找解决痛点的升级款</td><td>03</td></tr>
+<tr><td>4</td><td><b>产业带早期品</b></td><td>盯「来图加工/OEM」厂的新模具，只有1-2家做时切入，赚时间差</td><td>08</td></tr>
+<tr><td>5</td><td><b>加购率淘金</b></td><td>非消耗品加购率&gt;13%即有潜力，补本地化好评+价格调整促成出单</td><td>07</td></tr>
+<tr><td>6</td><td><b>广告费/佣金分账</b></td><td>广告单表算，占比目标5-8%；佣金是分润不是成本，都不摊进单品价</td><td>09</td></tr>
+<tr><td>7</td><td><b>Top30属性统计</b></td><td>不问「什么能卖」问「什么在卖」，抄Top30的款式/功能/材质/价格建表统计</td><td>10</td></tr>
+<tr><td>8</td><td><b>四种定位策略</b></td><td>对抗/并列（内卷死路）vs 重新定位/填补（活路）——不研究同行</td><td>11</td></tr>
+<tr><td>9</td><td><b>九宫格+评论挖痛点</b></td><td>尺寸/价格/功能/材质/外观/售后九格，哪格骂得最多钱在哪格</td><td>17</td></tr>
+<tr><td>10</td><td><b>场景动作链选品</b></td><td>AI列用户全流程动作→拿动作词去拼多多/1688搜→海外图搜验证需求</td><td>18</td></tr>
+<tr><td>11</td><td><b>竞品三层次分析</b></td><td>物理层/交互层/心理层逐项拆，找3-5竞品对着填</td><td>13</td></tr>
+<tr><td>12</td><td><b>关键词核准再翻译</b></td><td>先关键词工具核准搜索量，再让AI核心词不动只翻译卖点；核心词只能一个</td><td>14</td></tr>
+<tr><td>13</td><td><b>主图心理模拟</b></td><td>模拟买家刷APP记录视线路径，练出「一眼看出竞品主图哪里不好」</td><td>12</td></tr>
+<tr><td>14</td><td><b>成本底价先探后跑</b></td><td>先套出成本底价→用1688现货过渡跑数据→有量再压成本；先拿样品验质量</td><td>16</td></tr>
+<tr><td>15</td><td><b>增长类目+拼脑子</b></td><td>选增长类目（非饱和），做可升级差异化的品，靠降价才卖得动=选错</td><td>15</td></tr>
+</tbody></table></div>
+<blockquote>一句话归纳这套体系的核心：<b>不从「什么好卖」出发（那是结果、人人看得见、必然内卷），而从「用户为什么买/在骂什么/没被满足的动作」出发，找到悄悄卖的早期品，用小成本跑数据验证，再放大。</b></blockquote></article>
+</section>
+<section class="part" id="part3"><h2>第三部分：可提炼成 Skill 的候选</h2>
+<article class="card"><p>结合你已有的 <code>linkfox-amazon-product-selection</code>（33个采集接口）+ 刚做好的 <code>亚马逊选品核算表</code>，这批方法论可以补上「<b>判断层</b>」——你现在缺的正是「采集之后怎么判」这一环。建议做成一个新 Skill（暂名 <code>amazon-selection-judge</code>），内置以下可调用的方法卡：</p>
+<div class="twrap"><table><thead><tr><th>方法卡</th><th>触发场景</th><th>输入</th><th>输出</th></tr></thead><tbody>
+<tr><td>竞品三层次分析</td><td>给定ASIN/竞品</td><td>3-5个竞品链接</td><td>物理层/交互层/心理层逐项表 + 机会点</td></tr>
+<tr><td>九宫格差评挖矿</td><td>给定ASIN</td><td>竞品评论（采集接口拉）</td><td>九宫格痛点分布 + 改良方向 + 对应货源关键词</td></tr>
+<tr><td>场景动作链</td><td>给定品类/人群</td><td>品类 + 目标人群</td><td>用户全流程动作 → 动作词 → 1688/亚马逊搜词 → 需求验证清单</td></tr>
+<tr><td>Top30属性统计</td><td>给定类目</td><td>类目Top30 ASIN</td><td>款式/功能/材质/价格分布统计 + 主流配置结论</td></tr>
+<tr><td>加购率/早期品判据</td><td>给定候选品数据</td><td>加购率、评论、价格</td><td>是否有潜力 + 临门一脚动作（好评/调价）</td></tr>
+<tr><td>四种定位策略审计</td><td>给定选品思路</td><td>你的差异化方案</td><td>落在对抗/并列/重新定位/填补哪一类 + 风险提示</td></tr>
+</tbody></table></div>
+<p><b>调用链</b>：LinkFox采集（数据）→ 方法卡判断（定性）→ 核算表（算利润）→ 一票否决项（合规/TRO/负毛利）→ 结论。</p></article>
+</section>
+<section class="part" id="part4"><h2>第四部分：对亚马逊站点的适配判断（重要）</h2>
+<article class="card"><p>这套方法有一半能直接用在你的亚马逊欧美日站，有一半要改造：</p>
+<p><b>✅ 直接可借鉴</b>：</p>
+<ul>
+<li>竞品三层次分析、九宫格差评挖矿、场景动作链、Top30属性统计、主图心理模拟、四种定位策略——这些是<b>用户研究方法</b>，跨平台通用，正好补上你老表「只算钱不判品」的短板。</li>
+<li>「不可能滞销」刚需高复购、「增长类目优先」、「拼脑子差异化」——选品哲学通用。</li>
+</ul>
+<p><b>⚠️ 必须改造，不能照搬</b>：</p>
+<ul>
+<li><b>加购率13%阈值</b>：Shopee/TK的加购率口径和亚马逊不同（亚马逊看的是CVR、购物车添加率），13%这个数不能直接套。</li>
+<li><b>广告费5-8%占比</b>：那是东南亚低客单的逻辑；亚马逊广告占比（ACOS/TACOS）受类目影响极大，你 $39-69 家居类目的合理ACOS完全不同。</li>
+<li><b>免费流量打法</b>：东南亚靠达人视频，亚马逊靠Listing权重+站内广告+评论体系，机制不同。</li>
+<li><b>「本土店骗局」「个人执照入驻」</b>：纯Shopee/TK知识点，与亚马逊无关。</li>
+<li><b>核心关键词只能放一个</b>：这是Shopee/TK规则，亚马逊标题可以合理布局多个相关词，别被误导。</li>
+</ul>
+<p><b>一句话</b>：把这套当「<b>选品判断的思维框架</b>」用，别当「亚马逊操作手册」用。它的价值在于教你「怎么看出一个品值不值得做」，不在于告诉你「亚马逊后台怎么点」。</p></article>
+<article class="card"><p>*整理完毕。原始转写文本（带时间戳）如需保留可单独导出；本文件为提炼版。*</p></article>
+</section>
+</div>
+<footer id="lige-footer"><b>跨境长安李哥</b> · CROSS-BORDER · 今天就分享到这里，希望内容对你有帮助。跨境之路，咱们同行，一起加油。</footer>
+<script>
+var q=document.getElementById('q'),cnt=document.getElementById('cnt'),part='all';
+function run(){
+  var kw=q.value.trim(),n=0;
+  document.querySelectorAll('.part').forEach(function(sec){
+    var secShow=(part==='all'||sec.id===part),vis=0;
+    sec.querySelectorAll('.card').forEach(function(c){
+      var ok=secShow&&(!kw||c.textContent.indexOf(kw)>-1);
+      c.classList.toggle('hide',!ok); if(ok){vis++;n++;}
+    });
+    sec.classList.toggle('hide',!secShow||vis===0);
+  });
+  cnt.textContent='显示 '+n+' 张卡片';
+}
+q.addEventListener('input',run);
+document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});
+  b.classList.add('on');part=b.dataset.p;run();
+});});
+run();
+</script>
+</body></html>
