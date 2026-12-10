@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>跨境长安李哥 · 工具箱精选</title>
-<meta name="description" content="26 个跨境与自媒体工具，按业务分好类，附老兵实测点评。跨境长安李哥整理。">
+<title>跨境长安李哥 · 工具箱（我的13个工具 + 精选26个开源工具）</title>
+<meta name="description" content="跨境长安李哥的39个工具：自己做的13个跨境工具 + 精选26个开源工具，按业务分好类，附实测点评。">
 <style>
-:root{--g:#0E9F6E;--gd:#087F5B;--gl:#E6F7EF;--ink:#16282f;--mut:#6b7d85;--bg:#f4f8f6;--line:#e0eae6;--card:#fff}
+:root{--g:#ff7a00;--gd:#e56a00;--gl:#fff1e6;--ink:#1a1a1a;--mut:#6b6b6b;--bg:#ffffff;--line:#ececec;--card:#fff}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
 a{color:var(--gd);text-decoration:none}
 a:hover{text-decoration:underline}
 .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-.hero{background:linear-gradient(135deg,#087F5B,#12A37A);color:#fff;padding:44px 0 38px}
+.hero{background:linear-gradient(135deg,#0a0a0a,#262626);color:#fff;padding:44px 0 38px}
 .hero .tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:4px 12px;border-radius:99px;font-size:12px;letter-spacing:.5px}
 .hero h1{margin:16px 0 8px;font-size:32px;line-height:1.3;letter-spacing:-.5px}
 .hero p{margin:0;opacity:.9;font-size:15px;max-width:700px}
@@ -23,10 +23,10 @@ a:hover{text-decoration:underline}
 .bar .wrap{display:flex;align-items:center;gap:14px;padding-top:11px;padding-bottom:11px}
 .nav{display:flex;gap:7px;overflow-x:auto;flex:1;scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
-.nav a{white-space:nowrap;font-size:13px;padding:6px 11px;border-radius:7px;background:#eef5f2;color:var(--gd)}
+.nav a{white-space:nowrap;font-size:13px;padding:6px 11px;border-radius:7px;background:#fff1e6;color:var(--gd)}
 .nav a:hover{background:var(--gl);text-decoration:none}
 .search input{width:190px;border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:13px;outline:none;background:#fff}
-.search input:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(14,159,110,.1)}
+.search input:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(255,122,0,.12)}
 main{padding:26px 0 10px}
 .cat{margin-bottom:38px}
 .cat-head{display:flex;align-items:baseline;gap:12px;border-left:4px solid var(--g);padding-left:12px}
@@ -35,7 +35,7 @@ main{padding:26px 0 10px}
 .cat-desc{margin:8px 0 16px 16px;color:var(--mut);font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
 .tool{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 17px;transition:.18s}
-.tool:hover{box-shadow:0 6px 20px rgba(8,127,91,.09);transform:translateY(-1px);border-color:#cfe5dc}
+.tool:hover{box-shadow:0 6px 20px rgba(255,122,0,.12);transform:translateY(-1px);border-color:#cfe5dc}
 .tool-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .tool h3{font-size:15px;margin:0;word-break:break-all}
 .badge{font-size:11px;padding:2px 8px;border-radius:5px;white-space:nowrap}
@@ -47,10 +47,10 @@ main{padding:26px 0 10px}
 .note{margin:0;background:#f6faf8;border-radius:8px;padding:9px 11px;font-size:13px;color:#33474e}
 .who{display:inline-block;background:var(--g);color:#fff;font-size:11px;padding:1px 7px;border-radius:4px;margin-right:7px}
 .meta{display:flex;gap:16px;margin-top:11px;font-size:12px}
-footer{background:#0d2b25;color:#cfe3dc;padding:30px 0;margin-top:30px;font-size:13px}
+footer{background:#0a0a0a;color:#d8d8d8;padding:30px 0;margin-top:30px;font-size:13px}
 footer b{color:#fff}
 .disclaimer{opacity:.72;font-size:12px;margin-top:12px;line-height:1.8}
-.sign{margin-top:16px;font-weight:600;color:#7ee0bb}
+.sign{margin-top:16px;font-weight:600;color:#ff7a00}
 .hide{display:none!important}
 .empty{text-align:center;color:var(--mut);padding:50px 0;display:none}
 @media(max-width:640px){.hero h1{font-size:25px}.hero{padding:32px 0 28px}.stats{gap:22px}.bar .wrap{flex-wrap:wrap}.search{width:100%}.search input{width:100%}.grid{grid-template-columns:1fr}}
@@ -59,25 +59,122 @@ footer b{color:#fff}
 <body>
 <header class="hero"><div class="wrap">
   <span class="tag">跨境长安李哥 · 个人精选</span>
-  <h1>26 个工具，按业务分好类</h1>
-  <p>我把收藏的开源工具按跨境、Lotmi / Ozon、亚马逊、闲鱼、自媒体、AI 工作台分了类，每个写了一句自己的判断。给同行省点时间，也把流量送回原作者那里。</p>
+  <h1>39 个工具：我的 13 个 + 精选 26 个</h1>
+  <p>上面 13 个是我自己做的跨境工具，打开就能用；下面 26 个是我收藏的开源工具，按业务分好类，每个写了一句自己的判断。给同行省点时间，也把流量送回原作者那里。</p>
   <div class="stats">
-    <div class="stat"><b>26</b><span>收录工具</span></div>
+    <div class="stat"><b>39</b><span>全部工具</span></div>
+    <div class="stat"><b>13</b><span>我的工具</span></div>
+    <div class="stat"><b>26</b><span>精选开源</span></div>
     <div class="stat"><b>7</b><span>业务分类</span></div>
-    <div class="stat"><b>25</b><span>原作者</span></div>
-    <div class="stat"><b>1</b><span>我的原创</span></div>
   </div>
 </div></header>
 <div class="bar"><div class="wrap">
-  <nav class="nav"><a href="#ozon">Lotmi / Ozon</a><a href="#cross">跨境电商 · 选品与运营</a><a href="#console">电商中控台 · Skill 导航</a><a href="#xianyu">闲鱼 · 二手交易</a><a href="#media">自媒体 · 短视频</a><a href="#agent">AI 工作台 · 效率</a><a href="#dev">开发 · 运维 · 素材</a></nav>
+  <nav class="nav"><a href="#mine">★ 我的13个工具</a><a href="#ozon">Lotmi / Ozon</a><a href="#cross">跨境电商 · 选品与运营</a><a href="#console">电商中控台 · Skill 导航</a><a href="#xianyu">闲鱼 · 二手交易</a><a href="#media">自媒体 · 短视频</a><a href="#agent">AI 工作台 · 效率</a><a href="#dev">开发 · 运维 · 素材</a></nav>
   <div class="search"><input id="q" placeholder="搜索工具名 / 关键词" autocomplete="off"></div>
 </div></div>
 <main class="wrap">
+<section class="cat" id="mine">
+      <div class="cat-head"><h2>★ 我的13个工具</h2><span class="cnt">13 个工具</span></div>
+      <p class="cat-desc">跨境长安李哥自己做的，打开网页就能用，不用安装</p>
+      <div class="grid"><article class="tool" data-kw="lige-amazon-profit-calculator 亚马逊利润速算 FBA/FBM 利润、佣金、广告保本一页算清。 我的工具">
+        <div class="tool-head"><span class="badge own">★ 我的工具</span><h3>亚马逊利润速算</h3></div>
+        <p class="desc">FBA/FBM 利润、佣金、广告保本一页算清。</p>
+        <div class="meta">
+          <a href="https://ltmg1122333-gif.github.io/lige-toolbox/lige-amazon-profit-calculator/" target="_blank" rel="noopener">打开使用 ↗</a>
+          <a href="https://github.com/ltmg1122333-gif/lige-toolbox/tree/main/lige-amazon-profit-calculator" target="_blank" rel="noopener">源码文件夹 ↗</a>
+        </div>
+      </article><article class="tool" data-kw="lige-walmart-profit-calculator 沃尔玛利润速算 WFS 履约费、佣金、利润一页算清。 我的工具">
+        <div class="tool-head"><span class="badge own">★ 我的工具</span><h3>沃尔玛利润速算</h3></div>
+        <p class="desc">WFS 履约费、佣金、利润一页算清。</p>
+        <div class="meta">
+          <a href="https://ltmg1122333-gif.github.io/lige-toolbox/lige-walmart-profit-calculator/" target="_blank" rel="noopener">打开使用 ↗</a>
+          <a href="https://github.com/ltmg1122333-gif/lige-toolbox/tree/main/lige-walmart-profit-calculator" target="_blank" rel="noopener">源码文件夹 ↗</a>
+        </div>
+      </article><article class="tool" data-kw="lige-amazon-selection-workbench 亚马逊选品工作台 · 粉丝模板 选品判断、市场体检、利润核算工作台。 我的工具">
+        <div class="tool-head"><span class="badge own">★ 我的工具</span><h3>亚马逊选品工作台 · 粉丝模板</h3></div>
+        <p class="desc">选品判断、市场体检、利润核算工作台。</p>
+        <div class="meta">
+          <a href="https://ltmg1122333-gif.github.io/lige-toolbox/lige-amazon-selection-workbench/" target="_blank" rel="noopener">打开使用 ↗</a>
+          <a href="https://github.com/ltmg1122333-gif/lige-toolbox/tree/main/lige-amazon-selection-workbench" target="_blank" rel="noopener">源码文件夹 ↗</a>
+        </div>
+      </article><article class="tool" data-kw="lige-amazon-selection-workbench-lite 亚马逊选品工作台 · 粉丝体验版 选品工作台体验版。 我的工具">
+        <div class="tool-head"><span class="badge own">★ 我的工具</span><h3>亚马逊选品工作台 · 粉丝体验版</h3></div>
+        <p class="desc">选品工作台体验版。</p>
+        <div class="meta">
+          <a href="https://ltmg1122333-gif.github.io/lige-toolbox/lige-amazon-selection-workbench-lite/" target="_blank" rel="noopener">打开使用 ↗</a>
+          <a href="https://github.com/ltmg1122333-gif/lige-toolbox/tree/main/lige-amazon-selection-workbench-lite" target="_blank" rel="noopener">源码文件夹 ↗</a>
+        </div>
+      </article><article class="tool" data-kw="lige-full-business-workbench 全业务工作台 v4 亚马逊 + 沃尔玛 + 自媒体全业务工作台。 我的工具">
+        <div class="tool-head"><span class="badge own">★ 我的工具</span><h3>全业务工作台 v4</h3></div>
+        <p class="desc">亚马逊 + 沃尔玛 + 自媒体全业务工作台。</p>
+        <div class="meta">
+          <a href="https://ltmg1122333-gif.github.io/lige-toolbox/lige-full-business-workbench/" target="_blank" rel="noopener">打开使用 ↗</a>
+          <a href="https://github.com/ltmg1122333-gif/lige-toolbox/tree/main/lige-full-business-workbench" target="_blank" rel="noopener">源码文件夹 ↗</a>
+        </div>
+      </article><article class="tool" data-kw="lige-sellersprite-jenny-courses 卖家精灵 Jenny老师课程清单 54 节课程清单，可搜索筛选。 我的工具">
+        <div class="tool-head"><span class="badge own">★ 我的工具</span><h3>卖家精灵 Jenny老师课程清单</h3></div>
+        <p class="desc">54 节课程清单，可搜索筛选。</p>
+        <div class="meta">
+          <a href="https://ltmg1122333-gif.github.io/lige-toolbox/lige-sellersprite-jenny-courses/" target="_blank" rel="noopener">打开使用 ↗</a>
+          <a href="https://github.com/ltmg1122333-gif/lige-toolbox/tree/main/lige-sellersprite-jenny-courses" target="_blank" rel="noopener">源码文件夹 ↗</a>
+        </div>
+      </article><article class="tool" data-kw="lige-sellersprite-live-courses 卖家精灵直播课 60 位讲师直播课清单。 我的工具">
+        <div class="tool-head"><span class="badge own">★ 我的工具</span><h3>卖家精灵直播课</h3></div>
+        <p class="desc">60 位讲师直播课清单。</p>
+        <div class="meta">
+          <a href="https://ltmg1122333-gif.github.io/lige-toolbox/lige-sellersprite-live-courses/" target="_blank" rel="noopener">打开使用 ↗</a>
+          <a href="https://github.com/ltmg1122333-gif/lige-toolbox/tree/main/lige-sellersprite-live-courses" target="_blank" rel="noopener">源码文件夹 ↗</a>
+        </div>
+      </article><article class="tool" data-kw="lige-amazon-selection-framework 亚马逊选品判断框架 选品判断思维框架讲义。 我的工具">
+        <div class="tool-head"><span class="badge own">★ 我的工具</span><h3>亚马逊选品判断框架</h3></div>
+        <p class="desc">选品判断思维框架讲义。</p>
+        <div class="meta">
+          <a href="https://ltmg1122333-gif.github.io/lige-toolbox/lige-amazon-selection-framework/" target="_blank" rel="noopener">打开使用 ↗</a>
+          <a href="https://github.com/ltmg1122333-gif/lige-toolbox/tree/main/lige-amazon-selection-framework" target="_blank" rel="noopener">源码文件夹 ↗</a>
+        </div>
+      </article><article class="tool" data-kw="lige-github-skill-library GitHub Skill 仓库 334 个 Skill 工具导航与筛选。 我的工具">
+        <div class="tool-head"><span class="badge own">★ 我的工具</span><h3>GitHub Skill 仓库</h3></div>
+        <p class="desc">334 个 Skill 工具导航与筛选。</p>
+        <div class="meta">
+          <a href="https://ltmg1122333-gif.github.io/lige-toolbox/lige-github-skill-library/" target="_blank" rel="noopener">打开使用 ↗</a>
+          <a href="https://github.com/ltmg1122333-gif/lige-toolbox/tree/main/lige-github-skill-library" target="_blank" rel="noopener">源码文件夹 ↗</a>
+        </div>
+      </article><article class="tool" data-kw="lige-global-platform-traffic 全球跨境平台流量查询 21 个跨境平台月访问量查询。 我的工具">
+        <div class="tool-head"><span class="badge own">★ 我的工具</span><h3>全球跨境平台流量查询</h3></div>
+        <p class="desc">21 个跨境平台月访问量查询。</p>
+        <div class="meta">
+          <a href="https://ltmg1122333-gif.github.io/lige-toolbox/lige-global-platform-traffic/" target="_blank" rel="noopener">打开使用 ↗</a>
+          <a href="https://github.com/ltmg1122333-gif/lige-toolbox/tree/main/lige-global-platform-traffic" target="_blank" rel="noopener">源码文件夹 ↗</a>
+        </div>
+      </article><article class="tool" data-kw="lige-erp-ui 全域智选 ERP Ozon ERP 界面演示（示例数据）。 我的工具">
+        <div class="tool-head"><span class="badge own">★ 我的工具</span><h3>全域智选 ERP</h3></div>
+        <p class="desc">Ozon ERP 界面演示（示例数据）。</p>
+        <div class="meta">
+          <a href="https://ltmg1122333-gif.github.io/lige-toolbox/lige-erp-ui/" target="_blank" rel="noopener">打开使用 ↗</a>
+          <a href="https://github.com/ltmg1122333-gif/lige-toolbox/tree/main/lige-erp-ui" target="_blank" rel="noopener">源码文件夹 ↗</a>
+        </div>
+      </article><article class="tool" data-kw="lige-ozon-learning-courseware Ozon 选品定价学习课件 选品、定价、物流、运营速查学习课件。 我的工具">
+        <div class="tool-head"><span class="badge own">★ 我的工具</span><h3>Ozon 选品定价学习课件</h3></div>
+        <p class="desc">选品、定价、物流、运营速查学习课件。</p>
+        <div class="meta">
+          <a href="https://ltmg1122333-gif.github.io/lige-toolbox/lige-ozon-learning-courseware/" target="_blank" rel="noopener">打开使用 ↗</a>
+          <a href="https://github.com/ltmg1122333-gif/lige-toolbox/tree/main/lige-ozon-learning-courseware" target="_blank" rel="noopener">源码文件夹 ↗</a>
+        </div>
+      </article><article class="tool" data-kw="lige-18-selection-methods 18条选品方法 Shopee/TikTok 博主选品理念整理，通用方法论。 我的工具">
+        <div class="tool-head"><span class="badge own">★ 我的工具</span><h3>18条选品方法</h3></div>
+        <p class="desc">Shopee/TikTok 博主选品理念整理，通用方法论。</p>
+        <div class="meta">
+          <a href="https://ltmg1122333-gif.github.io/lige-toolbox/lige-18-selection-methods/" target="_blank" rel="noopener">打开使用 ↗</a>
+          <a href="https://github.com/ltmg1122333-gif/lige-toolbox/tree/main/lige-18-selection-methods" target="_blank" rel="noopener">源码文件夹 ↗</a>
+        </div>
+      </article></div>
+    </section>
+
   <section class="cat" id="ozon">
       <div class="cat-head"><h2>Lotmi / Ozon</h2><span class="cnt">1 个工具</span></div>
       <p class="cat-desc">俄罗斯站专用 —— 官方物流运费、选品工具都在这</p>
       <div class="grid"><article class="tool" data-kw="lotmi-gls-calculator Lotmi / Ozon GLS 官方物流运费 × 利润计算器 —— 浏览器侧边栏扩展，选品时 alt+g 随时调出 我自己写的第一个产品。选品页按 alt+g，右侧滑出就算运费和毛利，六档自动落档，费率用官方 2026-08-24 版。做 Lotmi / Ozon 跨境的同行直接装。 Lotmi / Ozon">
-        <div class="tool-head"><span class="badge own">★ 我的原创</span><h3>lotmi-gls-calculator</h3></div>
+        <div class="tool-head"><span class="badge own">★ 我的原创</span><h3>Lotmi/Ozon 运费利润计算器 <span style="font-weight:400;font-size:12px;color:var(--mut)">lotmi-gls-calculator</span></h3></div>
         <p class="desc">Lotmi / Ozon GLS 官方物流运费 × 利润计算器 —— 浏览器侧边栏扩展，选品时 Alt+G 随时调出</p>
         <p class="note"><span class="who">李哥说</span>我自己写的第一个产品。选品页按 Alt+G，右侧滑出就算运费和毛利，六档自动落档，费率用官方 2026-08-24 版。做 Lotmi / Ozon 跨境的同行直接装。</p>
         <div class="meta">
@@ -90,8 +187,8 @@ footer b{color:#fff}
       <div class="cat-head"><h2>跨境电商 · 选品与运营</h2><span class="cnt">4 个工具</span></div>
       <p class="cat-desc">选品、Listing、合规，Amazon / Walmart / 通用线</p>
       <div class="grid"><article class="tool" data-kw="ecommerce-compliance-tax-logistics 面向平台与独立站卖家的跨境电商合规、税务、知识产权、海关、关税、hs 编码、履约、仓储、中国进口及清关流程。当用户询问某商品能否销售、上架、进口、出口、运输、履约或清关；是否需要认证、标签、授权、商标/知识产权审核、增值税/商品及服务税/销售税、oss/ioss/nexus、中国海关/ccc/gb 标准、hs 归类、关税、商业发票、原产地证（coo）、ddp/ddu、fba/fbm、海外仓、3pl、危险品、受限/禁售商品审核、海关单证，或 sku/发票/装箱单/物流/税务文件核对时使用。本 skill 以来源为先、以证据为约束；在缺少必要证据与验证时，不得给出最终的法律、税务、知识产权、海关、hs、关税、平台政策或数值结论。 合规、税务、hs 编码、关税、认证一次查清。上架前过一遍能少踩坑——但各国法规会变，最终一定以官方公告为准。 跨境电商 · 选品与运营">
-        <div class="tool-head"><span class="badge mute">无许可证 · 仅链接推荐</span><h3>ecommerce-compliance-tax-logistics</h3></div>
-        <p class="desc">面向平台与独立站卖家的跨境电商合规、税务、知识产权、海关、关税、HS 编码、履约、仓储、中国进口及清关流程。当用户询问某商品能否销售、上架、进口、出口、运输、履约或清关；是否需要认证、标签、…</p>
+        <div class="tool-head"><span class="badge mute">无许可证 · 仅链接推荐</span><h3>跨境合规税务查询 <span style="font-weight:400;font-size:12px;color:var(--mut)">ecommerce-compliance-tax-logistics</span></h3></div>
+        <p class="desc">合规、税务、关税、HS 编码、认证、清关一次查清，上架前过一遍少踩坑。</p>
         <p class="note"><span class="who">李哥说</span>合规、税务、HS 编码、关税、认证一次查清。上架前过一遍能少踩坑——但各国法规会变，最终一定以官方公告为准。</p>
         <div class="meta">
           <a href="https://github.com/SeaWork-Labs/ecommerce-compliance-tax-logistics" target="_blank" rel="noopener">原作者 ecommerce-compliance-tax-logistics ↗</a>
@@ -99,7 +196,7 @@ footer b{color:#fff}
         </div>
       </article>
 <article class="tool" data-kw="ai-cross-border-ecommerce-agent-toolkit ai 跨境电商运营智能体工具箱 · 把运营 sop 拆成 7 个可复用的 ai agent 工作流，含 prompt、模板与真实案例 把运营 sop 拆成 7 个可复用 agent，含 prompt 和模板。我带学员最看中的是它的流程拆解思路，不是代码本身。mit 开源，改起来放心。 跨境电商 · 选品与运营">
-        <div class="tool-head"><span class="badge ok">MIT · 可商用（留声明）</span><h3>AI-Cross-Border-Ecommerce-Agent-Toolkit</h3></div>
+        <div class="tool-head"><span class="badge ok">MIT · 可商用（留声明）</span><h3>AI 跨境运营智能体工具箱 <span style="font-weight:400;font-size:12px;color:var(--mut)">AI-Cross-Border-Ecommerce-Agent-Toolkit</span></h3></div>
         <p class="desc">AI 跨境电商运营智能体工具箱 · 把运营 SOP 拆成 7 个可复用的 AI Agent 工作流，含 Prompt、模板与真实案例</p>
         <p class="note"><span class="who">李哥说</span>把运营 SOP 拆成 7 个可复用 Agent，含 Prompt 和模板。我带学员最看中的是它的流程拆解思路，不是代码本身。MIT 开源，改起来放心。</p>
         <div class="meta">
@@ -108,7 +205,7 @@ footer b{color:#fff}
         </div>
       </article>
 <article class="tool" data-kw="1click-ecom-detailpage 一键生成高转化跨境电商主图与商品详情页的 ai agent skill 一键出主图和详情页，做 listing 的能省不少时间。ai 出的图当草稿用，别直接上架——平台图片规范自己过一遍。 跨境电商 · 选品与运营">
-        <div class="tool-head"><span class="badge mute">无许可证 · 仅链接推荐</span><h3>1click-ecom-detailpage</h3></div>
+        <div class="tool-head"><span class="badge mute">无许可证 · 仅链接推荐</span><h3>一键生成主图详情页 <span style="font-weight:400;font-size:12px;color:var(--mut)">1click-ecom-detailpage</span></h3></div>
         <p class="desc">一键生成高转化跨境电商主图与商品详情页的 AI Agent Skill</p>
         <p class="note"><span class="who">李哥说</span>一键出主图和详情页，做 Listing 的能省不少时间。AI 出的图当草稿用，别直接上架——平台图片规范自己过一遍。</p>
         <div class="meta">
@@ -117,8 +214,8 @@ footer b{color:#fff}
         </div>
       </article>
 <article class="tool" data-kw="amazon-sorftime-research-mcp-skill 亚马逊选品 之 listing全维度穿透分析报告  加上 全品类分析 ，关键词分析，差评分析 ，市场调研 等等。codex/claude code agent skill, amazon sorftime  mcp/西柚mcp/sif mcp/卖家精灵sellersprite 智能体skill.   亚马逊跨境电商skill工具集。 listing 全维度穿透 + 关键词 + 差评 + 市场调研，跟我日常三件套思路一致。注意它给的是估算模型，不是平台账本，别当真实销量信。 跨境电商 · 选品与运营">
-        <div class="tool-head"><span class="badge mute">无许可证 · 仅链接推荐</span><h3>amazon-sorftime-research-MCP-skill</h3></div>
-        <p class="desc">亚马逊选品 之 Listing全维度穿透分析报告 加上 全品类分析 ，关键词分析，差评分析 ，市场调研 等等。codex/claude code agent skill, amazon so…</p>
+        <div class="tool-head"><span class="badge mute">无许可证 · 仅链接推荐</span><h3>亚马逊选品穿透分析 <span style="font-weight:400;font-size:12px;color:var(--mut)">amazon-sorftime-research-MCP-skill</span></h3></div>
+        <p class="desc">亚马逊 Listing 全维度穿透分析：全品类、关键词、差评、市场调研一份报告看清。</p>
         <p class="note"><span class="who">李哥说</span>Listing 全维度穿透 + 关键词 + 差评 + 市场调研，跟我日常三件套思路一致。注意它给的是估算模型，不是平台账本，别当真实销量信。</p>
         <div class="meta">
           <a href="https://github.com/liangdabiao/amazon-sorftime-research-MCP-skill" target="_blank" rel="noopener">原作者 amazon-sorftime-research-MCP-skill ↗</a>
@@ -130,8 +227,8 @@ footer b{color:#fff}
       <div class="cat-head"><h2>电商中控台 · Skill 导航</h2><span class="cnt">2 个工具</span></div>
       <p class="cat-desc">想把运营流程搭成自己工作台的，从这两套模板起步</p>
       <div class="grid"><article class="tool" data-kw="zgg-ai-console-templates666 张滚滚的开源ai电商中控台模版库（ai 电商中控台模板库）｜40 套可在线体验、离线运行的电商工作台。作者：张滚滚（zarockfat），mit 开源。 张滚滚的 40 套电商中控台模板，mit 开源、可离线跑。想搭自己的运营工作台，拿模板改比从零写快得多。 电商中控台 · skill 导航">
-        <div class="tool-head"><span class="badge ok">MIT · 可商用（留声明）</span><h3>zgg-ai-console-templates666</h3></div>
-        <p class="desc">张滚滚的开源AI电商中控台模版库（AI 电商中控台模板库）｜40 套可在线体验、离线运行的电商工作台。作者：张滚滚（zarockfat），MIT 开源。</p>
+        <div class="tool-head"><span class="badge ok">MIT · 可商用（留声明）</span><h3>电商中控台模板库（40套） <span style="font-weight:400;font-size:12px;color:var(--mut)">zgg-ai-console-templates666</span></h3></div>
+        <p class="desc">张滚滚的 40 套电商中控台模板，可在线体验、离线运行，拿来改自己的工作台。</p>
         <p class="note"><span class="who">李哥说</span>张滚滚的 40 套电商中控台模板，MIT 开源、可离线跑。想搭自己的运营工作台，拿模板改比从零写快得多。</p>
         <div class="meta">
           <a href="https://github.com/zarockfat/zgg-ai-console-templates" target="_blank" rel="noopener">原作者 zgg-ai-console-templates ↗</a>
@@ -139,7 +236,7 @@ footer b{color:#fff}
         </div>
       </article>
 <article class="tool" data-kw="zgg-find-ecommerce-skills 张滚滚的电商 ai skill 导航：按平台与需求发现开源技能，包含中文目录、可安装导航 skill 和可视化网页。 按平台和需求找电商 ai skill，中文目录 + 可安装导航。跟这个页面思路相近，可以对照着看，作者同样是张滚滚。 电商中控台 · skill 导航">
-        <div class="tool-head"><span class="badge ok">MIT · 可商用（留声明）</span><h3>zgg-find-ecommerce-skills</h3></div>
+        <div class="tool-head"><span class="badge ok">MIT · 可商用（留声明）</span><h3>电商 AI Skill 导航 <span style="font-weight:400;font-size:12px;color:var(--mut)">zgg-find-ecommerce-skills</span></h3></div>
         <p class="desc">张滚滚的电商 AI Skill 导航：按平台与需求发现开源技能，包含中文目录、可安装导航 Skill 和可视化网页。</p>
         <p class="note"><span class="who">李哥说</span>按平台和需求找电商 AI Skill，中文目录 + 可安装导航。跟这个页面思路相近，可以对照着看，作者同样是张滚滚。</p>
         <div class="meta">
@@ -152,8 +249,8 @@ footer b{color:#fff}
       <div class="cat-head"><h2>闲鱼 · 二手交易</h2><span class="cnt">2 个工具</span></div>
       <p class="cat-desc">自动值守、API 逆向，做闲鱼的同行看这里</p>
       <div class="grid"><article class="tool" data-kw="xianyuapis 闲鱼算法逆向，闲鱼api，websockets自动运营，咸鱼ai agent基座 闲鱼 api 逆向 + websocket 自动运营。做闲鱼的看思路就行，平台风控紧，千万别高频批量。 闲鱼 · 二手交易">
-        <div class="tool-head"><span class="badge mute">无许可证 · 仅链接推荐</span><h3>XianYuApis</h3></div>
-        <p class="desc">闲鱼算法逆向，闲鱼api，websockets自动运营，咸鱼AI Agent基座</p>
+        <div class="tool-head"><span class="badge mute">无许可证 · 仅链接推荐</span><h3>闲鱼 API 自动运营基座 <span style="font-weight:400;font-size:12px;color:var(--mut)">XianYuApis</span></h3></div>
+        <p class="desc">闲鱼接口逆向 + 自动运营基座，给闲鱼 AI 客服当底座。</p>
         <p class="note"><span class="who">李哥说</span>闲鱼 API 逆向 + WebSocket 自动运营。做闲鱼的看思路就行，平台风控紧，千万别高频批量。</p>
         <div class="meta">
           <a href="https://github.com/cv-cat/XianYuApis" target="_blank" rel="noopener">原作者 XianYuApis ↗</a>
@@ -161,7 +258,7 @@ footer b{color:#fff}
         </div>
       </article>
 <article class="tool" data-kw="xianyuautoagent 智能闲鱼客服机器人系统：专为闲鱼平台打造的ai值守解决方案，实现闲鱼平台7×24小时自动化值守，支持多专家协同决策、智能议价和上下文感知对话。 7×24 自动客服 + 智能议价，gpl-3.0。二次开发记得同样开源；自动议价这块，我建议还是人盯着更稳。 闲鱼 · 二手交易">
-        <div class="tool-head"><span class="badge warn">GPL-3.0 · 改动需同开源</span><h3>XianyuAutoAgent</h3></div>
+        <div class="tool-head"><span class="badge warn">GPL-3.0 · 改动需同开源</span><h3>闲鱼 AI 客服机器人 <span style="font-weight:400;font-size:12px;color:var(--mut)">XianyuAutoAgent</span></h3></div>
         <p class="desc">智能闲鱼客服机器人系统：专为闲鱼平台打造的AI值守解决方案，实现闲鱼平台7×24小时自动化值守，支持多专家协同决策、智能议价和上下文感知对话。</p>
         <p class="note"><span class="who">李哥说</span>7×24 自动客服 + 智能议价，GPL-3.0。二次开发记得同样开源；自动议价这块，我建议还是人盯着更稳。</p>
         <div class="meta">
@@ -174,8 +271,8 @@ footer b{color:#fff}
       <div class="cat-head"><h2>自媒体 · 短视频</h2><span class="cnt">8 个工具</span></div>
       <p class="cat-desc">抖音 / 小红书 / B站，脚本、素材、爬虫、后期一条线</p>
       <div class="grid"><article class="tool" data-kw="moreapi moreapi是抖音/lemon8/小红书/快手等各视频平台非官方的restful api平台。抖音视频解析、小红书解析、快手解析、youtube解析、b站解析 抖音 / 小红书 / 快手 / b站解析 api。做自媒体抓公开数据能用，但非官方接口说挂就挂，别当长期依赖。 自媒体 · 短视频">
-        <div class="tool-head"><span class="badge ok">Apache-2.0 · 可商用（留声明）</span><h3>MoreAPI</h3></div>
-        <p class="desc">MoreAPI是抖音/lemon8/小红书/快手等各视频平台非官方的RESTful API平台。抖音视频解析、小红书解析、快手解析、youtube解析、B站解析</p>
+        <div class="tool-head"><span class="badge ok">Apache-2.0 · 可商用（留声明）</span><h3>短视频平台解析 API <span style="font-weight:400;font-size:12px;color:var(--mut)">MoreAPI</span></h3></div>
+        <p class="desc">抖音、小红书、快手、B站等平台视频解析接口，一个 API 通吃。</p>
         <p class="note"><span class="who">李哥说</span>抖音 / 小红书 / 快手 / B站解析 API。做自媒体抓公开数据能用，但非官方接口说挂就挂，别当长期依赖。</p>
         <div class="meta">
           <a href="https://github.com/wouldmissyou/MoreAPI" target="_blank" rel="noopener">原作者 MoreAPI ↗</a>
@@ -183,8 +280,8 @@ footer b{color:#fff}
         </div>
       </article>
 <article class="tool" data-kw="pixelle-video 🚀 ai 全自动短视频引擎 | ai fully automated short video engine ai 全自动短视频引擎，apache-2.0。批量出片省时间，成片的口播和画面还是要人工过一遍，不然一股机器味。 自媒体 · 短视频">
-        <div class="tool-head"><span class="badge ok">Apache-2.0 · 可商用（留声明）</span><h3>Pixelle-Video</h3></div>
-        <p class="desc">🚀 AI 全自动短视频引擎 | AI Fully Automated Short Video Engine</p>
+        <div class="tool-head"><span class="badge ok">Apache-2.0 · 可商用（留声明）</span><h3>AI 全自动短视频引擎 <span style="font-weight:400;font-size:12px;color:var(--mut)">Pixelle-Video</span></h3></div>
+        <p class="desc">AI 全自动短视频引擎：给主题，自动出成片。</p>
         <p class="note"><span class="who">李哥说</span>AI 全自动短视频引擎，Apache-2.0。批量出片省时间，成片的口播和画面还是要人工过一遍，不然一股机器味。</p>
         <div class="meta">
           <a href="https://github.com/ATH-MaaS/Pixelle-Video" target="_blank" rel="noopener">原作者 Pixelle-Video ↗</a>
@@ -192,8 +289,8 @@ footer b{color:#fff}
         </div>
       </article>
 <article class="tool" data-kw="short_videos 支持平台:网易云，抖音，快手，小红书，汽水音乐，微博，bilibili，皮皮虾，皮皮搞笑等，支持短视频图集去水印 多平台图集去水印下载，存素材方便。提醒一句：别人的内容别直接搬到自己号上，版权这根弦得绷着。 自媒体 · 短视频">
-        <div class="tool-head"><span class="badge ok">MIT · 可商用（留声明）</span><h3>short_videos</h3></div>
-        <p class="desc">支持平台:网易云，抖音，快手，小红书，汽水音乐，微博，bilibili，皮皮虾，皮皮搞笑等，支持短视频图集去水印</p>
+        <div class="tool-head"><span class="badge ok">MIT · 可商用（留声明）</span><h3>短视频去水印下载 <span style="font-weight:400;font-size:12px;color:var(--mut)">short_videos</span></h3></div>
+        <p class="desc">抖音、快手、小红书、B站等短视频图集去水印下载。</p>
         <p class="note"><span class="who">李哥说</span>多平台图集去水印下载，存素材方便。提醒一句：别人的内容别直接搬到自己号上，版权这根弦得绷着。</p>
         <div class="meta">
           <a href="https://github.com/jiuhunwl/short_videos" target="_blank" rel="noopener">原作者 short_videos ↗</a>
@@ -201,7 +298,7 @@ footer b{color:#fff}
         </div>
       </article>
 <article class="tool" data-kw="dsh-media-desk deepseek harness 自媒体工作台插件：一句话记灵感，一键生成脚本、封面、配图和分镜 一句话记灵感 → 脚本 / 封面 / 配图 / 分镜。我做抖音最深的感觉就是灵感容易丢，这个思路对。 自媒体 · 短视频">
-        <div class="tool-head"><span class="badge ok">MIT · 可商用（留声明）</span><h3>dsh-media-desk</h3></div>
+        <div class="tool-head"><span class="badge ok">MIT · 可商用（留声明）</span><h3>自媒体工作台插件 <span style="font-weight:400;font-size:12px;color:var(--mut)">dsh-media-desk</span></h3></div>
         <p class="desc">DeepSeek Harness 自媒体工作台插件：一句话记灵感，一键生成脚本、封面、配图和分镜</p>
         <p class="note"><span class="who">李哥说</span>一句话记灵感 → 脚本 / 封面 / 配图 / 分镜。我做抖音最深的感觉就是灵感容易丢，这个思路对。</p>
         <div class="meta">
@@ -210,8 +307,8 @@ footer b{color:#fff}
         </div>
       </article>
 <article class="tool" data-kw="mediacrawler 小红书笔记 | 评论爬虫、抖音视频 | 评论爬虫、快手视频 | 评论爬虫、b 站视频 ｜ 评论爬虫、微博帖子 ｜ 评论爬虫、百度贴吧帖子 ｜ 百度贴吧评论回复爬虫  | 知乎问答文章｜评论爬虫 小红书 / 抖音 / b站 / 微博等平台爬虫，调研爆款选题好用。只碰公开数据、控制频率，别碰用户隐私。 自媒体 · 短视频">
-        <div class="tool-head"><span class="badge mute">未声明 · 仅链接推荐</span><h3>MediaCrawler</h3></div>
-        <p class="desc">小红书笔记 | 评论爬虫、抖音视频 | 评论爬虫、快手视频 | 评论爬虫、B 站视频 ｜ 评论爬虫、微博帖子 ｜ 评论爬虫、百度贴吧帖子 ｜ 百度贴吧评论回复爬虫 | 知乎问答文章｜评论爬虫</p>
+        <div class="tool-head"><span class="badge mute">未声明 · 仅链接推荐</span><h3>社媒内容评论爬虫 <span style="font-weight:400;font-size:12px;color:var(--mut)">MediaCrawler</span></h3></div>
+        <p class="desc">小红书、抖音、快手、B站、微博、知乎的笔记/视频/评论爬虫。</p>
         <p class="note"><span class="who">李哥说</span>小红书 / 抖音 / B站 / 微博等平台爬虫，调研爆款选题好用。只碰公开数据、控制频率，别碰用户隐私。</p>
         <div class="meta">
           <a href="https://github.com/NanmiCoder/MediaCrawler" target="_blank" rel="noopener">原作者 MediaCrawler ↗</a>
@@ -219,8 +316,8 @@ footer b{color:#fff}
         </div>
       </article>
 <article class="tool" data-kw="vocal-separate an extremely simple tool for separating vocals and background music, completely localized for web operation,  using 2stems/4stems/5stems models  这是一个极简的人声和背景音乐分离工具，本地化网页操作，无需连接外网 人声和伴奏分离，本地网页跑、不传外网。我做康复唱歌内容用得上，离线这一点很加分。gpl-3.0。 自媒体 · 短视频">
-        <div class="tool-head"><span class="badge warn">GPL-3.0 · 改动需同开源</span><h3>vocal-separate</h3></div>
-        <p class="desc">an extremely simple tool for separating vocals and background music, completely localized for w…</p>
+        <div class="tool-head"><span class="badge warn">GPL-3.0 · 改动需同开源</span><h3>人声伴奏分离工具 <span style="font-weight:400;font-size:12px;color:var(--mut)">vocal-separate</span></h3></div>
+        <p class="desc">本地运行的人声与伴奏分离工具，翻唱扒伴奏用。</p>
         <p class="note"><span class="who">李哥说</span>人声和伴奏分离，本地网页跑、不传外网。我做康复唱歌内容用得上，离线这一点很加分。GPL-3.0。</p>
         <div class="meta">
           <a href="https://github.com/jianchang512/vocal-separate" target="_blank" rel="noopener">原作者 vocal-separate ↗</a>
@@ -228,7 +325,7 @@ footer b{color:#fff}
         </div>
       </article>
 <article class="tool" data-kw="chinesesubfinder 自动化中文字幕下载。字幕网站支持 shooter、xunlei、arrst、a4k、subtitlebest 。支持 emby、jellyfin、plex、sonarr、radarr、tmm 自动中文字幕下载，适配 emby / jellyfin / plex。跟跨境没关系，但看片党真香。 自媒体 · 短视频">
-        <div class="tool-head"><span class="badge ok">MIT · 可商用（留声明）</span><h3>ChineseSubFinder</h3></div>
+        <div class="tool-head"><span class="badge ok">MIT · 可商用（留声明）</span><h3>中文字幕自动下载 <span style="font-weight:400;font-size:12px;color:var(--mut)">ChineseSubFinder</span></h3></div>
         <p class="desc">自动化中文字幕下载。字幕网站支持 shooter、xunlei、arrst、a4k、SubtitleBest 。支持 Emby、Jellyfin、Plex、Sonarr、Radarr、TMM</p>
         <p class="note"><span class="who">李哥说</span>自动中文字幕下载，适配 Emby / Jellyfin / Plex。跟跨境没关系，但看片党真香。</p>
         <div class="meta">
@@ -237,8 +334,8 @@ footer b{color:#fff}
         </div>
       </article>
 <article class="tool" data-kw="arcana-tarot 一句话描述：一款具有复古插画美学的在线塔罗占卜应用，支持三牌阵占卜与 ai 深度解牌。 核心功能：  占卜主页：用户从滚动牌阵中抽取三张牌（过去 / 现在 / 未来），翻牌查看牌面解释，并通过 ai 获得综合宇宙预示。 ai 解牌：基于历史占卜记录，用户可针对特定牌局提问，ai 以神秘占卜师 + 温柔心理陪伴的双重语气给出疗愈解读。  目标用户：对塔罗、心理探索、精神成长感兴趣的中文用户。 复古插画风的塔罗 ai 应用。做内容产品的可以看它交互和语气设定——&quot;神秘占卜师 + 温柔陪伴&quot;这个人设挺巧。 自媒体 · 短视频">
-        <div class="tool-head"><span class="badge mute">无许可证 · 仅链接推荐</span><h3>Arcana-tarot</h3></div>
-        <p class="desc">一句话描述：一款具有复古插画美学的在线塔罗占卜应用，支持三牌阵占卜与 AI 深度解牌。 核心功能： 占卜主页：用户从滚动牌阵中抽取三张牌（过去 / 现在 / 未来），翻牌查看牌面解释，并通过…</p>
+        <div class="tool-head"><span class="badge mute">无许可证 · 仅链接推荐</span><h3>在线塔罗占卜应用 <span style="font-weight:400;font-size:12px;color:var(--mut)">Arcana-tarot</span></h3></div>
+        <p class="desc">复古插画风在线塔罗：三牌阵抽牌 + AI 解牌。</p>
         <p class="note"><span class="who">李哥说</span>复古插画风的塔罗 AI 应用。做内容产品的可以看它交互和语气设定——&quot;神秘占卜师 + 温柔陪伴&quot;这个人设挺巧。</p>
         <div class="meta">
           <a href="https://github.com/Holly-xuan/Arcana-tarot" target="_blank" rel="noopener">原作者 Arcana-tarot ↗</a>
@@ -250,7 +347,7 @@ footer b{color:#fff}
       <div class="cat-head"><h2>AI 工作台 · 效率</h2><span class="cnt">6 个工具</span></div>
       <p class="cat-desc">多 Agent 协作、知识地图、图片批处理，省时间的东西</p>
       <div class="grid"><article class="tool" data-kw="agent-hub 多 agent 协作工作台：多个大模型在同一张桌子上干活，带检查点干预、文件快照回滚与工作区隔离 多 agent 协作 + 检查点干预 + 文件快照回滚。我搭工作台最看重的就是&quot;能回滚&quot;，不然 ai 改崩了没救。 ai 工作台 · 效率">
-        <div class="tool-head"><span class="badge mute">无许可证 · 仅链接推荐</span><h3>agent-hub</h3></div>
+        <div class="tool-head"><span class="badge mute">无许可证 · 仅链接推荐</span><h3>多 Agent 协作工作台 <span style="font-weight:400;font-size:12px;color:var(--mut)">agent-hub</span></h3></div>
         <p class="desc">多 Agent 协作工作台：多个大模型在同一张桌子上干活，带检查点干预、文件快照回滚与工作区隔离</p>
         <p class="note"><span class="who">李哥说</span>多 Agent 协作 + 检查点干预 + 文件快照回滚。我搭工作台最看重的就是&quot;能回滚&quot;，不然 AI 改崩了没救。</p>
         <div class="meta">
@@ -259,7 +356,7 @@ footer b{color:#fff}
         </div>
       </article>
 <article class="tool" data-kw="docgraph- 让电脑里的散乱文档，自动长成一张可搜索、可解释、可评测、可回滚的工作知识地图 散乱文档自动长成可搜索的知识地图。我知识库文件多，这类工具正好治&quot;存了一堆、找不到&quot;的病。 ai 工作台 · 效率">
-        <div class="tool-head"><span class="badge mute">无许可证 · 仅链接推荐</span><h3>DocGraph-</h3></div>
+        <div class="tool-head"><span class="badge mute">无许可证 · 仅链接推荐</span><h3>文档知识地图 <span style="font-weight:400;font-size:12px;color:var(--mut)">DocGraph-</span></h3></div>
         <p class="desc">让电脑里的散乱文档，自动长成一张可搜索、可解释、可评测、可回滚的工作知识地图</p>
         <p class="note"><span class="who">李哥说</span>散乱文档自动长成可搜索的知识地图。我知识库文件多，这类工具正好治&quot;存了一堆、找不到&quot;的病。</p>
         <div class="meta">
@@ -268,8 +365,8 @@ footer b{color:#fff}
         </div>
       </article>
 <article class="tool" data-kw="cc-haha 本地优先的跨平台 claude code / ai agent 桌面工作台：多 agent 协作、git worktree、代码 diff、技能市场、多模型、computer use、桌面宠物；支持微信、飞书、钉钉及 h5 等远程访问。 | local-first claude code / ai agent desktop workspace: multi-agent teams, git worktrees, diffs, skills marketplace, multi-model, computer use, task-aware desktop pets; remote via wechat, feishu, dingtalk, telegram, whatsapp &amp; h5. 本地优先的 agent 桌面工作台，支持微信 / 飞书远程访问。出门在外想调 ai 干活，这个思路实用。 ai 工作台 · 效率">
-        <div class="tool-head"><span class="badge mute">未声明 · 仅链接推荐</span><h3>cc-haha</h3></div>
-        <p class="desc">本地优先的跨平台 Claude Code / AI Agent 桌面工作台：多 Agent 协作、Git Worktree、代码 Diff、技能市场、多模型、Computer Use、桌面宠…</p>
+        <div class="tool-head"><span class="badge mute">未声明 · 仅链接推荐</span><h3>AI Agent 桌面工作台 <span style="font-weight:400;font-size:12px;color:var(--mut)">cc-haha</span></h3></div>
+        <p class="desc">本地优先的 AI Agent 桌面工作台：多 Agent 协作、技能市场、多模型切换。</p>
         <p class="note"><span class="who">李哥说</span>本地优先的 Agent 桌面工作台，支持微信 / 飞书远程访问。出门在外想调 AI 干活，这个思路实用。</p>
         <div class="meta">
           <a href="https://github.com/NanmiCoder/cc-haha" target="_blank" rel="noopener">原作者 cc-haha ↗</a>
@@ -277,8 +374,8 @@ footer b{color:#fff}
         </div>
       </article>
 <article class="tool" data-kw="dsh-web deepseek harness (dsh) web 插件聚合生态 · 万物皆插件，通过创意工坊分发｜｜deepseek harness (dsh) web plugin aggregation ecosystem · everything is a plugin, distributed via the creative workshop &quot;万物皆插件&quot;的聚合生态。插件机制值得学——工具做成一个点没用，生态起来才有网络效应。 ai 工作台 · 效率">
-        <div class="tool-head"><span class="badge ok">Apache-2.0 · 可商用（留声明）</span><h3>dsh-web</h3></div>
-        <p class="desc">DeepSeek Harness (DSH) Web 插件聚合生态 · 万物皆插件，通过创意工坊分发｜｜DeepSeek Harness (DSH) Web Plugin Aggregati…</p>
+        <div class="tool-head"><span class="badge ok">Apache-2.0 · 可商用（留声明）</span><h3>DeepSeek 插件聚合生态 <span style="font-weight:400;font-size:12px;color:var(--mut)">dsh-web</span></h3></div>
+        <p class="desc">DeepSeek Harness 插件聚合生态，创意工坊分发各种插件。</p>
         <p class="note"><span class="who">李哥说</span>&quot;万物皆插件&quot;的聚合生态。插件机制值得学——工具做成一个点没用，生态起来才有网络效应。</p>
         <div class="meta">
           <a href="https://github.com/zhu1090093659/dsh-web" target="_blank" rel="noopener">原作者 dsh-web ↗</a>
@@ -286,8 +383,8 @@ footer b{color:#fff}
         </div>
       </article>
 <article class="tool" data-kw="picture_merge 【图片拼接工具】是一款可以将多张截图，按选择顺序一键拼成一张可保存的长图的产品。日常中用户阅读网页、查看聊天记录或文章时，常需要把连续内容保存或分享为一张长图。虽然部分手机和应用支持滚动截图，但并非所有页面都能使用；对于已经截好的多张图片，用户仍需额外找工具逐张处理，操作繁琐，有时还要付费。  本产品聚焦一个明确任务：用户手里已有 2～5 张图片，想快速得到一张连续的长图并保存。产品不替用户决定图片先后，也不要求用户理解或处理图片是否存在重叠。遵循「选好截图，一键拼成长图」的宗旨提供一款好用直接的拼图工具。 几张截图一键拼成长图，2～5 张快速出图。做教程、发朋友圈方便，免费替掉一批付费小工具。 ai 工作台 · 效率">
-        <div class="tool-head"><span class="badge mute">无许可证 · 仅链接推荐</span><h3>picture_merge</h3></div>
-        <p class="desc">【图片拼接工具】是一款可以将多张截图，按选择顺序一键拼成一张可保存的长图的产品。日常中用户阅读网页、查看聊天记录或文章时，常需要把连续内容保存或分享为一张长图。虽然部分手机和应用支持滚动截图…</p>
+        <div class="tool-head"><span class="badge mute">无许可证 · 仅链接推荐</span><h3>截图拼长图工具 <span style="font-weight:400;font-size:12px;color:var(--mut)">picture_merge</span></h3></div>
+        <p class="desc">多张截图按顺序一键拼成一张长图，保存分享方便。</p>
         <p class="note"><span class="who">李哥说</span>几张截图一键拼成长图，2～5 张快速出图。做教程、发朋友圈方便，免费替掉一批付费小工具。</p>
         <div class="meta">
           <a href="https://github.com/zhangshuanglibaby/picture_merge" target="_blank" rel="noopener">原作者 picture_merge ↗</a>
@@ -295,8 +392,8 @@ footer b{color:#fff}
         </div>
       </article>
 <article class="tool" data-kw="zuo_pin_ji 精图快出： 是我为甲方公司内部图片处理场景定制开发的一套 windows 双端桌面应用，由员工端和管理员智能体组成。员工端支持图片批量导入、亮度/对比度/阴影/高光/饱和度/色温/锐化/降噪/暗角/投影等效果调节，支持局部区域框选、实时预览、原尺寸与清晰增强输出、单张及批量生成、效果图预览下载和个人修改记录；____________智能推荐系统：是一个面向服装零售的完整电商智能体系统，把移动优先商城、可解释的多路召回与融合排序、支持 11 个工具和 rag 护栏的 ai 造型师，以及可上架/下架、版本回滚和调用 key 的 agent 生命周期管理整合在同一套可部署工程中。（此为mode，非落地项目） 图片批处理桌面应用：调色、局部框选、批量输出。作者是给甲方内部定制的，看思路比看代码更有价值。 ai 工作台 · 效率">
-        <div class="tool-head"><span class="badge mute">无许可证 · 仅链接推荐</span><h3>zuo_pin_ji</h3></div>
-        <p class="desc">精图快出： 是我为甲方公司内部图片处理场景定制开发的一套 Windows 双端桌面应用，由员工端和管理员智能体组成。员工端支持图片批量导入、亮度/对比度/阴影/高光/饱和度/色温/锐化/降噪…</p>
+        <div class="tool-head"><span class="badge mute">无许可证 · 仅链接推荐</span><h3>图片批量处理桌面应用 <span style="font-weight:400;font-size:12px;color:var(--mut)">zuo_pin_ji</span></h3></div>
+        <p class="desc">Windows 图片批量处理：亮度、对比度、饱和度、锐化、降噪一键调。</p>
         <p class="note"><span class="who">李哥说</span>图片批处理桌面应用：调色、局部框选、批量输出。作者是给甲方内部定制的，看思路比看代码更有价值。</p>
         <div class="meta">
           <a href="https://github.com/lipengcheng2002/zuo_pin_ji" target="_blank" rel="noopener">原作者 zuo_pin_ji ↗</a>
@@ -308,8 +405,8 @@ footer b{color:#fff}
       <div class="cat-head"><h2>开发 · 运维 · 素材</h2><span class="cnt">3 个工具</span></div>
       <p class="cat-desc">搭环境、下资料、AI 绘图，工具人的工具</p>
       <div class="grid"><article class="tool" data-kw="docker_kspeeder docker镜像加速专家 多镜像并发下载，动态负载均衡，断点续传支持，docker镜像代理服务 docker 镜像加速 + 多镜像并发 + 断点续传。搭本地环境拉镜像慢的，这个能省不少时间。 开发 · 运维 · 素材">
-        <div class="tool-head"><span class="badge mute">无许可证 · 仅链接推荐</span><h3>docker_kspeeder</h3></div>
-        <p class="desc">Docker镜像加速专家 多镜像并发下载，动态负载均衡，断点续传支持，Docker镜像代理服务</p>
+        <div class="tool-head"><span class="badge mute">无许可证 · 仅链接推荐</span><h3>Docker 镜像加速 <span style="font-weight:400;font-size:12px;color:var(--mut)">docker_kspeeder</span></h3></div>
+        <p class="desc">Docker 镜像加速下载：多镜像并发、断点续传、代理服务。</p>
         <p class="note"><span class="who">李哥说</span>Docker 镜像加速 + 多镜像并发 + 断点续传。搭本地环境拉镜像慢的，这个能省不少时间。</p>
         <div class="meta">
           <a href="https://github.com/kspeeder/docker_kspeeder" target="_blank" rel="noopener">原作者 docker_kspeeder ↗</a>
@@ -317,8 +414,8 @@ footer b{color:#fff}
         </div>
       </article>
 <article class="tool" data-kw="linkswift-wangpan 一个基于 javascript 的网盘文件下载地址获取工具。基于【网盘直链下载助手】修改 ，支持 百度网盘 / 阿里云盘 / 中国移动云盘 / 天翼云盘 / 迅雷云盘 / 夸克网盘 / uc网盘 / 123云盘 八大网盘 八大网盘直链获取工具。下公开资料用得上，agpl-3.0 —— 二次开发记得同样开源。 开发 · 运维 · 素材">
-        <div class="tool-head"><span class="badge warn">AGPL-3.0 · 改动需同开源</span><h3>LinkSwift-wangpan</h3></div>
-        <p class="desc">一个基于 JavaScript 的网盘文件下载地址获取工具。基于【网盘直链下载助手】修改 ，支持 百度网盘 / 阿里云盘 / 中国移动云盘 / 天翼云盘 / 迅雷云盘 / 夸克网盘 / UC…</p>
+        <div class="tool-head"><span class="badge warn">AGPL-3.0 · 改动需同开源</span><h3>网盘直链下载助手 <span style="font-weight:400;font-size:12px;color:var(--mut)">LinkSwift-wangpan</span></h3></div>
+        <p class="desc">百度、阿里、夸克等网盘文件直链获取，配合下载工具用。</p>
         <p class="note"><span class="who">李哥说</span>八大网盘直链获取工具。下公开资料用得上，AGPL-3.0 —— 二次开发记得同样开源。</p>
         <div class="meta">
           <a href="https://github.com/hmjz100/LinkSwift" target="_blank" rel="noopener">原作者 LinkSwift ↗</a>
@@ -326,7 +423,7 @@ footer b{color:#fff}
         </div>
       </article>
 <article class="tool" data-kw="comfyui-aicg3d-skills 独立 comfyui 提示词插件：minimax h3 skill 管理、提示词生成、参考素材整理与质检。 comfyui 提示词管理插件，带质检。玩 ai 绘图 / 3d 生成的可以看看，gpl-3.0。 开发 · 运维 · 素材">
-        <div class="tool-head"><span class="badge warn">GPL-3.0 · 改动需同开源</span><h3>comfyui-AICG3D-SKILLS</h3></div>
+        <div class="tool-head"><span class="badge warn">GPL-3.0 · 改动需同开源</span><h3>ComfyUI 提示词插件 <span style="font-weight:400;font-size:12px;color:var(--mut)">comfyui-AICG3D-SKILLS</span></h3></div>
         <p class="desc">独立 ComfyUI 提示词插件：MiniMax H3 Skill 管理、提示词生成、参考素材整理与质检。</p>
         <p class="note"><span class="who">李哥说</span>ComfyUI 提示词管理插件，带质检。玩 AI 绘图 / 3D 生成的可以看看，GPL-3.0。</p>
         <div class="meta">
