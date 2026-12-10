@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-platform="amazon" data-line="cross">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="跨境长安李哥全业务工作台 v4：亚马逊、沃尔玛选品运营与自媒体板块一站式工作台。">
+<meta name="author" content="跨境李哥">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>李哥全业务工作台 v4 · 跨境长安李哥</title>
+<style>
+/* ===== v4.0 黑橙专业版（2026-11-25） =====
+   主色 黑 #0a0a0a + 橙 #ff7a00 + 白 + 灰；亚马逊橙、沃尔玛蓝、自媒体绿只作平台点缀 */
+:root{
+  --pri:#ff7a00;--deep:#c25400;--soft:#fff1e2;--soft2:#fffaf4;--accent:#FFB84D;
+  --ink:#211a13;--mut:#75685a;--line:#ecdfd0;--bg:#f6f2ec;--ok:#12A86A;--warn:#E8590C;
+  --top1:#FF922B;--top2:#F76707;
+}
+html[data-platform="walmart"]{
+  --pri:#1A73E8;--deep:#0B57C7;--soft:#EAF3FF;--soft2:#F7FBFF;--accent:#FFD43B;
+  --ink:#1A3A63;--mut:#6A8BB0;--line:#D6E8FF;--bg:#F8FBFF;--ok:#12A86A;--warn:#E05252;
+  --top1:#4DA3FF;--top2:#1A73E8;
+}
+html[data-line="media"]{
+  --pri:#0CA678;--deep:#087F5B;--soft:#E6F7EF;--soft2:#F4FCF8;--accent:#12B886;
+  --ink:#0B3D2E;--mut:#3E7D68;--line:#CDEBDD;--bg:#F7FCFA;--ok:#0CA678;--warn:#E05252;
+  --top1:#12B886;--top2:#0CA678;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.7 'Segoe UI','Microsoft YaHei',sans-serif}
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:99;transition:width .1s}
+.topbar{position:sticky;top:0;z-index:50;background:#0a0a0a;border-bottom:4px solid #ff7a00;color:#fff;padding:14px 24px;display:flex;align-items:center;gap:14px;flex-wrap:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.topbar .brand{font-size:18px;font-weight:800;letter-spacing:.3px;white-space:nowrap}
+.topbar .toplogo{flex:none;background:#ff7a00;color:#fff;font-weight:900;font-size:15px;letter-spacing:1px;padding:8px 18px;border-radius:10px;box-shadow:0 2px 7px rgba(150,50,0,.2);white-space:nowrap}
+.subbar{background:#1f1f1f;color:#fff;padding:9px 24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #333}
+.subbar .sp{flex:1}
+.subbar input,.subbar select{color:#fff}
+html[data-platform="walmart"] .toplogo{color:#fff}
+html[data-line="media"] .toplogo{color:#fff}
+.topbar .tag{font-size:11px;font-weight:700;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);padding:3px 10px;border-radius:20px;margin-left:8px}
+.topbar .sp{flex:1}
+.seg{display:flex;background:rgba(0,0,0,.18);border-radius:9px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;color:rgba(255,255,255,.82);border-radius:7px;padding:6px 12px;font-size:12px;font-weight:800;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.seg button .lg{width:15px;height:15px;flex:none}
+.seg button.on{background:#fff;color:var(--deep)}
+html[data-platform="walmart"] .seg button.on{background:var(--accent);color:var(--deep)}
+.seg.line button.on{background:rgba(255,255,255,.95);color:var(--deep)}
+/* 业务线整合：跨境电商 = 组名 + 内嵌双平台版本 */
+.topgrp{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.14);border-radius:10px;padding:3px 6px 3px 4px}
+.grplabel{border:0;background:transparent;color:#fff;font-size:12.5px;font-weight:900;padding:5px 9px;cursor:pointer;border-radius:7px;white-space:nowrap}
+.grplabel.on{background:rgba(255,255,255,.95);color:var(--deep)}
+html[data-platform="walmart"] .grplabel.on{background:var(--accent);color:var(--deep)}
+.topgrp .seg button{padding:5px 10px;font-size:11.5px}
+.topgrp .seg button .pv{font-size:9.5px;opacity:.78;font-weight:800;margin-left:1px}
+.medbtn{border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.14);color:#fff;border-radius:9px;padding:5px 11px;font-size:12.5px;font-weight:900;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.medbtn:hover{background:rgba(255,255,255,.3)}
+.medbtn.on{background:rgba(255,255,255,.95);color:var(--deep)}
+/* 顶栏切换配色：跨境橙 / 亚马逊黄 / 沃尔玛蓝 / 自媒体绿，选中时整颗变色 */
+#lnCross.on{background:#ff7a00;color:#fff}
+.topgrp .seg button#swAmz.on{background:#FF9900;color:#232F3E}
+.topgrp .seg button#swWm.on{background:#0053E2;color:#fff}
+#lnMedia.on{background:#0CA678;color:#fff}
+.medbtn .pv{font-size:9.5px;opacity:.8;font-weight:800}
+/* ===== 市场体检（三平台独立） ===== */
+.ck-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ck-score{width:76px;height:76px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;color:#fff;background:var(--mut)}
+.ck-score .n{font-size:28px;font-weight:800;line-height:1}
+.ck-score .u{font-size:9px;opacity:.9;margin-top:3px}
+.ck-summary b{color:var(--deep)}
+.ck-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 10px}
+.ck-tabs button{border:1px solid var(--line);background:#fff;color:var(--mut);border-radius:20px;padding:5px 13px;font-size:11.5px;font-weight:700;cursor:pointer}
+.ck-tabs button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+html[data-platform="walmart"] .ck-tabs button.on{background:#0053E2;border-color:#0053E2}
+html[data-line="media"] .ck-tabs button.on{background:#0CA678;border-color:#0CA678}
+.ck-item{border:1px solid var(--line);border-radius:11px;margin-bottom:10px;overflow:hidden;background:#fff}
+.ck-item .ck-ihead{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer}
+.ck-item .ck-id{width:26px;height:26px;border-radius:8px;background:var(--soft);color:var(--deep);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:none}
+.ck-item .ck-name{font-weight:800;font-size:13px;color:var(--ink)}
+.ck-item .ck-grp{font-size:10px;color:var(--mut);background:var(--soft2);border:1px solid var(--line);border-radius:12px;padding:1px 8px}
+.ck-item .ck-badge{margin-left:auto;font-size:10px;font-weight:800;padding:3px 10px;border-radius:12px;white-space:nowrap}
+.ck-badge.g{background:#E6F7EF;color:#0F7A4E}
+.ck-badge.y{background:#FFF3DA;color:#9A6600}
+.ck-badge.r{background:#FDE9E6;color:#B4352A}
+.ck-badge.n{background:#F1EFE8;color:#7A756E}
+.ck-item .ck-body{display:none;padding:2px 14px 14px;border-top:1px dashed var(--line)}
+.ck-item.open .ck-body{display:block}
+.ck-crit{font-size:11.5px;color:var(--mut);line-height:1.75;margin:10px 0}
+.ck-crit b{color:var(--deep)}
+.ck-ctrl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.ck-ctrl label{margin-bottom:4px}
+.ck-ctrl select,.ck-ctrl input{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:12.5px 'Segoe UI','Microsoft YaHei',sans-serif;color:var(--ink);background:#fff}
+@media(max-width:900px){.topgrp .seg button .pv,.medbtn .pv{display:none}.ck-ctrl{grid-template-columns:1fr}}
+.topbar .act{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:8px;padding:8px 14px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.topbar .act:hover{background:rgba(255,255,255,.3)}
+.layout{display:flex;max-width:1360px;margin:0 auto}
+.sidebar{width:212px;flex:0 0 212px;position:sticky;top:64px;height:calc(100vh - 64px);overflow:auto;padding:18px 12px;border-right:1px solid var(--line)}
+.sidebar h4{font-size:10.5px;color:var(--mut);margin:4px 10px 11px;letter-spacing:1px;text-transform:uppercase}
+.sidebar a{display:block;padding:9px 12px;margin:2px 0;border-radius:8px;color:var(--mut);text-decoration:none;font-size:13px;font-weight:600;border-left:3px solid transparent;cursor:pointer}
+.sidebar a:hover{background:var(--soft2);color:var(--deep)}
+.sidebar a.on{background:var(--soft);color:var(--deep);border-left-color:var(--pri)}
+.sidebar .snum{display:inline-flex;width:18px;height:18px;align-items:center;justify-content:center;background:var(--soft);border-radius:5px;font-size:10px;margin-right:7px;color:var(--deep)}
+.sidebar a.on .snum{background:var(--pri);color:#fff}
+.sidebar .hint{margin:16px 10px 0;font-size:11px;color:var(--mut);line-height:1.7;background:var(--soft2);border:1px solid var(--line);border-radius:8px;padding:10px}
+main{flex:1;min-width:0;padding:20px 24px 80px}
+.panel{display:none}
+.panel.on{display:block}
+section{scroll-margin-top:64px;margin-bottom:22px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+section>h2{margin:0;font-size:15px;font-weight:800;padding:13px 18px;background:linear-gradient(90deg,var(--soft),#fff);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+section>h2 .idx{display:inline-flex;align-items:center;justify-content:center;background:var(--pri);color:#fff;width:22px;height:22px;border-radius:50%;font-size:12px;flex:0 0 22px}
+section>h2 .sub{font-weight:500;color:var(--mut);font-size:11px;margin-left:auto}
+.body{padding:18px}
+.note{background:var(--soft2);border:1px solid var(--line);border-left:4px solid var(--pri);border-radius:8px;padding:12px 14px;font-size:12.5px;color:var(--mut);margin-bottom:16px;line-height:1.8}
+.note b{color:var(--deep)}
+.warnbox{background:#FFF4F2;border:1px solid #F3C9C2;border-left:4px solid var(--warn);border-radius:8px;padding:12px 14px;font-size:12.5px;color:#7A2E22;margin-bottom:16px;line-height:1.8}
+label{display:block;font-size:11.5px;font-weight:700;color:var(--mut);margin:0 0 5px}
+textarea,input[type=text],input[type=number],input[type=date],select{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:13px/1.6 'Segoe UI','Microsoft YaHei',sans-serif;color:var(--ink);background:#fff;outline:none}
+textarea:focus,input:focus,select:focus{border-color:var(--pri);box-shadow:0 0 0 3px var(--soft)}
+textarea{resize:vertical;min-height:110px;font-family:Consolas,'Microsoft YaHei',monospace;font-size:12px}
+.btn{background:#fff;border:1px solid var(--pri);color:var(--deep);border-radius:8px;padding:8px 15px;font-size:12.5px;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.pri:hover{background:var(--deep)}
+.btn.gh{border-color:var(--line);color:var(--mut)}
+.btn.sm{padding:5px 10px;font-size:11px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mapgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:var(--soft2);border:1px solid var(--line);border-radius:11px;padding:13px 15px}
+.stat .t{font-size:11px;color:var(--mut);font-weight:600}
+.stat .n{font-size:22px;font-weight:800;color:var(--deep);line-height:1.3;margin-top:3px}
+.stat .n small{font-size:12px;color:var(--mut);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+th{background:var(--soft);color:var(--deep);font-weight:800;text-align:left;padding:9px 10px;border-bottom:2px solid var(--pri);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:hover td{background:var(--soft2)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.tblwrap{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.tier1{background:var(--soft)!important;font-weight:700}
+.tier1 .tier{background:var(--pri);color:#fff;padding:2px 7px;border-radius:10px;font-size:10px}
+.tier2 .tier{background:var(--soft);color:var(--deep);padding:2px 7px;border-radius:10px;font-size:10px}
+.tier3 .tier{color:var(--mut);font-size:10px}
+.bar{height:7px;border-radius:6px;background:var(--line);overflow:hidden;min-width:52px}
+.bar>i{display:block;height:100%;background:var(--pri);border-radius:6px}
+.wrow{display:grid;grid-template-columns:140px 1fr 52px;gap:10px;align-items:center;margin:8px 0;font-size:12.5px}
+.wrow input[type=range]{width:100%;accent-color:var(--pri)}
+.wrow .v{text-align:right;font-weight:800;color:var(--deep);font-variant-numeric:tabular-nums}
+.matrix{border-collapse:separate;border-spacing:3px;margin-top:12px}
+.matrix th{position:static;background:var(--soft);border:0;border-radius:6px;text-align:center;font-size:11px;padding:7px 9px}
+.matrix td{background:var(--soft2);border:1px solid var(--line);border-radius:6px;text-align:center;padding:8px 6px;min-width:78px;white-space:normal}
+.matrix td.gap{background:var(--soft);border:2px solid var(--accent)}
+.matrix td.empty{background:#FBE9E7;border:2px dashed var(--warn)}
+.matrix td .c{font-size:18px;font-weight:800;color:var(--deep)}
+.matrix td .s{font-size:10px;color:var(--mut)}
+.matrix td .flag{font-size:9px;font-weight:800;color:var(--warn);margin-top:2px}
+.legend{font-size:11px;color:var(--mut);margin-top:10px;line-height:2}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+.vocrow{display:grid;grid-template-columns:110px 1fr 78px;gap:12px;align-items:center;margin:9px 0;font-size:12.5px}
+.vocrow .nm{font-weight:700;color:var(--deep)}
+.vocrow .bar>i{background:linear-gradient(90deg,var(--pri),var(--accent))}
+.vocrow .ct{text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+.chip{display:inline-block;background:var(--soft);color:var(--deep);border:1px solid var(--line);border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;margin:2px 4px 2px 0}
+.empty-box{text-align:center;color:var(--mut);padding:24px 16px;font-size:13px;background:var(--soft2);border:1px dashed var(--line);border-radius:10px}
+.ratecard{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:6px}
+.ratecard .rh{display:flex;justify-content:space-between;background:var(--soft);padding:8px 12px;font-weight:800;color:var(--deep);font-size:12px}
+.ratecard .rr{display:grid;grid-template-columns:150px 1fr 96px;gap:8px;padding:7px 12px;border-top:1px solid var(--line);font-size:12px;align-items:center}
+.badge{display:inline-block;padding:1px 7px;border-radius:10px;font-size:9px;font-weight:800}
+.badge.off{background:#E1F5EE;color:#0F6E56}
+.badge.ref{background:#FAEEDA;color:#854F0B}
+.dimcard{border:1px solid var(--line);border-radius:11px;padding:13px 15px;background:#fff;display:flex;flex-direction:column;gap:5px}
+.dimcard .dh{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:var(--deep)}
+.dimcard .dn{width:22px;height:22px;border-radius:6px;background:var(--soft);color:var(--deep);display:inline-flex;align-items:center;justify-content:center;font-size:11px;flex:none}
+.dimcard .dd{font-size:11.5px;color:var(--mut);line-height:1.7}
+.dimcard .df{font-size:10px;color:var(--mut);border-top:1px dashed var(--line);padding-top:6px;margin-top:auto}
+.dimcard.filled{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri)}
+.layer{border-left:4px solid var(--pri);background:var(--soft2);border-radius:8px;padding:12px 14px;margin-bottom:12px}
+.layer .lt{font-weight:800;font-size:12.5px;color:var(--deep);margin-bottom:6px}
+.outbox{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;font:12.5px/1.8 'Segoe UI','Microsoft YaHei',sans-serif;white-space:pre-wrap;min-height:80px}
+.promptcard{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.promptcard .ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.promptcard .pid{font-weight:800;color:var(--deep);font-size:12.5px}
+.promptcard pre{white-space:pre-wrap;font:11.5px/1.7 Consolas,'Microsoft YaHei',monospace;color:var(--ink);margin:0;max-height:150px;overflow:auto}
+.kbd{font:10px Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--deep)}
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:#2B2B2B;color:#fff;padding:11px 22px;border-radius:9px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:100}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.footer{text-align:center;color:var(--mut);font-size:11px;padding:20px 0;border-top:1px solid var(--line);margin-top:16px}
+.chk{display:flex;align-items:flex-start;gap:9px;margin:7px 0;font-size:12.5px;color:var(--ink)}
+.chk input{width:16px;height:16px;accent-color:var(--pri);margin-top:2px;flex:none}
+.tagline{font-size:11px;color:var(--mut);border-top:1px dashed var(--line);margin-top:12px;padding-top:10px}
+@media(max-width:900px){.layout{display:block}.sidebar{position:static;width:100%;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:12px;display:flex;gap:4px;overflow-x:auto}.sidebar h4,.sidebar .hint{display:none}.sidebar a{white-space:nowrap;border-left:0;border-bottom:3px solid transparent}.sidebar a.on{border-left:0;border-bottom-color:var(--pri)}main{padding:14px}.g2,.g3,.g4,.mapgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.g2,.g3,.g4,.mapgrid{grid-template-columns:1fr}.topbar{padding:12px 16px;flex-wrap:wrap}.topbar .brand{font-size:15px}.subbar{padding:8px 16px}}
+</style>
+
+<style id="lige-theme">
+/* ===== 跨境长安李哥 · 黑橙白主题（与 09 流量查询同标准抬头，高度按产品收紧） ===== */
+:root{--lige-black:#0a0a0a;--lige-orange:#ff7a00;--lige-orange2:#ffa940;--lige-ink:#211a13;--lige-mut:#75685a;--lige-line:#ecdfd0}
+html{scroll-behavior:smooth}
+body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif}
+#lige-banner{position:relative;background:radial-gradient(720px 240px at 88% -60px,rgba(255,122,0,.34),transparent 62%),linear-gradient(100deg,#050505 52%,#1a1208 82%,#331b00);color:#fff;padding:20px 28px 17px;overflow:hidden;border-bottom:3px solid var(--lige-orange)}
+#lige-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 34%,rgba(255,122,0,.16) 50%,transparent 64%);transform:translateX(-130%);animation:lige-shine 6s ease-in-out infinite;pointer-events:none}
+@keyframes lige-shine{0%,60%{transform:translateX(-130%)}95%,100%{transform:translateX(130%)}}
+#lige-banner .lige-in{max-width:1360px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;position:relative;z-index:1}
+#lige-banner .lige-en{color:var(--lige-orange2);letter-spacing:.42em;font-size:11px;font-weight:800;animation:lige-in .6s ease both}
+#lige-banner .lige-brand{font-size:clamp(28px,3.4vw,38px);font-weight:900;line-height:1.16;margin:4px 0 3px;letter-spacing:.02em;animation:lige-in .7s .07s ease both}
+#lige-banner .lige-brand b{color:var(--lige-orange)}
+#lige-banner .lige-sub{color:#e6ded2;font-size:13.5px;letter-spacing:.16em;animation:lige-in .7s .14s ease both}
+#lige-banner .lige-line{display:flex;align-items:center;gap:10px;margin-top:11px;min-width:280px}
+#lige-banner .lige-line i{display:block;height:3px;background:var(--lige-orange);width:72px;border-radius:2px;animation:lige-grow .9s .18s ease both;transform-origin:left}
+#lige-banner .lige-line s{display:block;height:1px;background:#5a4a38;flex:1;text-decoration:none}
+#lige-banner .lige-line em{width:9px;height:9px;background:var(--lige-orange);transform:rotate(45deg);flex:none}
+#lige-banner .lige-badge{flex:none;text-align:center;border:1px solid #7a4a16;background:rgba(255,122,0,.12);border-radius:14px;padding:11px 18px;animation:lige-in .7s .2s ease both}
+#lige-banner .lige-badge .t{font-size:17px;font-weight:900;color:#fff;letter-spacing:.08em}
+#lige-banner .lige-badge .d{font-size:11.5px;color:#ffb84d;margin-top:3px;letter-spacing:.14em}
+@keyframes lige-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes lige-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#lige-footer{background:var(--lige-black);color:#e8e2d8;text-align:center;padding:26px 20px 30px;border-top:3px solid var(--lige-orange);letter-spacing:.1em;font-size:13.5px;line-height:1.9}
+#lige-footer b{color:var(--lige-orange)}
+@media(max-width:700px){#lige-banner{padding:16px 18px 14px}#lige-banner .lige-en{letter-spacing:.24em}#lige-banner .lige-badge{display:none}#lige-banner .lige-line{min-width:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#lige-banner::after,#lige-banner *{animation:none!important}*{transition:none!important}}
+
+/* ===== 工作台本体：暖灰底 + 黑侧栏 + 白卡片 + 黑表头 ===== */
+body{background:linear-gradient(180deg,#efe9e0 0,#f6f2ec 300px,#f6f2ec 100%);font-size:14.5px;line-height:1.75}
+.progress{background:linear-gradient(90deg,var(--lige-orange),#ffb84d);z-index:200}
+.topbar{position:sticky;top:0;z-index:120;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);color:var(--lige-ink);border-bottom:1px solid var(--lige-line);box-shadow:0 4px 18px rgba(60,35,0,.08);padding:10px 22px}
+.topbar .brand{color:var(--lige-ink)}
+.topbar .tag{background:#fff1e2;border:1px solid #ffd9ae;color:#c25400}
+.topbar .act{background:#fff;border:1px solid #d9c9b4;color:#4a3a28;border-radius:10px;padding:7px 14px;transition:.16s}
+.topbar .act:hover{border-color:var(--lige-orange);color:#c25400;background:#fff7ee;transform:translateY(-1px)}
+.seg{background:#f1e9dd}
+.seg button{color:#6d5c48}
+.seg button.on{background:#111;color:#ffb84d}
+.grplabel{color:#4a3a28}
+.grplabel.on{background:#111;color:#ffb84d}
+.medbtn{border:1px solid #d9c9b4;background:#fff;color:#4a3a28}
+.medbtn:hover{background:#fff7ee}
+.medbtn.on{background:#0ca678;color:#fff}
+.guide{max-width:1400px;margin:18px auto 0;width:calc(100% - 40px);background:#fff;color:#3d3226;border:1px solid var(--lige-line);border-left:5px solid var(--lige-orange);border-radius:16px;padding:16px 22px;box-shadow:0 8px 26px rgba(60,35,0,.07);font-size:13px}
+.guide b{color:#c25400}
+.guide .g-title{color:#111;font-size:15.5px;margin-bottom:4px}
+.layout{max-width:1400px;gap:20px;padding:18px 20px 0;align-items:flex-start}
+.sidebar{width:224px;flex:0 0 224px;top:74px;height:calc(100vh - 94px);background:linear-gradient(180deg,#14100c,#0a0a0a);border:1px solid #2b2118;border-radius:18px;padding:18px 12px;box-shadow:0 14px 34px rgba(20,12,0,.22)}
+.sidebar h4{color:#a68f6f;font-size:11px;letter-spacing:.22em;margin:2px 10px 12px}
+.sidebar a{color:#d8cfc2;padding:10px 12px;border-radius:11px;border-left:none;font-size:13.5px;transition:.15s}
+.sidebar a:hover{background:rgba(255,122,0,.14);color:#fff}
+.sidebar a.on{background:linear-gradient(92deg,#ff7a00,#ff9a2e);color:#fff;border-left:none;box-shadow:0 6px 16px rgba(255,122,0,.35)}
+.sidebar .snum{background:rgba(255,255,255,.13);color:#ffb84d;border-radius:6px}
+.sidebar a.on .snum{background:#fff;color:#d95f00}
+.sidebar .hint{background:rgba(255,255,255,.06);border:1px solid rgba(255,184,77,.35);color:#cbb99f;border-radius:12px}
+main{padding:2px 2px 70px}
+section{border:1px solid var(--lige-line);border-radius:18px;box-shadow:0 10px 30px rgba(60,35,0,.07);margin-bottom:20px;scroll-margin-top:82px}
+section>h2{background:linear-gradient(92deg,#0d0b09,#241a10);color:#fff;font-size:16.5px;padding:14px 20px;border-bottom:3px solid var(--lige-orange);letter-spacing:.02em}
+section>h2 .idx{background:var(--lige-orange);width:25px;height:25px;flex-basis:25px;font-size:13px;box-shadow:0 4px 12px rgba(255,122,0,.45)}
+section>h2 .sub{color:#ffb84d;font-size:12px}
+.body{padding:20px 22px}
+.note{background:#fff7ee;border:1px solid #f3ddc2;border-left:4px solid var(--lige-orange);border-radius:12px;color:#5c4a35;padding:13px 16px}
+.note b{color:#c25400}
+.warnbox{border-radius:12px}
+label{font-size:12.5px;color:#6d5c48}
+textarea,input[type=text],input[type=number],input[type=date],select{border:1px solid #ddd0bd;border-radius:11px;padding:10px 12px;font-size:13.5px;background:#fffdfa;transition:border-color .15s,box-shadow .15s}
+textarea:focus,input:focus,select:focus{border-color:var(--lige-orange);box-shadow:0 0 0 3px rgba(255,122,0,.18);outline:none}
+.btn{border:1.5px solid #e0a15e;color:#c25400;border-radius:11px;padding:9px 17px;font-size:13px;background:#fff;transition:.16s}
+.btn:hover{background:#fff3e4;transform:translateY(-1px);box-shadow:0 7px 18px rgba(255,122,0,.22)}
+.btn.pri{background:linear-gradient(92deg,#ff7a00,#ff9a2e);border-color:transparent;color:#fff;box-shadow:0 7px 18px rgba(255,122,0,.32)}
+.btn.pri:hover{background:linear-gradient(92deg,#f06f00,#ff8a1a)}
+.btn.gh{border-color:#ddd0bd;color:#75685a}
+.stat{background:#fff;border:1px solid var(--lige-line);border-top:3px solid var(--lige-orange);border-radius:14px;padding:15px 17px;box-shadow:0 6px 18px rgba(60,35,0,.05)}
+.stat .n{color:#111;font-size:24px}
+.tblwrap{border:1px solid var(--lige-line);border-radius:14px;overflow:auto}
+table{font-size:12.5px}
+th{background:#111!important;color:#fff!important;padding:11px 12px;border-bottom:3px solid var(--lige-orange)}
+td{padding:9px 12px;border-bottom:1px solid #f0e5d5}
+tbody tr:nth-child(even) td{background:#fffaf3}
+tr:hover td{background:#fff1e0}
+.matrix th{background:#fff1e2!important;color:#c25400!important;border-bottom:none}
+.matrix td{background:#fffaf3}
+.dimcard,.promptcard,.ck-item,.layer,.outbox,.ratecard,.empty-box{border-radius:14px}
+.dimcard,.promptcard,.ck-item{transition:border-color .16s,transform .16s,box-shadow .16s}
+.dimcard:hover,.promptcard:hover,.ck-item:hover{border-color:#f0b273;transform:translateY(-1px);box-shadow:0 9px 22px rgba(60,35,0,.08)}
+.dimcard .dn,.ck-item .ck-id{background:#111;color:#ffb84d}
+.ratecard .rh{background:#111;color:#ffb84d}
+.chip{background:#fff1e2;border-color:#ffd9ae;color:#c25400}
+.ck-tabs button{border-radius:99px;padding:6px 15px}
+.ck-tabs button.on{background:#111;border-color:#111;color:#ffb84d}
+.bar{background:#f0e2cf}
+.bar>i{background:linear-gradient(90deg,#ff7a00,#ffb84d)}
+a{color:#c25400}
+:focus-visible{outline:3px solid rgba(255,122,0,.55);outline-offset:2px}
+@media(max-width:900px){
+ .layout{display:block;padding:14px 12px 0}
+ .sidebar{position:static;width:100%;height:auto;display:flex;gap:5px;overflow-x:auto;padding:10px;border-radius:14px;margin-bottom:14px}
+ .sidebar h4,.sidebar .hint{display:none}
+ .sidebar a{white-space:nowrap;border-bottom:none}
+ main{padding:0 0 50px}
+ .guide{width:calc(100% - 24px);margin-top:14px}
+ .body{padding:16px}
+ section>h2{padding:13px 16px;font-size:15.5px}
+ section>h2 .sub{display:none}
+}
+@media(max-width:600px){.topbar{padding:9px 14px}.g2,.g3,.g4,.mapgrid{grid-template-columns:1fr}.wrow{grid-template-columns:104px 1fr 46px}.vocrow{grid-template-columns:84px 1fr 70px}.ratecard .rr{grid-template-columns:110px 1fr 76px}}
+
+.subbar{background:#262019;padding:10px 22px;border-bottom:3px solid var(--lige-orange)}
+.subbar input,.subbar select{border-radius:10px}
+.subbar .act{background:rgba(255,122,0,.16);border:1px solid rgba(255,184,77,.55);color:#ffd9ae;border-radius:10px;padding:7px 14px;cursor:pointer;font-weight:700}
+.subbar .act:hover{background:rgba(255,122,0,.32);color:#fff}
+.sidebar{top:74px}
+@media(max-width:600px){.subbar{padding:9px 14px}}
+</style>
+</head>
+<body><header id="lige-banner"><div class="lige-in"><div><div class="lige-en">ALL-IN-ONE WORKBENCH</div><div class="lige-brand">跨境长安<b>李哥</b></div><div class="lige-sub">全业务工作台 v4 · 亚马逊 · 沃尔玛 · 自媒体</div><div class="lige-line"><i></i><em></em><s></s></div></div><div class="lige-badge"><div class="t">全业务工作台</div><div class="d">V4 · 不外发</div></div></div></header>
+<div class="progress" id="progress"></div>
+<div class="topbar">
+  <div class="toplogo">跨境李哥</div>
+  <div class="brand">全业务工作台<span class="tag">v4.0 · 不外发</span></div>
+  <div class="topgrp" id="crossGrp">
+    <button id="lnCross" class="grplabel on" data-line="cross">跨境电商</button>
+    <div class="seg" id="platSeg">
+      <button id="swAmz" class="on" data-p="amazon"><svg class="lg" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#FF9900"/><text x="12" y="16.5" font-size="13" font-weight="900" fill="#232F3E" text-anchor="middle" font-family="Arial">a</text><path d="M5.5 18.2 Q12 22 18.5 18.2" fill="none" stroke="#FFF3D6" stroke-width="1.6" stroke-linecap="round"/><path d="M16.8 17.1 L18.7 18.2 L16.6 19.2" fill="#FFF3D6"/></svg>亚马逊</button>
+      <button id="swWm" data-p="walmart"><svg class="lg" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#0053E2"/><g fill="#FFC220"><rect x="11.1" y="2.6" width="1.8" height="6.4" rx="0.9"/><rect x="11.1" y="2.6" width="1.8" height="6.4" rx="0.9" transform="rotate(60 12 12)"/><rect x="11.1" y="2.6" width="1.8" height="6.4" rx="0.9" transform="rotate(120 12 12)"/><rect x="11.1" y="2.6" width="1.8" height="6.4" rx="0.9" transform="rotate(180 12 12)"/><rect x="11.1" y="2.6" width="1.8" height="6.4" rx="0.9" transform="rotate(240 12 12)"/><rect x="11.1" y="2.6" width="1.8" height="6.4" rx="0.9" transform="rotate(300 12 12)"/></g></svg>沃尔玛</button>
+    </div>
+  </div>
+  <button id="lnMedia" class="medbtn" data-line="media">自媒体</button>
+  <div class="sp"></div>
+  <button class="act" id="btnSave">保存</button>
+  <button class="act" id="btnLoad">读取</button>
+  <button class="act" id="btnExportAll">导出全部</button>
+</div>
+<div class="subbar">
+  <span style="font-size:12px;color:#aaa;font-weight:700">项目：</span>
+  <input type="text" id="projName" placeholder="项目名，如 陶瓷花瓶" style="width:150px;padding:6px 10px;border-radius:7px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff">
+  <button class="act" id="btnProjSave">存为项目</button>
+  <select id="projSel" style="width:140px;padding:6px;border-radius:7px"><option value="">切换项目…</option></select>
+</div>
+<div class="layout">
+<aside class="sidebar" id="sidebar"></aside>
+<main id="main"></main>
+</div>
+<div id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+
+/* ================= 配置区：AI / 卖家精灵 MCP 可直接读写 ================= */
+var CONFIG={
+  version:'4.0',author:'跨境李哥',handle:'@长安北归人',
+  platforms:{
+    amazon:{
+      name:'亚马逊',tag:'亚马逊 · 橙黄版',idField:'ASIN',site:'amazon.com 美国站',
+      priceLo:30,priceHi:100,priceBand:'$30–100',
+      dataTip:'在 WorkBuddy 对话里用 <b>卖家精灵 MCP / 无头爬虫</b>取 amazon.com 的 TOP100 数据（美元计价），复制表格粘到「选品中心 → 数据导入」。网页本身不联网取数。',
+      scoreTip:'<b>需求</b>=月销量；<b>稀缺</b>=评论少；<b>价格</b>=落在 $30–100 私模蓝海区间满分；<b>改进空间</b>=竞品评分低；<b>竞争</b>=卖家少。',
+      rates:{
+        '销售计划 · 专业版':{v:'$39.99/月',src:'sell.amazon.com/pricing',off:true},
+        '销售计划 · 个人版':{v:'$0.99/件',src:'sell.amazon.com/pricing',off:true},
+        '家居类目佣金':{v:'15%（最低 $0.30）',src:'sell.amazon.com/pricing · Home and Kitchen',off:true},
+        'FBA 履约费':{v:'标准小件约 $3.06 起/件（随重量尺寸浮动）',src:'第三方汇总 · 以卖家后台为准',off:false},
+        '仓储费':{v:'约 $0.75–0.87/立方英尺/月（旺季更高）',src:'第三方汇总 · 以卖家后台为准',off:false},
+        '2026 附加费':{v:'燃油附加费 3.5%、入库配置费 $0.27–1.58/件',src:'第三方汇总 · 以卖家后台为准',off:false}
+      },
+      rateNote:'<b>销售计划与佣金来自亚马逊官网</b>（sell.amazon.com/pricing，2026-11-23 核验）；FBA/仓储/附加费为<b>第三方参考值，实际以卖家后台 Revenue Calculator 为准</b>。',
+      demo:[
+        ['B09VASE001','Ceramic Vase Modern Decor','NordicHome',39.99,4.3,320,2100,14,'大小比图片小;颜色有色差'],
+        ['B09VASE002','Matte Ceramic Flower Vase','CeramiCo',45.50,4.1,180,1650,9,'材质有点薄;容易裂'],
+        ['B09VASE003','Rustic Terracotta Vase','EarthWare',32.00,4.5,890,1400,22,'物流破损;包装太差'],
+        ['B09VASE004','White Ceramic Vase Set of 2','PureDecor',29.99,4.2,450,3200,18,'描述不符;尺寸偏小'],
+        ['B09VASE005','Gold Accent Ceramic Vase','LuxeHome',58.00,4.0,120,980,6,'颜色掉色;质量一般'],
+        ['B09VASE006','Minimalist Ceramic Bud Vase','SimpleLiving',24.99,4.6,1200,2600,31,'有点小;价格偏贵'],
+        ['B09VASE007','Large Floor Ceramic Vase','BigDecor',79.99,4.4,260,720,5,'太大了;组装不方便'],
+        ['B09VASE008','Blue Glazed Ceramic Vase','OceanArt',42.00,3.9,95,1350,7,'釉面有裂痕;质量差'],
+        ['B09VASE009','Handmade Ceramic Vase Art','ArtisanPot',68.00,4.7,540,880,11,'包装破损;物流慢'],
+        ['B09VASE010','Small Ceramic Succulent Pot','GreenTouch',19.99,4.2,780,4100,28,'太小;塑料味重'],
+        ['B09VASE011','Nordic Ceramic Vase Bundle','NordicHome',49.99,4.3,210,1550,12,'描述不符;图片不一样'],
+        ['B09VASE012','Vintage Ceramic Pitcher Vase','RetroStyle',36.50,4.1,140,1120,8,'颜色有色差;不太结实'],
+        ['B09VASE013','Black Matte Ceramic Vase','ModernEdge',39.00,4.4,380,1980,16,'尺寸刚好;质量不错'],
+        ['B09VASE014','Ceramic Vase with Dried Flowers','FloralHome',34.99,4.0,160,1290,10,'花朵是假的;描述不符'],
+        ['B09VASE015','Textured Ceramic Vase','ClayCraft',52.00,4.5,290,860,9,'材质好;大小合适']
+      ]
+    },
+    walmart:{
+      name:'沃尔玛',tag:'沃尔玛 · 蓝黄版',idField:'商品ID (Item ID)',site:'Walmart.com 美国站',
+      priceLo:20,priceHi:60,priceBand:'$20–60',
+      dataTip:'在 WorkBuddy 对话里用<b>爬虫</b>取 Walmart.com 的 TOP100 数据（美元计价），复制表格粘到「选品中心 → 数据导入」。Walmart 前台较难爬，取数方案单独做。',
+      scoreTip:'同亚马逊；<b>价格</b>=落在 $20–60 沃尔玛主力价格带满分（买家偏价值敏感）；Walmart 卖家天然少，<b>竞争维度通常更有利</b>。',
+      rates:{
+        '月租 / 开店费':{v:'$0（无月租、无刊登费）',src:'marketplace.walmart.com/pricing',off:true},
+        '家居类目佣金':{v:'15%（Home, Kitchen, Decor & Garden）',src:'marketplace.walmart.com/pricing',off:true},
+        'WFS 履约费 · ≤1磅':{v:'$3.45/件',src:'marketplace.walmart.com/pricing',off:true},
+        'WFS 履约费 · 2磅':{v:'$4.95/件',src:'marketplace.walmart.com/pricing',off:true},
+        'WFS 履约费 · 3磅':{v:'$5.45/件',src:'marketplace.walmart.com/pricing',off:true},
+        'WFS 履约费 · 4–20磅':{v:'$5.75 + 超出4磅部分 $0.40/磅',src:'marketplace.walmart.com/pricing',off:true},
+        'WFS 附加费':{v:'售价<$10 加$1；危险品+$0.50；服装+$0.50；超尺寸+$3–20',src:'marketplace.walmart.com/pricing',off:true},
+        'WFS 仓储费':{v:'$0.75/立方英尺/月（1–9月）；旺季>30天+$1.50',src:'marketplace.walmart.com/pricing',off:true}
+      },
+      rateNote:'费率<b>全部来自沃尔玛官网</b>（marketplace.walmart.com/pricing，2026-11-23 核验）。费率可能调整，正式测算前请再到官网复核。',
+      demo:[
+        ['WM1000000001','Ceramic Flower Vase 10 Inch','HomeEssentials',34.99,4.4,150,980,6,'颜色有色差;有点小'],
+        ['WM1000000002','Matte Ceramic Vase Set','DecorLiving',29.99,4.2,220,1320,9,'材质薄;包装破损'],
+        ['WM1000000003','Rustic Terracotta Planter','GardenHome',24.50,4.5,340,1100,12,'物流慢;到货破损'],
+        ['WM1000000004','White Ceramic Vase 2 Pack','SimpleHome',27.99,4.1,180,1560,8,'描述不符;尺寸偏小'],
+        ['WM1000000005','Modern Ceramic Centerpiece','StyleCraft',42.00,4.3,95,720,4,'价格偏贵;质量不错'],
+        ['WM1000000006','Glazed Ceramic Vase Blue','OceanDecor',38.50,3.9,120,890,5,'釉面裂痕;质量差'],
+        ['WM1000000007','Large Floor Vase 18 Inch','BigLiving',55.00,4.4,80,420,3,'太大;组装不便'],
+        ['WM1000000008','Small Succulent Ceramic Pot','GreenSpace',18.99,4.2,410,2100,15,'太小;塑料味'],
+        ['WM1000000009','Nordic Ceramic Vase Bundle','NordicLiving',45.99,4.3,110,860,7,'图片不一样;色差'],
+        ['WM1000000010','Vintage Ceramic Pitcher','RetroHome',31.50,4.0,90,760,5,'不太结实;色差'],
+        ['WM1000000011','Black Matte Ceramic Vase','ModernEdge',33.00,4.5,260,1180,10,'尺寸合适;质量好'],
+        ['WM1000000012','Ceramic Vase with Dried Flowers','FloralDecor',26.99,4.1,140,940,8,'花是假的;描述不符'],
+        ['WM1000000013','Textured Ceramic Vase','ClayWorks',48.00,4.6,210,580,4,'材质好;大小合适'],
+        ['WM1000000014','Ceramic Kitchen Canister Set','KitchenPro',36.99,4.3,175,1030,9,'盖子不严;物流破损'],
+        ['WM1000000015','Ceramic Utensil Holder','CookHome',22.99,4.4,320,1420,13,'大小刚好;无色差']
+      ]
+    }
+  },
+  fields:[
+    {key:'asin',label:'ASIN / 商品ID',aliases:['asin','商品id','itemid','upc']},
+    {key:'title',label:'标题',aliases:['title','标题','产品名称','商品名称','品名']},
+    {key:'brand',label:'品牌',aliases:['brand','品牌']},
+    {key:'price',label:'价格($)',aliases:['price','价格','售价','美元价']},
+    {key:'rating',label:'评分',aliases:['rating','评分','星级','star']},
+    {key:'reviews',label:'评论数',aliases:['reviews','评论数','评论数量']},
+    {key:'monthlySales',label:'月销量',aliases:['月销量','monthlysales','sales']},
+    {key:'monthlyRevenue',label:'月销额',aliases:['月销额','销售额','revenue','月销售额']},
+    {key:'sellers',label:'卖家数',aliases:['卖家数','sellers','卖家数量']},
+    {key:'listingDate',label:'上架时间',aliases:['上架时间','上架日期','日期','first available']},
+    {key:'reviewText',label:'差评文本',aliases:['差评','评论内容','review text','差评内容','用户评论']}
+  ],
+  voc:{
+    '质量耐久':['break','broke','broken','flimsy','cheap','quality','fall apart','crack','裂','坏掉','质量','太薄','脆弱','不结实'],
+    '尺寸规格':['size','small','large','too big','too small','尺寸','大小','太小','太大','偏小','偏大','容量'],
+    '描述不符':['not as described','different','misleading','not match','描述','不符','不一样','虚假','图片不符'],
+    '物流破损':['shipping','delivery','arrived','damaged','broken in transit','物流','运输','破损','到货','包装','快递'],
+    '气味材质':['smell','odor','plastic','material','气味','味道','材质','塑料','刺鼻','甲醛'],
+    '颜色外观':['color','faded','颜色','色差','褪色','外观','掉色','不好看'],
+    '使用体验':['hard to','difficult','instructions','说明书','难用','不方便','组装','install','confusing']
+  },
+  dims:[
+    {n:'品类大盘规模',d:'类目在售商品数、月总销量/销额、样本均价，判断赛道容量是否够吃。',f:'category_stats_list / category_report_detail'},
+    {n:'市场趋势与生命周期',d:'近12/24个月销量与搜索趋势，判断常青刚需还是季节性一波流。',f:'category_trend / category_demand_trend'},
+    {n:'需求结构',d:'核心词搜索量、购买率、需求关键词分层，分清主需求与长尾。',f:'category_demand_report'},
+    {n:'供需关系',d:'供给数量 vs 需求强度，交叉矩阵找薄供给高需求的结构性缺口。',f:'选品内核 find_gaps（本地计算）'},
+    {n:'竞争关系与格局',d:'Top10 品牌/商品/卖家集中度，头部是否被焊死，新品占比。',f:'category_top_list'},
+    {n:'市场细分结构',d:'按价格、规格、用途、材质切分，找可切入的细分格子。',f:'category_ai_feature_list'},
+    {n:'价格与价值分布',d:'价格带分布与各档销量，判断主流价位与溢价空间。',f:'category_trend（价格分布）'},
+    {n:'市场进入门槛',d:'认证、专利、资金、供应链要求，判断我们能不能进。',f:'人工尽调 + 商标检索'},
+    {n:'流量与获客环境',d:'自然位/广告位占比、SPR、PPC，判断流量好不好拿、贵不贵。',f:'关键词反查 / 流量分析'},
+    {n:'利润与经营空间',d:'采购+头程+FBA+佣金+广告+退货后的真实毛利，算账刹车。',f:'利润速算器 + 1688 报价'},
+    {n:'市场风险',d:'退货率、同质化、价格战、政策合规，列出最坏情况。',f:'category_report_detail + 人工'},
+    {n:'市场机会与进入策略',d:'综合前述给结论：能做/暂缓/放弃，以及差异化打法与下一步验证。',f:'综合判断'}
+  ],
+  checkup:[
+    {id:'C01',grp:'需求',n:'关键词需求',crit:'需求趋势是否向上、有无季节性、增长点在哪。趋势向下或强季节品 → 红；平稳向上 → 绿。',src:'卖家精灵 关键词趋势 / category_demand_trend'},
+    {id:'C02',grp:'需求',n:'行业销量/销额趋势',crit:'平均月销量、月销额；找不太冷门也不太红海的细分。销量急速上升要警惕踩坑品/季节品。',src:'category_trend / stats_list'},
+    {id:'C03',grp:'竞争',n:'商品集中度',crit:'前10/前100 商品销量占比 ≥80% = 被垄断（红）；40–80% 警惕（黄）；<40% 有空间（绿）。并看新品销量、图片同质化。40% 绿线为经验参考值，按类目调整。',src:'category_top_list'},
+    {id:'C04',grp:'竞争',n:'品牌/卖家集中度',crit:'前10 品牌销量/商品数占比 ≥80% = 垄断（红）。品牌差异大=难赶超；差异小=有机会。可把品牌名放 Google 搜背景，或用店铺监控选品法。',src:'category_top_list / Google'},
+    {id:'C05',grp:'竞争',n:'卖家类型分布',crit:'FBA/FBM（沃尔玛 WFS/卖家自配送）占比决定发货方式；平台自营占比高 → 避开跟卖竞争（红）。',src:'category_top_list 卖家画像'},
+    {id:'C06',grp:'竞争',n:'A+ / 视频分布',crit:'A+/视频（沃尔玛 Rich Media）占比低 = 运营门槛低、机会点（绿）；占比高 = 需备案+内容投入。',src:'前台类目浏览 / listing'},
+    {id:'C07',grp:'竞争',n:'卖家所属地分布',crit:'中国卖家占比 >90% = 太卷（红）；本土卖家多说明跨境卖家较难做。占比低=机会。',src:'卖家画像 / 前台'},
+    {id:'C08',grp:'运营',n:'退货率',crit:'退货率过高 → 需评估售后能力或产品改进能力。高（如 >8%，经验参考值，按类目调整）=红，中=黄，低=绿。',src:'category_report_detail'},
+    {id:'C09',grp:'运营',n:'评分数分布（获评压力）',crit:'评论数集中 1–50 / 50–100 的占比高 → 新品获评压力低（绿）；高评论扎堆 → 压力大（红）。',src:'reviews 分布'},
+    {id:'C10',grp:'运营',n:'评分数低分/痛点',crit:'低分星级占比高 → 说明有普遍痛点、改进空间大（机会）；同时要求你有产品改进能力。',src:'rating 分布 / VOC'},
+    {id:'C11',grp:'运营',n:'价格分布',crit:'太低/太高价位不选；取主流价位，关注空白价格带，参考 TOP 商品价格区间。亚马逊私模蓝海带 $30–100，沃尔玛按类目实际。',src:'category_trend 价格分布'},
+    {id:'C12',grp:'新品',n:'上架时间',crit:'看近 1 年内上架产品数量。新品多=市场有活力；新品少+老品霸榜=难挤。',src:'listingDate 字段'},
+    {id:'C13',grp:'新品',n:'上架趋势 / 生命周期',crit:'生命周期短 → 备货与运营能力要求高；生命周期长 → 老品霸榜、新品难挤。据此定备货节奏。',src:'上架趋势 / 生命周期'}
+  ],
+  misreads:[
+    ['把近30天销量当成全市场规模','先看样本数与聚合口径，样本估算≠全市场总量'],
+    ['单月同比就判断长期高增长','同月同比 + 滚动12个月一起看'],
+    ['把30天快照与归档月排名混算','使用同一时间窗，或明确列出差异'],
+    ['拿不同来源的商品数/搜索数相除构造供需比','先核对来源与统计边界，不能拼接'],
+    ['把 AI 人群覆盖率相加得到总人群','多标签重叠，先读每个字段定义'],
+    ['把工具 avgProfit 当成项目净利润','补齐采购/物流/费用/广告/退货后重算'],
+    ['2000行就当2000个独立需求','先精确去重，需求仍可能重叠'],
+    ['机会假设=可以采购','补竞品/评价/样品/合规/三情景成本后再定']
+  ],
+  prompts:[
+    {id:'P01',t:'梳理业务范围',x:'我是一名亚马逊卖家，想创建个人工作台。请先帮我梳理选品运营流程，将"选品"和"市场分析"分开。选品按方法划分（榜单/关键词/细分市场）；市场分析判断能不能做、适不适合我们做、怎么进入，覆盖规模、趋势、需求、供需、竞争、细分、价格、进入门槛、流量、利润、风险、进入策略。输出一级板块、二级功能、需要的数据和主要产出，暂不编造数据。'},
+    {id:'P02',t:'创建工作台框架',x:'请创建一个个人亚马逊选品运营工作台，命名为【你的名字】的工作台。左侧固定纵向8个一级导航：选品、市场分析、竞品分析、产品定义、上架Listing、亚马逊广告、客服邮件、物流跟进，小窗口也保持左侧导航。本轮重点实现市场分析，其他7个板块只做占位。市场分析含12个维度。先交付可在浏览器打开的HTML，空数据状态，未经获取的数据标记待验证。'},
+    {id:'P03',t:'检查卖家精灵连接',x:'请检查当前环境能否使用卖家精灵 MCP，列出可用的类目市场数据接口。若已配置，用现有连接做一次只读类目检索验证真实性；若没有，告诉我缺什么并指导账号持有人完成认证，不要把密钥粘贴到普通聊天/HTML/共享文档。区分"对话中可调用MCP"和"独立网页可直接调用MCP"。'},
+    {id:'P04',t:'获取指定类目原始数据',x:'请通过卖家精灵 MCP获取【站点】以下类目的市场数据：【完整类目路径】。覆盖8类接口：category_search、category_stats_list、category_report_detail、category_trend、category_top_list、category_demand_report、category_demand_trend、category_ai_feature_list。先用category_search验证完整路径，同名类目不要混入。取近30天与近24个月报告，需求关键词抓全部可用分页。保留请求参数、采集日期、实际区间、样本口径、缺失值与失败状态；无法获取的字段写待验证，不能用0代替未知。交付Excel原始表、完整JSON和HTML可视化。'},
+    {id:'P05',t:'基于原始数据做市场分析',x:'请根据上传的原始数据Excel，对【类目名称和站点】做市场分析。按12维度展开，结论分成"数据事实/分析判断/待验证假设"三层，每个主要结论注明来源接口、字段、统计区间和样本口径。同比比较相同月份，近30天与自然月不混算，样本估算不当全市场总量。给出市场概览、增长季节性、竞争格局、价格结构、新品进入、可验证细分机会、风险、建议、下一步验证动作。缺采购/广告/物流/退货/合规证据时，不给确定净利润结论。'},
+    {id:'P06',t:'网页输入直接取数',x:'请升级工作台，让我直接在HTML输入类目名/关键词/ASIN，点击"获取数据并分析"就能调用卖家精灵 MCP。要网页直接操作，不是再粘贴回聊天的提示词。复用本机已授权连接，认证信息只在服务端使用。支持输入类型选择与默认美国站；类目重名展示完整路径；关键词用代表商品核对类目；ASIN从商品详情解析完整路径。取数覆盖8类接口，支持全量关键词开关、进度、部分失败提示、原始数据、历史项目、12维度分析。本地服务只监听127.0.0.1并校验来源。'},
+    {id:'P07',t:'验收并修复',x:'请验收当前工作台并修复问题。分别测试类目名【Night Lights】、关键词【motion sensor night light】、ASIN【B0BLCD42J7】，默认美国站。检查同名消歧、关键词相关类目筛选、ASIN完整路径、8类接口、任务进度、失败状态、保存历史、切换项目、CSV/JSON导出、分析报告导出。确认无数据时不输出"可进入"或虚假零值，不同类目不沿用上一个类目的文案和结论。检查8个导航小窗口仍纵向排列，最后验证启动/停止/再启动。报告实际通过与未通过项。'},
+    {id:'P08',t:'保存为可复用版本',x:'请把验证通过的新版工作台保存为可复用版本。保存HTML、本地服务、卖家精灵 MCP客户端、分析逻辑、启停脚本、说明、预置数据及历史项目。给出固定文件夹位置和完整ZIP备份，不要只保存一个HTML。备份排除认证密钥、运行日志、临时进程信息。测试一键启动/停止/再启动，给可直接打开的入口。'},
+    {id:'P09',t:'复用现成工作台检查环境',x:'我已拿到"精灵工作台"文件夹，请复用它，不要重新开发。文件夹位置：【填路径】。先检查文件完整性、本机Node环境、卖家精灵 MCP是否可用，复用已有连接，不输出认证内容。然后启动本地服务、打开工作台，验证一次类目解析和取数。若缺依赖或连接，明确告诉我缺什么，再完成可执行配置与验证。保留已有data历史项目。'},
+    {id:'P10',t:'AI复核某次市场判断',x:'请复核这次工作台的市场分析。我会提供网页下载的JSON/CSV和分析报告。目标站点：【US】；目标市场：【完整类目路径】；我的约束：【预算/售价/产品能力】。请优先核对数据区间、样本、父子体口径，复算主要指标，指出证据不足或推断过度的结论。进一步区分：值得继续研究的机会、需补充验证的条件、应停止推进的原因。不要把内置规则的初筛结果当最终立项决定。'},
+    {id:'P11',t:'新增一个业务板块',x:'请在现有工作台继续迭代，本轮只实现【例如：竞品分析】。工作台目录：【填路径】。需要实现：【输入ASIN、商品详情对比、评论痛点和改进假设】。复用现有布局、本地服务、卖家精灵 MCP客户端和项目保存方式，保留8个导航及已完成的市场分析，不要覆盖历史数据或重新生成一套独立工作台。先检查数据接口是否支持所需字段，完成后真实测试并更新说明和备份。'},
+    {id:'P12',t:'反馈问题并定位修复',x:'工作台出现问题，请先定位原因再修复，不要盲目重做。目录：【路径】；我的操作：【例如输入某ASIN后点击获取】；站点和输入：【填】；期望结果：【填】；实际结果和页面提示：【填，可附截图】；最近是否改过连接/电脑/文件位置：【填】。请检查本地服务、卖家精灵 MCP连接、类目解析、接口响应和保存流程，保留已有项目。不要把接口失败当完成，也不要通过关闭系统安全防护来解决。'}
+  ,
+    {id:'P13',t:'款式定义（做哪种款式）',x:'请根据已确认的市场，做“做哪种款式”的产品定义。第一步：建样本池 asin_list，取该类目 TOP 商品的 ASIN 列表；第二步：逐个产品标注款式/材质/尺寸/颜色/价格/评分/评论数/差评痛点；第三步：汇总款式分布，找出销量好但款式少的空白款式；第四步：输出产品定义：定位一句话、目标人群、目标售价、关键规格、差异化点（对照 VOC 痛点）、验收标准。只做美国站、美元计价；缺数据写“待验证”，不编造。'}
+  ]
+};
+
+/* ================= 导航定义 ================= */
+var NAV={
+  cross:[
+    {id:'pick',n:'选品中心',s:'1'},
+    {id:'market',n:'市场分析',s:'2'},
+    {id:'checkup',n:'市场体检',s:'✓'},
+    {id:'rival',n:'竞品分析',s:'3'},
+    {id:'product',n:'产品定义',s:'4'},
+    {id:'listing',n:'上架 Listing',s:'5'},
+    {id:'ads',n:'广告投放',s:'6'},
+    {id:'service',n:'客服邮件',s:'7'},
+    {id:'logistics',n:'物流跟进',s:'8'},
+    {id:'rates',n:'官方费率',s:'9'},
+    {id:'prompts',n:'提示词库',s:'10'},
+    {id:'pitfalls',n:'常见误判',s:'11'}
+  ],
+  media:[
+    {id:'topic',n:'选题策划',s:'1'},
+    {id:'outline',n:'分层大纲生成器',s:'2'},
+    {id:'copy',n:'多平台文案',s:'3'},
+    {id:'dissect',n:'爆款拆解',s:'4'},
+    {id:'schedule',n:'发布排期+复盘',s:'5'},
+    {id:'rules',n:'账号规范',s:'6'}
+  ]
+};
+
+/* ================= 状态 ================= */
+function blankPick(){return{rawRows:[],headers:[],mapping:{},products:[],weights:{demand:35,scarcity:25,price:20,space:10,comp:10},dimX:'品牌',dimY:'评分区'}}
+var STATE={
+  line:'cross',platform:'amazon',panel:'pick',
+  pick:{amazon:blankPick(),walmart:blankPick()},
+  market:{amazon:{facts:'',judge:'',verify:''},walmart:{facts:'',judge:'',verify:''}},
+  checkup:{amazon:{},walmart:{}},
+  rival:{amazon:'',walmart:''},
+  product:{amazon:{pos:'',audience:'',price:'',spec:'',diff:'',qa:''},walmart:{pos:'',audience:'',price:'',spec:'',diff:'',qa:''}},
+  listing:{amazon:{core:'',attr:'',point:'',kw:''},walmart:{core:'',attr:'',point:'',kw:''}},
+  ads:{amazon:{price:'',cost:'',adSpend:'',clicks:'',orders:''},walmart:{price:'',cost:'',adSpend:'',clicks:'',orders:''}},
+  service:{amazon:'',walmart:''},
+  logistics:{amazon:[],walmart:[]},
+  media:{topic:'',direction:'自媒体创业',outline:'',copyTopic:'',copyText:'',dissect:'',schedule:[]}
+};
+var KEY='lj_wb_v4';
+function P(){return STATE.pick[STATE.platform]}
+function CFG(){return CONFIG.platforms[STATE.platform]}
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show')},2200)}
+function norm(s){return String(s==null?'':s).toLowerCase().replace(/[\s\-_()（）$%\/·.]/g,'')}
+function num(v){if(v==null)return 0;if(typeof v==='number')return isFinite(v)?v:0;var n=parseFloat(String(v).trim().replace(/[$,\s]/g,''));return isFinite(n)?n:0}
+function fmt(n,d){d=d||0;return Number(n||0).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function download(name,c,t){var b=new Blob([c],{type:t||'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href)},500)}
+
+/* ================= 解析与分析（选品内核） ================= */
+function parseDelimited(text){
+  text=text.replace(/^\uFEFF/,'');
+  var probe=text.split(/\r?\n/).find(function(l){return l.trim()!==''})||'';
+  var delim=probe.indexOf('\t')>=0?'\t':(probe.indexOf(',')>=0?',':';');
+  var rows=[],cur=[],f='',q=false;
+  for(var i=0;i<text.length;i++){var c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else{if(c==='"')q=true;else if(c===delim){cur.push(f);f=''}else if(c==='\n'){if(f||cur.length){cur.push(f);rows.push(cur)}cur=[];f=''}else if(c==='\r'){}else f+=c}
+  }
+  if(f||cur.length){cur.push(f);rows.push(cur)}
+  return rows.map(function(r){return r.map(function(x){return x.trim()})}).filter(function(r){return r.some(function(x){return x!==''})});
+}
+function autoMap(headers){
+  var nh=headers.map(norm),m={},used={};
+  CONFIG.fields.forEach(function(f){
+    var idx=-1;
+    f.aliases.forEach(function(a){if(idx<0){var na=norm(a);for(var i=0;i<nh.length;i++){if(used[i]===undefined&&nh[i]===na){idx=i;break}}}});
+    if(idx<0)f.aliases.forEach(function(a){if(idx<0){var na=norm(a);if(na.length>=3)for(var i=0;i<nh.length;i++){if(used[i]===undefined&&nh[i].indexOf(na)>=0){idx=i;break}}}});
+    m[f.key]=idx;if(idx>=0)used[idx]=1;
+  });
+  return m;
+}
+function parseProducts(){
+  var st=P();st.products=[];
+  for(var r=1;r<st.rawRows.length;r++){
+    var row=st.rawRows[r],get=function(k){var i=st.mapping[k];return(i==null||i<0||i>=row.length)?'':row[i]};
+    var p={asin:get('asin'),title:get('title'),brand:get('brand')||'未知',price:num(get('price')),rating:num(get('rating')),
+      reviews:num(get('reviews')),monthlySales:num(get('monthlySales')),monthlyRevenue:num(get('monthlyRevenue')),
+      sellers:num(get('sellers')),listingDate:get('listingDate'),reviewText:get('reviewText')};
+    if(!p.title&&!p.asin&&!p.monthlySales)continue;
+    if(!p.monthlyRevenue&&p.price&&p.monthlySales)p.monthlyRevenue=p.price*p.monthlySales;
+    st.products.push(p);
+  }
+}
+function percentile(arr,v){if(!arr.length)return 50;var s=arr.slice().sort(function(a,b){return a-b}),below=0;s.forEach(function(x){if(x<v)below++;else if(x===v)below+=0.5});return below/s.length*100}
+function scorePrice(pr){var c=CFG();if(pr<=0)return 30;if(pr>=c.priceLo&&pr<=c.priceHi)return 100;if((pr>=c.priceLo*0.6&&pr<c.priceLo)||(pr>c.priceHi&&pr<=c.priceHi*1.5))return 60;return 30}
+function scoreSpace(r){if(r<=0)return 50;if(r<4)return 100;if(r<4.3)return 80;if(r<4.5)return 50;return 25}
+function computeScores(){
+  var st=P(),ps=st.products,w=st.weights;
+  var sales=ps.map(function(p){return p.monthlySales}),revs=ps.map(function(p){return p.reviews}),sels=ps.map(function(p){return p.sellers});
+  ps.forEach(function(p){
+    p.sDemand=percentile(sales,p.monthlySales);p.sScarcity=100-percentile(revs,p.reviews);p.sPrice=scorePrice(p.price);
+    p.sSpace=scoreSpace(p.rating);p.sComp=100-percentile(sels,p.sellers);
+    var tw=w.demand+w.scarcity+w.price+w.space+w.comp||1;
+    p.total=(p.sDemand*w.demand+p.sScarcity*w.scarcity+p.sPrice*w.price+p.sSpace*w.space+p.sComp*w.comp)/tw;
+  });
+  ps.sort(function(a,b){return b.total-a.total});
+  var n=ps.length;
+  var t1=Math.max(1,Math.ceil(n*0.2)),t2=n<2?t1:Math.max(Math.ceil(n*0.5),t1+1);
+  ps.forEach(function(p,i){p.rank=i+1;p.tier=i<t1?'Tier 1':(i<t2?'Tier 2':'Tier 3')});
+}
+
+/* ================= 渲染框架 ================= */
+function renderNav(){
+  var list=NAV[STATE.line],h='<h4>'+(STATE.line==='cross'?'跨境电商 · 业务板块':'自媒体 · 内容流水线')+'</h4>';
+  list.forEach(function(it){h+='<a data-panel="'+it.id+'" class="'+(STATE.panel===it.id?'on':'')+'"><span class="snum">'+it.s+'</span>'+it.n+'</a>'});
+  h+='<div class="hint" id="sideHint">'+(STATE.line==='cross'
+    ?'💡 数据从哪来：在 WorkBuddy 对话里用 卖家精灵 MCP / 爬虫取数，复制表格粘到「选品中心」。网页本身不联网取数。'
+    :'💡 内容约束：自媒体口播只给<b>分层大纲</b>，不写逐字稿；脑出血一笔带过；账号 handle 固定 @长安北归人。')+'</div>';
+  $('#sidebar').innerHTML=h;
+  $$('#sidebar a').forEach(function(a){a.onclick=function(){go(a.dataset.panel)}});
+}
+function go(id){
+  STATE.panel=id;
+  $$('.panel').forEach(function(p){p.classList.toggle('on',p.id==='panel-'+id)});
+  $$('#sidebar a').forEach(function(a){a.classList.toggle('on',a.dataset.panel===id)});
+  window.scrollTo({top:0,behavior:'smooth'});
+  var fn=window['render_'+id];if(fn)fn();
+}
+function renderAllPanels(){
+  var wrap=$('#main'),h='';
+  NAV.cross.forEach(function(it){h+='<div class="panel" id="panel-'+it.id+'"></div>'});
+  NAV.media.forEach(function(it){h+='<div class="panel" id="panel-'+it.id+'"></div>'});
+  wrap.innerHTML=h;
+  renderPick();renderMarket();renderCheckup();renderRival();renderProduct();renderListing();renderAds();renderService();renderLogistics();
+  renderRates();renderPrompts();renderPitfalls();
+  renderTopic();renderOutline();renderCopy();renderDissect();renderSchedule();renderRules();
+  go(STATE.panel);
+}
+
+/* ===== 1 选品中心 ===== */
+function renderPick(){
+  var c=CFG();
+  $('#panel-pick').innerHTML=
+  '<section><h2><span class="idx">1</span>选品分析流水线<span class="sub" id="pickSub">'+c.name+' · 8 步</span></h2><div class="body">'+
+  '<div class="note" id="pickNote"></div>'+
+  '<div class="row" style="margin-bottom:12px"><input type="file" id="fileInput" accept=".csv,.txt" style="display:none">'+
+  '<button class="btn" id="btnFile">📁 上传 CSV</button><button class="btn gh" id="btnDemo">载入示例</button>'+
+  '<button class="btn gh" id="btnFillFmt">填入格式</button><span id="importInfo" style="font-size:12px;color:var(--mut)"></span></div>'+
+  '<label>步骤① 数据导入 · 表格数据（第一行=列名，制表符/逗号均识别）</label>'+
+  '<textarea id="rawText" style="min-height:130px" placeholder="ASIN&#9;标题&#9;品牌&#9;价格&#9;评分&#9;评论数&#9;月销量&#9;卖家数&#9;差评文本&#10;B0XXXX&#9;Ceramic Vase&#9;BrandA&#9;39.99&#9;4.4&#9;520&#9;1800&#9;12&#9;大小不符;色差"></textarea>'+
+  '<div class="row" style="margin-top:10px"><button class="btn pri" id="btnParse">解析数据 →</button><span id="parseMsg" style="font-size:12px;color:var(--mut)"></span></div>'+
+  '</div></section>'+
+  '<section><h2><span class="idx">2</span>字段映射<span class="sub">核对每一列是什么</span></h2><div class="body">'+
+  '<div class="note">已按列名<b>自动匹配</b>。没匹配上选"无"，<b>月销量/评论数/价格</b>尽量给对，打分才准；有差评文本列才能做 VOC。</div>'+
+  '<div class="mapgrid" id="mapGrid"></div><div class="row" style="margin-top:14px"><button class="btn pri" id="btnApply">应用映射并分析 →</button><span id="mapMsg" style="font-size:12px;color:var(--mut)"></span></div>'+
+  '</div></section>'+
+  '<section><h2><span class="idx">3</span>市场总览<span class="sub">这批数据的基本盘</span></h2><div class="body"><div id="kpiBox"><div class="empty-box">先在第①②步导入并映射数据。</div></div></div></section>'+
+  '<section><h2><span class="idx">4</span>机会打分排名<span class="sub">多维加权 · 可调权重</span></h2><div class="body">'+
+  '<div class="note" id="scoreNote"></div>'+
+  '<div class="g2"><div>'+
+  wrow('Demand','需求（月销量）')+wrow('Scarcity','稀缺（评论少）')+wrow('Price','价格带（蓝海区间）')+
+  '</div><div>'+wrow('Space','改进空间（评分低）')+wrow('Comp','竞争（卖家少）')+
+  '<div style="font-size:11px;color:var(--mut);margin-top:10px">权重不必凑满 100，系统按比例归一化。</div></div></div>'+
+  '<div class="legend"><span class="chip">Tier 1 优先</span> 前 20% &nbsp;<span class="chip">Tier 2 观察</span> 20–50% &nbsp;<span class="chip" style="color:var(--mut)">Tier 3 谨慎</span> 后 50%</div>'+
+  '<div id="scoreBox"><div class="empty-box">导入数据后显示打分排名表。</div></div></div></section>'+
+  '<section><h2><span class="idx">5</span>供需缺口矩阵<span class="sub">交叉分析 · 找薄供给高需求</span></h2><div class="body">'+
+  '<div class="note">交叉两维看<b>供给少但需求旺</b>的格子。红虚线=完全空白；高亮=供给≤2 且月销高（机会）。口径与选品 Skill 的 find_gaps 一致。</div>'+
+  '<div class="g2" style="margin-bottom:8px"><div><label>横轴维度</label><select id="dimX"><option>价格带</option><option>评分区</option><option>卖家数段</option><option selected>品牌</option></select></div>'+
+  '<div><label>纵轴维度</label><select id="dimY"><option>价格带</option><option selected>评分区</option><option>卖家数段</option><option>品牌</option></select></div></div>'+
+  '<div id="matrixBox"><div class="empty-box">导入数据后显示交叉矩阵。</div></div>'+
+  '<div class="legend"><i style="background:#FBE9E7;border:2px dashed var(--warn)"></i>空白(0) &nbsp;<i style="background:var(--soft);border:2px solid var(--accent)"></i>薄供给高需求 &nbsp;<i style="background:var(--soft2);border:1px solid var(--line)"></i>有供给</div>'+
+  '<div id="gapList"></div></div></section>'+
+  '<section><h2><span class="idx">6</span>VOC 痛点归类<span class="sub">差评关键词 → 改进方向</span></h2><div class="body">'+
+  '<div class="note">映射<b>差评文本</b>列后，按关键词归到质量耐久/尺寸规格/描述不符/物流破损/气味材质/颜色外观/使用体验七类，按提及次数排序。</div>'+
+  '<div id="vocBox"><div class="empty-box">导入含差评文本的数据后显示痛点归类。</div></div></div></section>'+
+  '<section><h2><span class="idx">7</span>导出选品报告<span class="sub">一键生成 Markdown</span></h2><div class="body">'+
+  '<div class="note">汇总前面分析成可复制报告，贴回 WorkBuddy 可接着深度分析。</div>'+
+  '<div class="row" style="margin-bottom:12px"><button class="btn pri" id="btnGenReport">生成报告</button><button class="btn" id="btnCopyReport">复制</button><button class="btn" id="btnDlReport">下载 .md</button><button class="btn gh" id="btnExportCsv">导出打分表 CSV</button></div>'+
+  '<textarea id="reportText" style="min-height:300px" placeholder="点『生成报告』后，完整分析出现在这里…"></textarea></div></section>'+
+  '<section><h2><span class="idx">8</span>平台官方费率速查<span class="sub">官网核验</span></h2><div class="body"><div class="note" id="pickRateNote"></div><div class="ratecard" id="pickRateCard"></div></div></section>';
+  bindPick();
+  refreshPickUI();
+}
+function wrow(k,label){var st=P(),v=st.weights[k.toLowerCase()]||0;return'<div class="wrow"><span>'+label+'</span><input type="range" id="w'+k+'" min="0" max="60" value="'+v+'"><span class="v" id="v'+k+'">'+v+'%</span></div>'}
+function bindPick(){
+  $('#btnFile').onclick=function(){$('#fileInput').click()};
+  $('#fileInput').onchange=function(e){var f=e.target.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(ev){$('#rawText').value=ev.target.result;$('#importInfo').textContent='已读取：'+f.name;doParse()};rd.readAsText(f,'UTF-8')};
+  $('#btnDemo').onclick=function(){var c=CFG(),hdr=['ASIN / 商品ID','标题','品牌','价格','评分','评论数','月销量','卖家数','差评文本'];P().rawRows=[hdr].concat(c.demo.map(function(r){return r.map(String)}));P().headers=hdr.slice();P().mapping=autoMap(hdr);$('#rawText').value=P().rawRows.map(function(r){return r.join('\t')}).join('\n');$('#importInfo').textContent='已载入 '+c.name+' '+c.demo.length+' 条示例';renderMap();analyzeAll();toast('示例已分析')};
+  $('#btnFillFmt').onclick=function(){var c=CFG();$('#rawText').value=[['ASIN / 商品ID','标题','品牌','价格','评分','评论数','月销量','卖家数','差评文本'].join('\t'),c.demo[0].map(String).join('\t')].join('\n');$('#importInfo').textContent='已填入格式'};
+  $('#btnParse').onclick=doParse;
+  $('#btnApply').onclick=function(){if(!P().rawRows.length){$('#mapMsg').textContent='请先解析数据';return}analyzeAll();$('#mapMsg').textContent='分析完成，共 '+P().products.length+' 款';toast('分析完成')};
+  ['demand','scarcity','price','space','comp'].forEach(function(k){var K=k.charAt(0).toUpperCase()+k.slice(1);var el=$('#w'+K);if(el)el.oninput=function(){P().weights[k]=parseInt(this.value,10);$('#v'+K).textContent=this.value+'%';if(P().products.length){computeScores();renderScore()}}});
+  ['dimX','dimY'].forEach(function(id){var el=$('#'+id);if(el)el.onchange=function(){P().dimX=$('#dimX').value;P().dimY=$('#dimY').value;if(P().products.length)renderMatrix()}});
+  $('#btnGenReport').onclick=buildReport;
+  $('#btnCopyReport').onclick=function(){if(!$('#reportText').value){toast('请先生成报告');return}$('#reportText').select();document.execCommand('copy');toast('已复制')};
+  $('#btnDlReport').onclick=function(){if(!$('#reportText').value){toast('请先生成报告');return}download('跨境李哥_'+CFG().name+'选品报告_'+new Date().toISOString().slice(0,10)+'.md',$('#reportText').value,'text/markdown;charset=utf-8')};
+  $('#btnExportCsv').onclick=exportCsv;
+}
+function doParse(){
+  var txt=$('#rawText').value.trim();if(!txt){$('#parseMsg').textContent='请先粘贴数据';return}
+  var st=P();st.rawRows=parseDelimited(txt);
+  if(st.rawRows.length<2){$('#parseMsg').textContent='数据不足两行';return}
+  st.headers=st.rawRows[0].slice();st.mapping=autoMap(st.headers);
+  $('#parseMsg').textContent='解析成功：'+st.headers.length+' 列 / '+(st.rawRows.length-1)+' 行';
+  renderMap();
+}
+function renderMap(){
+  var st=P();if(!$('#mapGrid'))return;var h='';
+  CONFIG.fields.forEach(function(f){h+='<div><label>'+f.label+'</label><select data-f="'+f.key+'"><option value="-1">无</option>';
+    st.headers.forEach(function(name,i){h+='<option value="'+i+'"'+(st.mapping[f.key]===i?' selected':'')+'>'+esc(name)+'</option>'});h+='</select></div>'});
+  $('#mapGrid').innerHTML=h;
+  $$('#mapGrid select').forEach(function(s){s.onchange=function(){st.mapping[s.dataset.f]=parseInt(s.value,10)}});
+}
+function analyzeAll(){parseProducts();computeScores();renderKPI();renderScore();renderMatrix();renderVOC();refreshPickUI()}
+function refreshPickUI(){
+  var c=CFG();
+  if($('#pickSub'))$('#pickSub').textContent=c.name+' · 8 步';
+  if($('#pickNote'))$('#pickNote').innerHTML='把 <b>'+c.site+' 的 TOP100 竞品数据</b>贴进来（卖家精灵 MCP、爬虫或 Excel 表格），第一行必须列名。<br>⚠️ '+c.dataTip;
+  if($('#scoreNote'))$('#scoreNote').innerHTML=c.scoreTip+'<br>权重默认按你的定位预置，<b>拖动即改</b>，排名实时重算。';
+  if($('#pickRateNote'))$('#pickRateNote').innerHTML=c.rateNote;
+  if($('#pickRateCard'))renderRateCard('#pickRateCard');
+  if($('#dimX')){$('#dimX').value=P().dimX;$('#dimY').value=P().dimY}
+}
+function renderKPI(){
+  var ps=P().products,box=$('#kpiBox');if(!box)return;
+  if(!ps.length){box.innerHTML='<div class="empty-box">暂无数据。</div>';return}
+  var n=ps.length,ts=ps.reduce(function(s,p){return s+p.monthlySales},0),tr=ps.reduce(function(s,p){return s+p.monthlyRevenue},0);
+  var prices=ps.map(function(p){return p.price}).filter(function(x){return x>0}).sort(function(a,b){return a-b});
+  var ap=prices.length?prices.reduce(function(a,b){return a+b},0)/prices.length:0,medP=prices.length?prices[Math.floor(prices.length/2)]:0;
+  var ss=ps.slice().sort(function(a,b){return b.monthlySales-a.monthlySales}),cr10=ts>0?ss.slice(0,10).reduce(function(s,p){return s+p.monthlySales},0)/ts*100:0;
+  var rts=ps.map(function(p){return p.rating}).filter(function(x){return x>0}),ar=rts.length?rts.reduce(function(a,b){return a+b},0)/rts.length:0;
+  var revs=ps.map(function(p){return p.reviews}).sort(function(a,b){return a-b}),medR=revs.length?revs[Math.floor(revs.length/2)]:0;
+  var band=ps.filter(function(p){return p.price>=CFG().priceLo&&p.price<=CFG().priceHi}).length;
+  var crLabel=n>=10?'CR10 集中度':'CR'+n+'（样本不足）',crNote=n>=10?'头部10款':'样本未满10款，仅供参考';
+  function card(t,nv,suf){return'<div class="stat"><div class="t">'+t+'</div><div class="n">'+nv+(suf?' <small>'+suf+'</small>':'')+'</div></div>'}
+  box.innerHTML='<div class="g4">'+card('产品数',fmt(n),'款')+card('样本月总销量',fmt(ts),'件')+card('样本月总销额','$'+fmt(tr))+card('平均价格','$'+fmt(ap,2),'中位 $'+fmt(medP,2))+
+    card('平均评分',fmt(ar,2),'分')+card('评论中位数',fmt(medR),'条')+card(crLabel,n>=10?fmt(cr10,1)+'%':'样本 '+n+' 款',crNote)+card('蓝海价位',fmt(band),'款 · '+fmt(band/n*100,1)+'%')+'</div>';
+}
+function renderScore(){
+  var ps=P().products,box=$('#scoreBox');if(!box)return;
+  if(!ps.length){box.innerHTML='<div class="empty-box">暂无数据。</div>';return}
+  var w=P().weights,tw=w.demand+w.scarcity+w.price+w.space+w.comp;
+  var h=(tw===0?'<div class="warnbox">⚠ 五项权重全为 0，总分全是 0，当前排名只是导入顺序，没有意义。请至少把一项权重调到 10% 以上。</div>':'')+'<div class="tblwrap"><table><thead><tr><th>#</th><th>商品 / 标题</th><th>品牌</th><th class="num">价格</th><th class="num">月销</th><th class="num">评论</th><th class="num">评分</th><th class="num">需求</th><th class="num">稀缺</th><th class="num">价格分</th><th class="num">改进分</th><th class="num">竞争分</th><th class="num">总分</th><th>Tier</th></tr></thead><tbody>';
+  ps.forEach(function(p){var cls=p.tier==='Tier 1'?'tier1':(p.tier==='Tier 2'?'tier2':'tier3');var title=esc(p.title||p.asin||'—');if(title.length>28)title=title.slice(0,28)+'…';
+    h+='<tr class="'+cls+'"><td>'+p.rank+'</td><td title="'+esc(p.title)+'"><b>'+(p.asin?esc(p.asin)+' · ':'')+title+'</b></td><td>'+esc(p.brand)+'</td>'+
+      '<td class="num">$'+fmt(p.price,2)+'</td><td class="num">'+fmt(p.monthlySales)+'</td><td class="num">'+fmt(p.reviews)+'</td><td class="num">'+fmt(p.rating,1)+'</td>'+
+      '<td class="num"><div class="bar" style="margin-left:auto"><i style="width:'+fmt(p.sDemand,0)+'%"></i></div></td>'+
+      '<td class="num"><div class="bar" style="margin-left:auto"><i style="width:'+fmt(p.sScarcity,0)+'%"></i></div></td>'+
+      '<td class="num">'+fmt(p.sPrice,0)+'</td><td class="num">'+fmt(p.sSpace,0)+'</td><td class="num">'+fmt(p.sComp,0)+'</td><td class="num"><b style="color:var(--deep);font-size:14px">'+fmt(p.total,1)+'</b></td><td class="tier">'+p.tier+'</td></tr>'});
+  box.innerHTML=h+'</tbody></table></div>';
+}
+function bandPrice(p){var c=CFG(),lo=c.priceLo,hi=c.priceHi,x=p.price;if(x<=0)return'未知';var m1=Math.round(lo+(hi-lo)/3),m2=Math.round(lo+2*(hi-lo)/3);if(x<lo)return'<$'+lo;if(x<m1)return'$'+lo+'-'+m1;if(x<m2)return'$'+m1+'-'+m2;if(x<=hi)return'$'+m2+'-'+hi;return'$'+hi+'+'}
+function bandRating(p){var x=p.rating;if(x<=0)return'未知';if(x<4)return'<4.0';if(x<4.3)return'4.0-4.3';if(x<4.5)return'4.3-4.5';return'4.5+'}
+function bandSeller(p){var x=p.sellers;if(x<=0)return'未知';if(x<=5)return'1-5';if(x<=15)return'6-15';if(x<=30)return'16-30';return'30+'}
+function dimFn(n){return n==='价格带'?bandPrice:n==='评分区'?bandRating:n==='卖家数段'?bandSeller:function(p){return p.brand||'未知'}}
+function renderMatrix(){
+  var ps=P().products,box=$('#matrixBox');if(!box)return;
+  if(!ps.length){box.innerHTML='<div class="empty-box">暂无数据。</div>';return}
+  var dx=P().dimX,dy=P().dimY,fx=dimFn(dx),fy=dimFn(dy);
+  var order=['<$20','$20-30','$30-50','$50-100','$100+','未知','<4.0','4.0-4.3','4.3-4.5','4.5+','1-5','6-15','16-30','30+'];
+  var vx=[],vy=[];ps.forEach(function(p){var a=fx(p),b=fy(p);if(vx.indexOf(a)<0)vx.push(a);if(vy.indexOf(b)<0)vy.push(b)});
+  var sorter=function(a,b){if(a==='其他')return 1;if(b==='其他')return -1;var na=parseFloat(String(a).replace(/[^0-9.]/g,'')),nb=parseFloat(String(b).replace(/[^0-9.]/g,''));if(isNaN(na)&&isNaN(nb))return String(a).localeCompare(String(b));if(isNaN(na))return 1;if(isNaN(nb))return -1;return na-nb};vx.sort(sorter);vy.sort(sorter);
+  if(dx==='品牌'&&vx.length>10)vx=vx.slice(0,9).concat(['其他']);if(dy==='品牌'&&vy.length>10)vy=vy.slice(0,9).concat(['其他']);
+  var cell={},sl=[];ps.forEach(function(p){var a=fx(p),b=fy(p);
+    if(dx==='品牌'&&vx[vx.length-1]==='其他'&&vx.indexOf(a)<0)a='其他';if(dy==='品牌'&&vy[vy.length-1]==='其他'&&vy.indexOf(b)<0)b='其他';
+    var k=a+'||'+b;if(!cell[k])cell[k]={c:0,s:0};cell[k].c++;cell[k].s+=p.monthlySales});
+  Object.keys(cell).forEach(function(k){sl.push(cell[k].s)});sl.sort(function(a,b){return a-b});var med=sl.length?sl[Math.floor(sl.length/2)]:0;
+  var h='<div style="overflow:auto"><table class="matrix"><thead><tr><th>'+dy+'＼'+dx+'</th>';vx.forEach(function(x){h+='<th>'+esc(x)+'</th>'});h+='</tr></thead><tbody>';
+  var gaps=[];vy.forEach(function(y){h+='<tr><th>'+esc(y)+'</th>';vx.forEach(function(x){var c=cell[x+'||'+y],cnt=c?c.c:0,sales=c?c.s:0,cls='',flag='';
+    if(cnt===0){cls='empty';flag='<div class="flag">空白</div>'}else if(cnt<=2&&sales>=med&&med>0){cls='gap';flag='<div class="flag">机会</div>';gaps.push({x:x,y:y,c:cnt,s:sales})}
+    h+='<td class="'+cls+'"><div class="c">'+cnt+'</div><div class="s">月销 '+fmt(sales)+'</div>'+flag+'</td>'});h+='</tr>'});
+  h+='</tbody></table></div>';box.innerHTML=h;
+  var gl=$('#gapList');if(!gl)return;
+  if(gaps.length){gaps.sort(function(a,b){return a.c-b.c||b.s-a.s});var g='<div class="note" style="margin-top:14px"><b>发现 '+gaps.length+' 个结构性缺口</b>（供给≤2 且月销不低于中位）：</div><div>';
+    gaps.slice(0,12).forEach(function(o){g+='<span class="chip">'+esc(o.x)+' × '+esc(o.y)+' · '+o.c+'款 · 月销'+fmt(o.s)+'</span>'});g+='</div>';gl.innerHTML=g}
+  else gl.innerHTML='<div class="note" style="margin-top:14px">当前维度组合未发现明显缺口，试试换一组（如价格带 × 评分区）。</div>';
+}
+function renderVOC(){
+  var st=P(),box=$('#vocBox');if(!box)return;
+  if(!st.products.length||st.mapping.reviewText==null||st.mapping.reviewText<0){box.innerHTML='<div class="empty-box">未映射「差评文本」列——在第②步选上含差评的列即可归类。</div>';return}
+  var texts=st.products.map(function(p){return String(p.reviewText||'').toLowerCase()}).filter(function(x){return x.length>0});
+  if(!texts.length){box.innerHTML='<div class="empty-box">差评列是空的。</div>';return}
+  var counts={},total=0;texts.forEach(function(t){Object.keys(CONFIG.voc).forEach(function(cat){if(CONFIG.voc[cat].some(function(k){return t.indexOf(k.toLowerCase())>=0})){counts[cat]=(counts[cat]||0)+1;total++}})});
+  var arr=Object.keys(counts).map(function(k){return{k:k,c:counts[k]}}).sort(function(a,b){return b.c-a.c});
+  if(!arr.length){box.innerHTML='<div class="empty-box">差评文本里没匹配到预设关键词，可能需要更具体的差评原文。</div>';return}
+  var h='<div class="note">分析 <b>'+texts.length+'</b> 款商品的差评文本，命中 <b>'+total+'</b> 次分类（一条可涉多类；下方百分比的分母是分类命中总次数，不是差评条数）：</div>';
+  arr.forEach(function(o){var pct=total?o.c/total*100:0;h+='<div class="vocrow"><span class="nm">'+esc(o.k)+'</span><div class="bar"><i style="width:'+fmt(pct,0)+'%"></i></div><span class="ct">'+o.c+' 次 · '+fmt(pct,0)+'%</span></div>'});
+  h+='<div class="note" style="margin-top:16px"><b>怎么用：</b>排第一的痛点就是改进优先级——高频痛点在 listing 和实物上主打对应升级，写进五点描述做差异化。</div>';
+  box.innerHTML=h;
+}
+function renderRateCard(sel){
+  var c=CFG(),h='<div class="rh"><span>'+c.site+' · 费率项</span><span>来源 / 性质</span></div>';
+  Object.keys(c.rates).forEach(function(k){var r=c.rates[k];h+='<div class="rr"><div><b>'+esc(k)+'</b></div><div>'+esc(r.v)+'</div><div><span class="badge '+(r.off?'off':'ref')+'">'+(r.off?'官方':'参考')+'</span><br><span style="color:var(--mut);font-size:9px">'+esc(r.src)+'</span></div></div>'});
+  $(sel).innerHTML=h;
+}
+function buildReport(){
+  var st=P(),ps=st.products,c=CFG(),box=$('#reportText');if(!box)return;
+  if(!ps.length){toast('请先导入数据');return}
+  var L=[];L.push('# 跨境李哥 · '+c.name+'选品分析报告');L.push('');
+  L.push('> 数据源：WorkBuddy 对话内取数（'+c.site+'）→ 全业务工作台分析 ｜ '+new Date().toLocaleString('zh-CN')+' ｜ '+CONFIG.handle);L.push('');
+  L.push('## 一、市场总览');var ts=ps.reduce(function(s,p){return s+p.monthlySales},0),tr=ps.reduce(function(s,p){return s+p.monthlyRevenue},0);
+  var ss=ps.slice().sort(function(a,b){return b.monthlySales-a.monthlySales}),cr10=ts>0?ss.slice(0,10).reduce(function(s,p){return s+p.monthlySales},0)/ts*100:0;
+  L.push('- 样本：'+ps.length+' 款 ｜ 月总销量 '+fmt(ts)+' 件 ｜ 月总销额 $'+fmt(tr)+' ｜ CR10 '+fmt(cr10,1)+'%');L.push('');
+  L.push('## 二、机会打分 Top 10');L.push('| 排名 | '+c.idField+' | 品牌 | 价格 | 月销 | 评论 | 总分 | Tier |');L.push('|---|---|---|---|---|---|---|---|');
+  ps.slice(0,10).forEach(function(p){L.push('| '+p.rank+' | '+(p.asin||'—')+' | '+(p.brand||'—')+' | $'+fmt(p.price,2)+' | '+fmt(p.monthlySales)+' | '+fmt(p.reviews)+' | '+fmt(p.total,1)+' | '+p.tier+' |')});L.push('');
+  L.push('## 三、供需缺口');L.push(($('#gapList').textContent.trim()||'无明显缺口').replace(/\s+/g,' '));L.push('');
+  L.push('## 四、VOC 痛点');L.push(st.mapping.reviewText>=0?($('#vocBox').textContent||'').replace(/\s+/g,' ').slice(0,1000):'未映射差评列');L.push('');
+  L.push('## 五、三层结论（来自市场分析板块）');var mk=STATE.market[STATE.platform];
+  L.push('**数据事实**：'+(mk.facts||'未填写')+'  ');L.push('**分析判断**：'+(mk.judge||'未填写')+'  ');L.push('**待验证假设**：'+(mk.verify||'未填写'));L.push('');
+  L.push('## 六、费率口径');Object.keys(c.rates).forEach(function(k){L.push('- '+k+'：'+c.rates[k].v+'（'+(c.rates[k].off?'官网':'参考')+'）')});L.push('');
+  L.push('## 七、结论建议');var t1=ps.filter(function(p){return p.tier==='Tier 1'});
+  if(t1.length)L.push('优先验证 Tier 1 的 '+t1.length+' 款：'+t1.slice(0,5).map(function(p){return p.asin||p.title}).join('、')+'。');
+  L.push('下一步：把本报告贴回 WorkBuddy，结合关键词搜索量与历史趋势做真伪判断，再决定是否进入。');
+  box.value=L.join('\n');toast('报告已生成');
+}
+function exportCsv(){
+  var ps=P().products;if(!ps.length){toast('请先导入数据');return}
+  var head=['排名',CFG().idField,'标题','品牌','价格','月销量','评论数','评分','需求分','稀缺分','价格分','改进分','竞争分','总分','Tier'],lines=[head.join(',')];
+  ps.forEach(function(p){var q=function(x){return'"'+String(x==null?'':x).replace(/"/g,'""')+'"'};lines.push([p.rank,q(p.asin),q(p.title),q(p.brand),p.price,p.monthlySales,p.reviews,p.rating,fmt(p.sDemand,1),fmt(p.sScarcity,1),fmt(p.sPrice,1),fmt(p.sSpace,1),fmt(p.sComp,1),fmt(p.total,1),q(p.tier)].join(','))});
+  download('跨境李哥_'+CFG().name+'打分表_'+new Date().toISOString().slice(0,10)+'.csv','\uFEFF'+lines.join('\n'),'text/csv;charset=utf-8');toast('CSV 已导出');
+}
+
+/* ===== 2 市场分析 12 维度 + 三层结论 ===== */
+function renderMarket(){
+  var c=CFG(),cards='';
+  CONFIG.dims.forEach(function(d,i){
+    var filled='';
+    cards+='<div class="dimcard'+filled+'"><div class="dh"><span class="dn">'+(i+1)+'</span>'+d.n+'</div><div class="dd">'+d.d+'</div><div class="df">数据接口：'+d.f+'</div></div>';
+  });
+  var mk=STATE.market[STATE.platform];
+  $('#panel-market').innerHTML=
+  '<section><h2><span class="idx">2</span>市场分析 · 12 维度<span class="sub">'+c.name+' · 蒸馏自 Codex 框架</span></h2><div class="body">'+
+  '<div class="note">12 个维度对齐 Codex 手册，但判断口径换成你自己的（蓝海定价带 + 双平台 + VOC 缺口）。12 个维度逐项人工判定，选品数据只提供线索，不自动代填结论；其余需在 WorkBuddy 取数后人工补证。</div>'+
+  '<div class="g3">'+cards+'</div></div></section>'+
+  '<section><h2><span class="idx">✓</span>三层结论<span class="sub">数据事实 / 分析判断 / 待验证假设</span></h2><div class="body">'+
+  '<div class="note">Codex 手册的核心纪律：<b>事实、判断、假设必须分开写</b>。缺采购/广告/物流/退货证据时，不给确定净利润结论。</div>'+
+  '<div class="layer"><div class="lt">① 数据事实（接口返回了什么）</div><textarea id="mkFacts" placeholder="例：类目月销 30,327 件，均价 $21.65，Top3 集中度 36.67%，退货率 2.05%（来源 category_report_detail，2026-10 口径）">'+esc(mk.facts)+'</textarea></div>'+
+  '<div class="layer"><div class="lt">② 分析判断（基于事实的推断）</div><textarea id="mkJudge" placeholder="例：集中度中等、新品占比 14%，头部未被焊死；但均价偏低，需靠差异款切入">'+esc(mkJudgeSafe(mk.judge))+'</textarea></div>'+
+  '<div class="layer"><div class="lt">③ 待验证假设（还不能下的结论）</div><textarea id="mkVerify" placeholder="例：真实 Coupon 成交价、1688 拿货价、广告 ACOS、专利状态均待补证，暂不立项">'+esc(mk.verify)+'</textarea></div>'+
+  '<div class="row" style="margin-top:12px"><button class="btn pri" id="mkSave">保存三层结论</button><button class="btn" id="mkReport">拼进选品报告</button><span id="mkMsg" style="font-size:12px;color:var(--mut)"></span></div>'+
+  '</div></section>';
+  $('#mkSave').onclick=function(){STATE.market[STATE.platform]={facts:$('#mkFacts').value,judge:$('#mkJudge').value,verify:$('#mkVerify').value};save();toast('三层结论已保存')};
+  $('#mkReport').onclick=function(){STATE.market[STATE.platform]={facts:$('#mkFacts').value,judge:$('#mkJudge').value,verify:$('#mkVerify').value};go('pick');buildReport();toast('已拼入选品报告')};
+}
+function mkJudgeSafe(x){return x||''}
+
+/* ===== 2.5 市场体检（思维导图 13 项 · 三平台独立） ===== */
+var CK_LABEL={g:'绿灯 · 可做',y:'黄灯 · 谨慎',r:'红灯 · 规避',n:'待验证'};
+var CK_GROUPS=['全部','需求','竞争','运营','新品'];
+function ckState(){var p=STATE.platform;if(!STATE.checkup[p])STATE.checkup[p]={};return STATE.checkup[p]}
+function ckVal(id){var s=ckState();return s[id]||{lv:'n',note:''}}
+function ckSet(id,lv,note){ckState()[id]={lv:lv,note:note||''};save()}
+function ckScore(){var done=0,g=0,y=0,r=0;CONFIG.checkup.forEach(function(it){var v=ckVal(it.id);if(v.lv==='g'){g++;done++}else if(v.lv==='y'){y++;done++}else if(v.lv==='r'){r++;done++}});return{done:done,g:g,y:y,r:r,total:CONFIG.checkup.length}}
+function ckVerdict(sc){
+  if(sc.done===0)return{t:'还没开始体检 —— 逐项打开判定，红黄绿会自动汇总。',c:'var(--mut)'};
+  if(sc.r>0)return{t:'有 '+sc.r+' 项红灯：先按红灯项规避/改进，再往下走。不要带着红灯立项。',c:'var(--warn)'};
+  if(sc.y>0)return{t:'无红灯、'+sc.y+' 项黄灯：总体可做，但要把黄灯项列入验证清单。',c:'#BA7517'};
+  if(sc.done<sc.total)return{t:'已判定项全绿，还有 '+(sc.total-sc.done)+' 项未判 —— 补齐再下结论。',c:'var(--ok)'};
+  return{t:'13 项全绿：市场面健康，可进入产品定义，下一步补采购/广告/合规证据。',c:'var(--ok)'};
+}
+function ckAutoHint(){var ps=P().products;if(!ps.length)return'';var n=ps.length,ts=ps.reduce(function(s,p){return s+p.monthlySales},0),ss=ps.slice().sort(function(a,b){return b.monthlySales-a.monthlySales}),cr=ts>0?ss.slice(0,Math.min(10,n)).reduce(function(s,p){return s+p.monthlySales},0)/ts*100:0;var lv=n>=10?(cr>=80?'红':cr>=40?'黄':'绿'):'样本不足';return'<div class="note" style="margin-top:10px">🤖 已算出（可直接抄进依据栏）：样本 '+n+' 款，CR'+Math.min(10,n)+'='+fmt(cr,1)+'%（'+(n>=10?'按 C03 口径应判'+lv:'样本未满 10 款，集中度仅供参考')+'）；VOC 高频痛点见选品中心第 6 节，可带入 C10。仍可手工改。</div>'}
+function renderCheckup(){
+  if(STATE.line!=='cross')return;
+  var c=CFG(),sc=ckScore(),vd=ckVerdict(sc),verdict=vd.t,color=vd.c;
+  var h='<section><h2><span class="idx">✓</span>市场体检<span class="sub">思维导图 13 项 · '+c.name+' · 独立判定</span></h2><div class="body">'+
+  '<div class="note">这是「市场分析思维导图」的 13 个判断项，逐项对照真实数据判定红黄绿。<b>网页不联网取数</b>：先在 WorkBuddy 对话用卖家精灵 MCP / 爬虫取数，再把结论填进来。判定口径是参考阈值，按你自己类目调整。<b>亚马逊 / 沃尔玛各自独立保存</b>。</div>'+ckAutoHint()+
+  '<div class="ck-head"><div class="ck-score" style="background:'+color+'"><div class="n">'+sc.g+'</div><div class="u">绿灯 / '+sc.total+'</div></div>'+
+  '<div class="ck-summary"><b>体检结论：</b>'+verdict+'<br><span style="font-size:11.5px;color:var(--mut)">已判 '+sc.done+' / '+sc.total+' 项 · <span style="color:#0F7A4E">绿 '+sc.g+'</span> · <span style="color:#9A6600">黄 '+sc.y+'</span> · <span style="color:#B4352A">红 '+sc.r+'</span></span></div></div>'+
+  '<div class="ck-tabs" id="ckTabs"></div><div id="ckList"></div>'+
+  '<div class="row" style="margin-top:14px"><button class="btn pri" id="ckExport">导出体检结论</button><button class="btn" id="ckReset">清空本平台判定</button><span id="ckMsg" style="font-size:12px;color:var(--mut)"></span></div>'+
+  '</div></section>';
+  $('#panel-checkup').innerHTML=h;
+  var cur=STATE.ckFilter||'全部';
+  function drawTabs(){var t='';CK_GROUPS.forEach(function(g){t+='<button data-g="'+g+'" class="'+(g===cur?'on':'')+'">'+g+'</button>'});$('#ckTabs').innerHTML=t;
+    $$('#ckTabs button').forEach(function(b){b.onclick=function(){cur=b.dataset.g;STATE.ckFilter=cur;drawTabs();drawList()}})}
+  function drawList(){var list='';var groups=cur==='全部'?['需求','竞争','运营','新品']:[cur];
+    groups.forEach(function(gp){var items=CONFIG.checkup.filter(function(it){return it.grp===gp});
+      if(!items.length)return;
+      list+='<div style="font-size:11px;color:var(--mut);font-weight:800;letter-spacing:1px;margin:12px 0 7px">'+gp+'</div>';
+      items.forEach(function(it){var v=ckVal(it.id),badge=CK_LABEL[v.lv]||CK_LABEL.n;
+        list+='<div class="ck-item" data-id="'+it.id+'"><div class="ck-ihead"><span class="ck-id">'+it.id+'</span>'+
+        '<span class="ck-name">'+it.n+'</span><span class="ck-grp">'+it.src+'</span>'+
+        '<span class="ck-badge '+v.lv+'">'+badge+'</span></div>'+
+        '<div class="ck-body"><div class="ck-crit"><b>判定口径：</b>'+it.crit+'</div>'+
+        '<div class="ck-ctrl"><div><label>结论</label><select data-lv="'+it.id+'">'+
+        ['n','g','y','r'].map(function(k){return'<option value="'+k+'" '+(v.lv===k?'selected':'')+'>'+CK_LABEL[k]+'</option>'}).join('')+
+        '</select></div><div><label>依据 / 备注（填真实数据）</label><input type="text" data-note="'+it.id+'" value="'+esc(v.note)+'" placeholder="例：CR10=63%，来源类目报告 2026-11"></div></div>'+
+        '</div></div>'})});
+    $('#ckList').innerHTML=list;
+    $$('#ckList .ck-ihead').forEach(function(hd){hd.onclick=function(){hd.parentNode.classList.toggle('open')}});
+    $$('#ckList [data-lv]').forEach(function(sel){sel.onchange=function(){ckSet(sel.dataset.lv,sel.value,ckVal(sel.dataset.lv).note);renderCheckup()}});
+    $$('#ckList [data-note]').forEach(function(inp){inp.onchange=function(){ckSet(inp.dataset.note,ckVal(inp.dataset.note).lv,inp.value)}})}
+  drawTabs();drawList();
+  $('#ckExport').onclick=function(){var s=ckScore(),L=['市场体检 · 导出结论','导出时间：'+new Date().toLocaleString('zh-CN'),'平台：'+c.name+'（'+c.site+'）',''];
+    CONFIG.checkup.forEach(function(it){var v=ckVal(it.id);L.push(it.id+' ['+it.grp+'] '+it.n+' —— '+(CK_LABEL[v.lv]||CK_LABEL.n)+(v.note?'（'+v.note+'）':''))});
+    L.push('','汇总：已判 '+s.done+'/'+s.total+' · 绿 '+s.g+' · 黄 '+s.y+' · 红 '+s.r,'结论：'+ckVerdict(s).t);
+    L.push('','声明：本清单依据思维导图判定口径做初筛，数据来自卖家精灵 MCP / 前台取数，最终立项需人工复核。','署名：跨境李哥  @长安北归人');
+    download(c.name+'市场体检结论_'+new Date().toISOString().slice(0,10)+'.txt',L.join('\n'),'text/plain;charset=utf-8');toast('体检结论已导出')};
+  $('#ckReset').onclick=function(){if(!confirm('清空'+c.name+'全部 13 项判定？'))return;STATE.checkup[STATE.platform]={};save();renderCheckup();toast('已清空本平台判定')};
+}
+
+/* ===== 通用：表单型板块构建 ===== */
+function field(label,id,val,ph,type){return'<div><label>'+label+'</label><input type="'+(type||'text')+'" id="'+id+'" value="'+esc(val||'')+'" placeholder="'+esc(ph||'')+'"></div>'}
+function area(label,id,val,ph){return'<div style="margin-top:12px"><label>'+label+'</label><textarea id="'+id+'" placeholder="'+esc(ph||'')+'">'+esc(val||'')+'</textarea></div>'}
+
+/* ===== 3 竞品分析 ===== */
+function renderRival(){
+  var v=STATE.rival[STATE.platform];
+  $('#panel-rival').innerHTML=
+  '<section><h2><span class="idx">3</span>竞品分析<span class="sub">多 ASIN 对比 · 评论痛点</span></h2><div class="body">'+
+  '<div class="note">粘贴要对比的竞品信息（每行一个：ASIN / 名称 · 价格 · 评分 · 评论数 · 上架时间 · 主要卖点 · 差评痛点），一键整理成对比表并提炼共性。<b>数据靠 WorkBuddy 取好后粘进来。</b></div>'+
+  '<label>竞品清单（每行一个，用 | 分隔字段）</label><textarea id="rivalIn" style="min-height:180px" placeholder="B0AAA｜Nordic Vase｜$39.99｜4.3｜320｜2024-08｜简约釉面｜色差;易碎&#10;B0BBB｜Matte Vase｜$45.50｜4.1｜180｜2025-01｜哑光质感｜太薄;裂纹">'+esc(v)+'</textarea>'+
+  '<div class="row" style="margin-top:12px"><button class="btn pri" id="rivalDo">生成对比表</button><button class="btn" id="rivalSave">保存</button></div>'+
+  '<div id="rivalOut" style="margin-top:16px"><div class="empty-box">填入竞品后点「生成对比表」。</div></div>'+
+  '</div></section>';
+  $('#rivalDo').onclick=function(){var lines=$('#rivalIn').value.split('\n').map(function(x){return x.trim()}).filter(Boolean);if(!lines.length){toast('请先填入竞品');return}
+    var h='<div class="tblwrap"><table><thead><tr><th>#</th><th>ASIN/ID</th><th>名称</th><th class="num">价格</th><th class="num">评分</th><th class="num">评论</th><th>上架</th><th>卖点</th><th>差评痛点</th></tr></thead><tbody>';
+    var painAll=[];lines.forEach(function(l,i){var f=l.split(/[|｜]/).map(function(x){return x.trim()});h+='<tr><td>'+(i+1)+'</td><td>'+esc(f[0]||'—')+'</td><td>'+esc(f[1]||'—')+'</td><td class="num">'+(f[2]||'—')+'</td><td class="num">'+(f[3]||'—')+'</td><td class="num">'+(f[4]||'—')+'</td><td>'+esc(f[5]||'—')+'</td><td>'+esc(f[6]||'—')+'</td><td>'+esc(f[7]||'—')+'</td></tr>';if(f[7])painAll.push(f[7])});
+    h+='</tbody></table></div>';
+    var words={};painAll.join(';').split(/[;；,，]/).forEach(function(w){w=w.trim();if(w)words[w]=(words[w]||0)+1});
+    var top=Object.keys(words).map(function(k){return{k:k,c:words[k]}}).sort(function(a,b){return b.c-a.c});
+    if(top.length){h+='<div class="note" style="margin-top:14px"><b>共性痛点（跨竞品高频）：</b><br>'+top.slice(0,8).map(function(o){return'<span class="chip">'+esc(o.k)+' ×'+o.c+'</span>'}).join('')+'<br>→ 这些就是你的改款优先级与 listing 差异化卖点。</div>'}
+    $('#rivalOut').innerHTML=h;STATE.rival[STATE.platform]=$('#rivalIn').value;save();toast('对比表已生成')};
+  $('#rivalSave').onclick=function(){STATE.rival[STATE.platform]=$('#rivalIn').value;save();toast('已保存')};
+}
+
+/* ===== 4 产品定义 ===== */
+function renderProduct(){
+  var v=STATE.product[STATE.platform];
+  $('#panel-product').innerHTML=
+  '<section><h2><span class="idx">4</span>产品定义<span class="sub">定位 · 规格 · 差异化 · 验收</span></h2><div class="body">'+
+  '<div class="note">Codex 手册里这板块是占位，这里做成能干活的表：<b>先定清楚要做什么款</b>，再去找工厂/写 listing，避免中途反复。</div>'+
+  '<div class="g2">'+field('产品定位（一句话）','pdPos',v.pos,'例：$39–69 私模陶瓷花瓶， coastal 高端家居')+field('目标人群','pdAud',v.audience,'例：25–45 岁女性，注重家居格调')+
+  field('目标售价','pdPrice',v.price,'例：$49.99')+field('关键规格','pdSpec',v.spec,'例：高 25cm，哑光釉，含 dried flowers')+'</div>'+
+  area('差异化点（对照 VOC 痛点）','pdDiff',v.diff,'例：加厚壁防裂（对应"容易裂"）+ 防色差釉料（对应"色差"）+ 加英文摆件卡')+
+  area('验收标准（出货前必检）','pdQa',v.qa,'例：口径误差≤2mm；色差 ΔE<3；跌落 30cm 不裂；包装跌落测试通过')+
+  '<div class="row" style="margin-top:14px"><button class="btn pri" id="pdSave">保存</button><button class="btn" id="pdOut">生成产品定义卡</button></div>'+
+  '<div id="pdCard" style="margin-top:14px"></div></div></section>';
+  function collect(){return{pos:$('#pdPos').value,audience:$('#pdAud').value,price:$('#pdPrice').value,spec:$('#pdSpec').value,diff:$('#pdDiff').value,qa:$('#pdQa').value}}
+  $('#pdSave').onclick=function(){STATE.product[STATE.platform]=collect();save();toast('已保存')};
+  $('#pdOut').onclick=function(){STATE.product[STATE.platform]=collect();var d=collect(),out='产品定位：'+(d.pos||'—')+'\n目标人群：'+(d.audience||'—')+'\n目标售价：'+(d.price||'—')+'\n关键规格：'+(d.spec||'—')+'\n\n差异化点：\n'+(d.diff||'—')+'\n\n验收标准：\n'+(d.qa||'—');$('#pdCard').innerHTML='<div class="outbox">'+esc(out)+'</div><button class="btn sm" id="pdCopy" style="margin-top:8px">复制</button>';$('#pdCopy').onclick=function(){$('#pdCard .outbox').select?$('#pdCard .outbox').select():selectText($('#pdCard .outbox'));toast('请手动复制')};save()};
+}
+function selectText(el){var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r)}
+
+/* ===== 5 上架 Listing ===== */
+function renderListing(){
+  var v=STATE.listing[STATE.platform];
+  $('#panel-listing').innerHTML=
+  '<section><h2><span class="idx">5</span>上架 Listing<span class="sub">标题 · 五点 · 关键词 · 检查清单</span></h2><div class="body">'+
+  '<div class="note">标题公式、五点结构、关键词分层在这里拼装成草稿；<b>最终文案交给 WorkBuddy 在对话里润色</b>（可用提示词库 P05 衍生）。</div>'+
+  '<div class="g2">'+field('核心词（主关键词）','lsCore',v.core,'例：ceramic vase')+field('属性词（材质/尺寸/风格）','lsAttr',v.attr,'例：matte 10 inch modern coastal')+'</div>'+
+  area('五点描述要点（每行一点）','lsPoint',v.point,'例：\nHANDMADE QUALITY - ...\nVERSATILE DECOR - ...')+
+  area('关键词清单（按分层：必争词/长尾词/精准词）','lsKw',v.kw,'例：\n必争：ceramic vase, flower vase\n长尾：matte ceramic vase for living room\n精准：coastal ceramic vase 10 inch')+
+  '<div class="row" style="margin-top:14px"><button class="btn pri" id="lsGen">生成 Listing 草稿</button><button class="btn" id="lsSave">保存</button></div>'+
+  '<div id="lsOut" style="margin-top:14px"></div>'+
+  '<div class="tagline"><b>上架检查清单</b><br>'+
+  chk('标题前 60 字符含核心词','')+chk('五点覆盖 VOC 高频痛点并给对应卖点','')+chk('主图白底、无水印、占画面 85%','')+
+  chk('变体（尺寸/颜色）逻辑清晰','')+chk('后台 Search Terms 不重复标题词','')+chk('类目节点正确、无同名类目混入','')+chk('合规：无功效宣称/品牌词侵权','')+'</div>'+
+  '</div></section>';
+  function collect(){return{core:$('#lsCore').value,attr:$('#lsAttr').value,point:$('#lsPoint').value,kw:$('#lsKw').value}}
+  $('#lsSave').onclick=function(){STATE.listing[STATE.platform]=collect();save();toast('已保存')};
+  $('#lsGen').onclick=function(){var d=collect();STATE.listing[STATE.platform]=d;var title=[d.core,d.attr].filter(Boolean).join(' ');
+    var out='【标题草稿】\n'+(title||'—')+'\n\n【五点描述】\n'+(d.point||'—')+'\n\n【关键词分层】\n'+(d.kw||'—');
+    $('#lsOut').innerHTML='<div class="outbox">'+esc(out)+'</div>';save();toast('草稿已生成')};
+}
+function chk(t){return'<label class="chk"><input type="checkbox">'+t+'</label>'}
+
+/* ===== 6 广告投放 ===== */
+function renderAds(){
+  var v=STATE.ads[STATE.platform];
+  $('#panel-ads').innerHTML=
+  '<section><h2><span class="idx">6</span>广告投放 · 利润速算<span class="sub">利润速算 + ACOS / 盈亏平衡</span></h2><div class="body">'+
+  '<div class="note"><b>利润速算器：</b>填采购价、头程、其他单件成本、退货率与退货成本，算单件净利润和盈亏平衡售价；再算 ACOS。有一项成本空着，净利润就标“待验证”，不给立项结论。数据来自后台、1688 报价或 WorkBuddy 取数。</div>'+
+  '<div class="g3">'+field('售价 $','adPrice',v.price,'39.99','number')+field('采购价 $（1688）','adBuy',v.buy,'12.00','number')+field('头程 $/件','adShip',v.ship,'3.50','number')+'</div>'+
+  '<div class="g3" style="margin-top:12px">'+field('其他单件成本 $（佣金+FBA/WFS+仓储）','adCost',v.cost,'6.00','number')+field('退货率 %','adRetRate',v.retRate,'3','number')+field('单件退货成本 $（退款+退货运费）','adRetCost',v.retCost,'15.00','number')+'</div>'+
+  '<div class="g3" style="margin-top:12px">'+field('广告花费 $','adSpend',v.adSpend,'300','number')+field('广告点击数','adClicks',v.clicks,'500','number')+field('广告订单数','adOrders',v.orders,'40','number')+'</div>'+
+  '<div class="row" style="margin-top:14px"><button class="btn pri" id="adCalc">计算</button><button class="btn" id="adSave">保存</button></div>'+
+  '<div id="adOut" style="margin-top:16px"><div class="empty-box">填入数字后点「计算」。</div></div>'+
+  '</div></section>';
+  function collect(){return{price:$('#adPrice').value,buy:$('#adBuy').value,ship:$('#adShip').value,cost:$('#adCost').value,retRate:$('#adRetRate').value,retCost:$('#adRetCost').value,adSpend:$('#adSpend').value,clicks:$('#adClicks').value,orders:$('#adOrders').value}}
+  $('#adSave').onclick=function(){STATE.ads[STATE.platform]=collect();save();toast('已保存')};
+  $('#adCalc').onclick=function(){var d=collect();STATE.ads[STATE.platform]=d;var price=num(d.price),buy=num(d.buy),ship=num(d.ship),other=num(d.cost),retRate=num(d.retRate),retCost=num(d.retCost),sp=num(d.adSpend),clk=num(d.clicks),ord=num(d.orders);
+    var missing=(d.buy===''||d.ship===''||d.cost==='');
+    var expRet=retRate/100*retCost,fullCost=buy+ship+other+expRet,profit=price-fullCost,beACOS=price>0?profit/price*100:0,acos=sp>0&&ord>0?sp/(ord*price)*100:0,cvr=clk>0?ord/clk*100:0,cpc=clk>0?sp/clk:0;
+    var h='<div class="g4">'+'<div class="stat"><div class="t">单件净利润（广告前 · 含退货期望成本）</div><div class="n">$'+fmt(profit,2)+'</div></div>'+
+      '<div class="stat"><div class="t">盈亏平衡售价（不含广告）</div><div class="n">$'+fmt(fullCost,2)+'</div></div>'+
+      '<div class="stat"><div class="t">盈亏平衡 ACOS</div><div class="n">'+fmt(beACOS,1)+'%</div></div>'+
+      '<div class="stat"><div class="t">实际 ACOS</div><div class="n" style="color:'+(acos>0&&acos<beACOS?'var(--ok)':'var(--warn)')+'">'+(acos>0?fmt(acos,1)+'%':'—')+'</div></div>'+
+      '<div class="stat"><div class="t">CPC / 转化率</div><div class="n">$'+fmt(cpc,2)+' <small>/ '+fmt(cvr,1)+'%</small></div></div></div>';
+    var verdict=(sp>0&&ord===0)?'🔴 已花 $'+fmt(sp,2)+' 但 0 订单：已经在亏，不是数据缺失，先停投、查转化。':(acos<=0?'填入广告花费与订单后判断。':(acos<beACOS?'✅ 实际 ACOS 低于盈亏平衡线，广告在赚钱。':'🔴 实际 ACOS 已超盈亏平衡线，当前投流亏损，需降竞价/提转化/提价。'));
+    h+='<div class="note" style="margin-top:14px">'+verdict+'</div>';
+    if(missing)h+='<div class="warnbox">⚠ 采购价 / 头程 / 其他单件成本有空项，上面净利润是估算，标为“待验证”，不给立项结论；补齐 1688 报价后再算。</div>';
+    h+='<div class="note" style="margin-top:10px">CPC $'+fmt(cpc,2)+' · 转化率 '+fmt(cvr,1)+'% · 期望退货成本 $'+fmt(expRet,2)+'/件（退货率 '+fmt(retRate,1)+'% × 单件退货成本）。</div>';
+    h+='<div class="tagline"><b>关键词分层投放建议</b><br>必争大词：小预算测词、控 ACOS；精准长尾：主战场，重点加预算；品牌/泛词：直接否定。拓词清单交给 WorkBuddy 用提示词库取数后补充。</div>';
+    $('#adOut').innerHTML=h;save()};
+}
+
+/* ===== 7 客服邮件 ===== */
+function renderService(){
+  var v=STATE.service[STATE.platform];
+  var tpl={
+    '差评安抚':'主题：We are sorry for your experience\n\nHi [Name],\nwe are sorry the [product] did not meet expectations. We have messaged you and would like to make it right — a replacement or full refund, your choice.\n\n[跨境李哥 / 品牌客服]',
+    '退货处理':'主题：Your return request\n\nHi [Name],\nwe have received your return request and approved it. Please use the prepaid label attached. Refund will be issued within 3 business days after we receive the item.\n\n[跨境李哥 / 品牌客服]',
+    '物流延误':'主题：Update on your order\n\nHi [Name],\nyour order is delayed due to carrier issues. We have escalated it and will update you within 24 hours. Your understanding means a lot.\n\n[跨境李哥 / 品牌客服]',
+    '售前咨询':'主题：Re: your question\n\nHi [Name],\nthank you for reaching out. The [product] is [spec] and ships from [warehouse]. Let us know if you need more details.\n\n[跨境李哥 / 品牌客服]'
+  };
+  $('#panel-service').innerHTML=
+  '<section><h2><span class="idx">7</span>客服邮件<span class="sub">分类 + 回复模板</span></h2><div class="body">'+
+  '<div class="note">选分类生成英文回复模板，【】处按实际情况替换。批量处理交给 WorkBuddy 更高效。</div>'+
+  '<div class="g2"><div><label>邮件分类</label><select id="svType">'+Object.keys(tpl).map(function(k){return'<option>'+k+'</option>'}).join('')+'</select></div>'+
+  '<div><label>客户名（可选）</label><input type="text" id="svName" placeholder="Jennifer"></div></div>'+
+  '<div class="row" style="margin-top:14px"><button class="btn pri" id="svGen">生成回复</button></div>'+
+  '<div id="svOut" style="margin-top:14px"><div class="empty-box">选分类后点「生成回复」。</div></div>'+
+  area('自定义话术 / 备注','svCustom',v,'例：本店统一口径——先安抚再补发，不主动提差评')+
+  '<div class="row" style="margin-top:10px"><button class="btn" id="svSave">保存备注</button></div></div></section>';
+  $('#svGen').onclick=function(){var t=$('#svType').value,n=$('#svName').value.trim()||'there';var body=tpl[t].replace('[Name]',n);$('#svOut').innerHTML='<div class="outbox">'+esc(body)+'</div>'};
+  $('#svSave').onclick=function(){STATE.service[STATE.platform]=$('#svCustom').value;save();toast('已保存')};
+}
+
+/* ===== 8 物流跟进 ===== */
+function renderLogistics(){
+  var v=STATE.logistics[STATE.platform]||[];
+  var rows='';if(!v.length){v=[{stage:'下单备货',date:'',owner:'',status:'进行中',note:''},{stage:'头程发货',date:'',owner:'',status:'待开始',note:''},{stage:'FBA 入仓',date:'',owner:'',status:'待开始',note:''},{stage:'上架可售',date:'',owner:'',status:'待开始',note:''}];STATE.logistics[STATE.platform]=v;}
+  rows=v.map(function(r,i){return'<tr><td><input type="text" data-lg="'+i+'" data-k="stage" value="'+esc(r.stage)+'"></td><td><input type="date" data-lg="'+i+'" data-k="date" value="'+esc(r.date)+'"></td><td><input type="text" data-lg="'+i+'" data-k="owner" value="'+esc(r.owner)+'"></td><td><select data-lg="'+i+'" data-k="status">'+['待开始','进行中','已完成','异常'].map(function(s){return'<option'+(r.status===s?' selected':'')+'>'+s+'</option>'}).join('')+'</select></td><td><input type="text" data-lg="'+i+'" data-k="note" value="'+esc(r.note)+'"></td></tr>'}).join('');
+  $('#panel-logistics').innerHTML=
+  '<section><h2><span class="idx">8</span>物流跟进<span class="sub">发货节点 · 异常预警</span></h2><div class="body">'+
+  '<div class="note">跟踪从备货到可售的关键节点；状态选「异常」会高亮。节点日期与负责人自己填。</div>'+
+  '<div class="tblwrap"><table><thead><tr><th>节点</th><th>日期</th><th>负责人</th><th>状态</th><th>备注</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+  '<div class="row" style="margin-top:14px"><button class="btn pri" id="lgSave">保存节点</button><button class="btn" id="lgAdd">+ 加一行</button></div>'+
+  '<div class="warnbox" style="margin-top:16px"><b>异常预警口径：</b>入仓晚于计划 7 天 → 检查头程；FBA 上架慢 → 查接收进度；破损率突增 → 复核包装跌落测试。数据与判断在 WorkBuddy 对话里做深。</div>'+
+  '</div></section>';
+  $$('#panel-logistics [data-lg]').forEach(function(el){el.onchange=function(){var i=+el.dataset.lg,k=el.dataset.k;STATE.logistics[STATE.platform][i][k]=el.value}});
+  $('#lgAdd').onclick=function(){STATE.logistics[STATE.platform].push({stage:'新节点',date:'',owner:'',status:'待开始',note:''});save();renderLogistics()};
+  $('#lgSave').onclick=function(){save();toast('节点已保存')};
+}
+
+/* ===== 9 官方费率 ===== */
+function renderRates(){
+  $('#panel-rates').innerHTML=
+  '<section><h2><span class="idx">9</span>平台官方费率速查<span class="sub">亚马逊 · 沃尔玛 对照</span></h2><div class="body">'+
+  '<div class="note">两个平台费率<b>并排对照</b>，切换顶部平台会高亮对应列。官网核验日期 2026-11-23；费率会调整，正式测算前请复核。</div>'+
+  '<div class="g2"><div><div class="ratecard" id="rateAmz"></div></div><div><div class="ratecard" id="rateWm"></div></div></div></div></section>';
+  function fill(sel,p){var c=CONFIG.platforms[p],h='<div class="rh"><span>'+c.name+' · '+c.site+'</span><span>来源/性质</span></div>';
+    Object.keys(c.rates).forEach(function(k){var r=c.rates[k];h+='<div class="rr"><div><b>'+esc(k)+'</b></div><div>'+esc(r.v)+'</div><div><span class="badge '+(r.off?'off':'ref')+'">'+(r.off?'官方':'参考')+'</span></div></div>'});$(sel).innerHTML=h}
+  fill('#rateAmz','amazon');fill('#rateWm','walmart');
+}
+
+/* ===== 10 提示词库 ===== */
+function renderPrompts(){
+  var h='<section><h2><span class="idx">10</span>提示词库 P01–P13<span class="sub">蒸馏自 Codex 手册 · 一键复制</span></h2><div class="body">'+
+  '<div class="note">这 13 条是 Codex 手册的核心资产，我按你的口径重写了一遍（<b>去掉 Codex 品牌、加双平台/蓝海带/三层结论</b>）；P13 款式定义是思维导图底下那段提示词补的。用法：复制到 WorkBuddy 对话，把【】里的内容填成你自己的。</div>';
+  CONFIG.prompts.forEach(function(p){h+='<div class="promptcard"><div class="ph"><span class="pid">'+p.id+' · '+p.t+'</span><button class="btn sm" data-copy="'+p.id+'">复制</button></div><pre id="pt-'+p.id+'">'+esc(p.x)+'</pre></div>'});
+  h+='<div class="warnbox"><b>重要边界：</b>这些提示词要在 <b>WorkBuddy 对话里</b>运行（那里能调卖家精灵 MCP / 爬虫取数）；网页本身不联网取数，只负责展示、计算与导出。这跟 Codex 的"本地服务直连 MCP"是两种架构，能力等价但路径不同。</div>'+
+  '</div></section>';
+  $('#panel-prompts').innerHTML=h;
+  $$('#panel-prompts [data-copy]').forEach(function(b){b.onclick=function(){var el=$('#pt-'+b.dataset.copy);var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');toast(b.dataset.copy+' 已复制')}catch(e){toast('请手动复制')}}});
+}
+
+/* ===== 11 常见误判 ===== */
+function renderPitfalls(){
+  var h='<section><h2><span class="idx">11</span>常见误判对照表<span class="sub">Codex 手册第七章 · 蒸馏</span></h2><div class="body">'+
+  '<div class="note">看分析时最容易踩的坑。左边是要不得的读法，右边是正确操作。</div>'+
+  '<div class="tblwrap"><table><thead><tr><th style="width:46%">❌ 常见误读</th><th>✅ 正确操作</th></tr></thead><tbody>';
+  CONFIG.misreads.forEach(function(m){h+='<tr><td>'+esc(m[0])+'</td><td>'+esc(m[1])+'</td></tr>'});
+  h+='</tbody></table></div>'+
+  '<div class="warnbox" style="margin-top:16px"><b>结论纪律：</b>内置打分只是<b>初筛</b>，不会自动生成真实评论、供应商报价、广告实测或认证结论。重大决策把数据交给 AI/负责人复核（用 P10 复核提示词）。</div>'+
+  '</div></section>';
+  $('#panel-pitfalls').innerHTML=h;
+}
+
+/* ===== 自媒体 1 选题策划 ===== */
+function renderTopic(){
+  var v=STATE.media.topic,dirs=['自媒体创业','自媒体AI','剪辑','Skill','数字人','读书成长'];
+  var bank={
+    '自媒体创业':['普通人做自媒体第一条：先别想变现，先想清楚给谁看','我用AI搭了一套工作台，效率翻了几倍','做了3个月自媒体，我最后悔的3件事','为什么我劝你先做一个最小可行内容'],
+    '自媒体AI':['我用AI一天拆了50条爆款，总结出一个公式','不会剪辑的人，该怎么用AI起步','AI能替你干活了，但有一件事它替不了','我用AI把选题从2小时压到10分钟'],
+    '剪辑':['新手剪辑最容易卡在的3个地方','一条视频剪3遍后我悟了的节奏感','不加特效也能好看的剪辑思路','为什么你的视频没人看完：节奏问题'],
+    'Skill':['我把自己的工作方法做成了一个Skill','Skill到底是什么？用大白话讲清楚','让AI记住你的规矩，靠的就是这个','我做了一个能自动干活的技能包'],
+    '数字人':['数字人到底能不能替我出镜？实测给你看','做数字人踩过的坑，先说3个','数字人+口播，我的一套低成本方案'],
+    '读书成长':['读阳明心学后，我对拖延症改观了','知行合一到底怎么用在日常','停止内耗的一个笨办法']
+  };
+  $('#panel-topic').innerHTML=
+  '<section><h2><span class="idx">1</span>选题策划<span class="sub">方向 + 选题库</span></h2><div class="body">'+
+  '<div class="note">按你的内容主线（<b>自媒体创业 / AI / 剪辑 / Skill / 数字人</b>）给选题方向。跨境不作为抖音主线；不要把跨境话题硬扯成抖音切片。</div>'+
+  '<div class="row"><label style="margin:0">内容方向：</label><select id="tpDir" style="width:auto">'+dirs.map(function(d){return'<option'+(STATE.media.direction===d?' selected':'')+'>'+d+'</option>'}).join('')+'</select></div>'+
+  '<div id="tpBank" style="margin-top:16px"></div>'+
+  '<div class="note" style="margin-top:14px"><b>选题打分（3 项，≥2 项再进大纲）：</b><br><label class="chk"><input type="checkbox" class="tpck"> 受众明确：知道给谁看</label><label class="chk"><input type="checkbox" class="tpck"> 能讲出真实细节：有亲身经历或实测数据</label><label class="chk"><input type="checkbox" class="tpck"> 一周内能做出来</label><div id="tpScore" style="margin-top:6px">当前 0 / 3</div></div>'+
+  area('我自己的选题记录（每行一个）','tpNote',v,'例：\n用AI搭工作台的完整复盘\n数字人实测\nSkill入门')+
+  '<div class="row" style="margin-top:10px"><button class="btn pri" id="tpSave">保存选题</button></div></div></section>';
+  function drawBank(){var d=$('#tpDir').value,list=bank[d]||[];$('#tpBank').innerHTML='<div class="note" style="margin:0 0 10px"><b>'+d+' · 参考选题</b>（点一下填进大纲生成器）</div>'+
+    list.map(function(t){return'<div class="promptcard" style="padding:8px 12px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:12.5px">'+esc(t)+'</span><button class="btn sm" data-topic="'+esc(t)+'">用这个 →</button></div>'}).join('')}
+  drawBank();
+  $$('#panel-topic .tpck').forEach(function(c){c.onchange=function(){var n=$$('#panel-topic .tpck:checked').length;$('#tpScore').textContent='当前 '+n+' / 3'+(n>=2?' · 可以进大纲':' · 先改选题')}});
+  $('#tpDir').onchange=function(){STATE.media.direction=this.value;drawBank()};
+  $$('#tpBank [data-topic]').forEach(function(b){b.onclick=function(){STATE.media.outlineTopic=b.dataset.topic;STATE.media.copyTopic=b.dataset.topic;go('outline');toast('已带入大纲生成器')}});
+  $('#tpSave').onclick=function(){STATE.media.topic=$('#tpNote').value;save();toast('选题已保存')};
+}
+
+/* ===== 自媒体 2 分层大纲生成器 ===== */
+function renderOutline(){
+  var t=STATE.media.outlineTopic||'';
+  $('#panel-outline').innerHTML=
+  '<section><h2><span class="idx">2</span>分层大纲生成器<span class="sub">只给骨架，不写逐字稿</span></h2><div class="body">'+
+  '<div class="warnbox"><b>你的硬性规则：</b>口播内容<b>只给分层大纲，不写逐字稿</b>（背词不自然、没流量）；脑出血<b>一律一带而过</b>，不展开不煽情；人设主线是"爱折腾、持续学新东西的普通人"，不是"病人"。</div>'+
+  '<label>主题</label><input type="text" id="olTopic" value="'+esc(t)+'" placeholder="例：我用AI搭了一套工作台">'+
+  '<label style="margin-top:12px">建议时长</label><select id="olDur"><option>30 秒</option><option selected>60 秒</option><option>90 秒</option></select>'+
+  '<label style="margin-top:12px">内容类型</label><select id="olType"><option>经验复盘</option><option>干货教程</option><option>观点输出</option><option>实测测评</option></select>'+
+  '<div class="row" style="margin-top:14px"><button class="btn pri" id="olGen">生成分层大纲</button><button class="btn" id="olCopy">复制大纲</button></div>'+
+  '<div id="olOut" style="margin-top:16px"><div class="empty-box">填主题后点「生成分层大纲」。</div></div>'+
+  '</div></section>';
+  $('#olGen').onclick=function(){var topic=$('#olTopic').value.trim(),type=$('#olType').value;if(!topic){toast('请先填主题');return}
+    var frames={
+      '经验复盘':[['钩子层','一句话抛出结果或反差，让人想停留（例：我做了一件事，效率直接翻倍）','—'],['背景层','交代为什么做、当时卡在哪；身体/病史只一句带过，不展开','1–2 句'],['过程层','分 2–3 步讲怎么做的，每步给一个具体动作','主体'],['结果层','给出真实变化或数据，不夸大','1–2 句'],['引导层','一句轻量互动或关注引导，@长安北归人','1 句']],
+      '干货教程':[['钩子层','点出痛点：大多数人卡在哪','—'],['价值层','说明看完能得到什么','1 句'],['步骤层','分 3 步，每步一个要点 + 一个提醒','主体'],['坑位层','提醒 1–2 个常见错误','1–2 句'],['引导层','引导收藏/评论，@长安北归人','1 句']],
+      '观点输出':[['钩子层','抛一个有争议的判断','—'],['立场层','说清你站哪边、为什么','1–2 句'],['论据层','给 2–3 个具体例子或亲身经历','主体'],['让步层','承认对方也有道理，显得客观','1 句'],['收尾层','一句话总结 + @长安北归人','1 句']],
+      '实测测评':[['钩子层','直接给结论：值不值得','—'],['背景层','测的是什么、为什么测','1 句'],['实测层','分维度说体验，给真实数据','主体'],['结论层','适合谁/不适合谁','1–2 句'],['引导层','@长安北归人','1 句']]
+    };
+    var f=frames[type],out='【'+type+' · '+$('#olDur').value+'】'+topic+'\n署名：长安李哥　账号：'+CONFIG.handle+'\n\n';
+    f.forEach(function(l,i){out+=(i+1)+'｜'+l[0]+'　（'+l[2]+'）\n　方向：'+l[1]+'\n\n'});
+    out+='⚠ 口播提醒：以上每层用你自己的话说，不要背稿；涉及身体只一句带过。';
+    $('#olOut').innerHTML='<div class="outbox">'+esc(out)+'</div>';STATE.media.outline=out;save();toast('大纲已生成')};
+  $('#olCopy').onclick=function(){if(!STATE.media.outline){toast('请先生成');return}selectText($('#olOut .outbox'));try{document.execCommand('copy');toast('已复制')}catch(e){toast('请手动复制')}};
+}
+
+/* ===== 自媒体 3 多平台文案 ===== */
+function renderCopy(){
+  $('#panel-copy').innerHTML=
+  '<section><h2><span class="idx">3</span>多平台文案<span class="sub">抖音 / 快手 / 小红书 / 视频号</span></h2><div class="body">'+
+  '<div class="note">同一主题生成四平台标题+描述。统一顺序：<b>描述正文 → @长安北归人 → #标签</b>，不写“标签：”二字；<b>快手正好 4 个标签</b>、标题描述合一；<b>视频号标题 ≤16 字</b>，超了自动截断并提示；生成后按下面检查清单逐项核对。</div>'+
+  '<label>主题</label><input type="text" id="cpTopic" value="'+esc(STATE.media.copyTopic||'')+'" placeholder="例：我用AI搭了一套工作台">'+
+  '<label style="margin-top:12px">一句话核心看点（可选）</label><input type="text" id="cpPoint" placeholder="例：从2小时压到10分钟">'+
+  '<div class="row" style="margin-top:14px"><button class="btn pri" id="cpGen">生成四平台文案</button><button class="btn" id="cpCopy">复制全部</button></div>'+
+  '<div id="cpOut" style="margin-top:16px"><div class="empty-box">填主题后点生成。</div></div><div class="tagline"><b>发布前检查</b><br>'+chk('顺序是描述 → @长安北归人 → #标签，无“标签：”二字','')+chk('快手正好 4 个标签','')+chk('视频号标题 ≤16 字','')+chk('署名是长安李哥，不是跨境李哥','')+'</div></div></section>';
+  $('#cpGen').onclick=function(){var t=$('#cpTopic').value.trim(),pt=$('#cpPoint').value.trim();if(!t){toast('请先填主题');return}
+    var core=pt||t,h=CONFIG.handle,tags='#自媒体创业 #AI提效 #干货分享 #成长记录';
+    var vt=t.length>16?t.slice(0,15)+'…':t;
+    var data=[
+      ['抖音','标题｜'+t,'描述｜'+core+'。我把整个过程拆成了几步，具体做法看视频。你觉得有用吗？评论区聊聊。\n'+h+'\n'+tags],
+      ['快手','标题描述合一｜'+t+'：'+core+'，这一步真的省时间。觉得有用点个赞，评论区说说你的看法。\n'+h+'\n'+tags],
+      ['小红书','标题｜'+t,'描述｜最近在折腾'+t+'，最大的感受是：'+core+'。把踩过的坑和做法整理出来了，需要的朋友自取。\n'+h+'\n'+tags],
+      ['视频号','标题｜'+vt+(t.length>16?'（标题已按 16 字截断）':''),'描述｜'+core+'。持续学新东西，把过程记录下来，欢迎关注交流。\n'+h+'\n#自媒体创业 #AI提效']
+    ];
+    var out='';data.forEach(function(d){out+='【'+d[0]+'】\n'+d[1]+'\n'+d[2]+'\n\n'});
+    $('#cpOut').innerHTML='<div class="outbox">'+esc(out)+'</div>';STATE.media.copyText=out;save();toast('四平台文案已生成')};
+  $('#cpCopy').onclick=function(){if(!STATE.media.copyText){toast('请先生成');return}selectText($('#cpOut .outbox'));try{document.execCommand('copy');toast('已复制')}catch(e){toast('请手动复制')}};
+}
+
+/* ===== 自媒体 4 爆款拆解 ===== */
+function renderDissect(){
+  var v=STATE.media.dissect;
+  $('#panel-dissect').innerHTML=
+  '<section><h2><span class="idx">4</span>爆款拆解<span class="sub">结构还原 · 可复用框架</span></h2><div class="body">'+
+  '<div class="note">把一条爆款的标题/文案粘进来，按五段结构拆开，提炼可复用框架。<b>只学结构，不抄内容。</b></div>'+
+  '<label>爆款标题 + 文案</label><textarea id="dcIn" style="min-height:180px" placeholder="把爆款的标题和正文粘到这里…">'+esc(v)+'</textarea>'+
+  '<div class="row" style="margin-top:12px"><button class="btn pri" id="dcDo">拆解结构</button></div>'+
+  '<div id="dcOut" style="margin-top:16px"><div class="empty-box">粘贴爆款后点「拆解结构」。</div></div></div></section>';
+  $('#dcDo').onclick=function(){var t=$('#dcIn').value.trim();if(!t){toast('请先粘贴');return}STATE.media.dissect=t;
+    var lines=t.split('\n').filter(Boolean),head=lines[0]||'',body=lines.slice(1).join(' ');
+    var out='【爆款结构拆解】\n\n① 标题钩子：'+head+'\n　 → 提炼：看它用什么制造停留（反差/数字/痛点/悬念）\n\n'+
+      '② 开头 3 秒：'+(body.slice(0,60)||'—')+'\n　 → 提炼：是先给结论还是先抛问题\n\n'+
+      '③ 主体结构：按"分几步/几个点"还原，标出每段的过渡句\n\n'+
+      '④ 情绪节奏：哪里加速、哪里停顿、哪里给理由\n\n'+
+      '⑤ 结尾引导：关注/评论/收藏的触发方式\n\n'+
+      '【可复用框架】换成你自己的主题，保留这套节奏：钩子 → 结论前置 → 分点主体 → 真实细节 → 轻量引导。\n署名：长安李哥　'+CONFIG.handle;
+    $('#dcOut').innerHTML='<div class="outbox">'+esc(out)+'</div>';save();toast('拆解框架已生成')};
+}
+
+/* ===== 自媒体 5 发布排期+复盘 ===== */
+function renderSchedule(){
+  var v=STATE.media.schedule||[];if(!v.length){v=[{date:'',platform:'抖音',topic:'',status:'待发布',views:'',likes:'',fans:'',goalViews:''}];STATE.media.schedule=v;}
+  var rows=v.map(function(r,i){return'<tr>'+['date','topic','views','likes','fans','goalViews'].map(function(k){return'<td><input type="'+(k==='date'?'date':'text')+'" data-sc="'+i+'" data-k="'+k+'" value="'+esc(r[k])+'" style="min-width:90px"></td>'}).join('')+
+    '<td><select data-sc="'+i+'" data-k="platform">'+['抖音','快手','小红书','视频号'].map(function(p){return'<option'+(r.platform===p?' selected':'')+'>'+p+'</option>'}).join('')+'</select></td>'+
+    '<td><select data-sc="'+i+'" data-k="status">'+['待发布','已发布','表现好','需复盘'].map(function(p){return'<option'+(r.status===p?' selected':'')+'>'+p+'</option>'}).join('')+'</select></td></tr>'}).join('');
+  $('#panel-schedule').innerHTML=
+  '<section><h2><span class="idx">5</span>发布排期 + 数据复盘<span class="sub">四条平台线</span></h2><div class="body">'+
+  '<div class="note">填入发布计划、目标播放与数据，系统算<b>互动率</b>（赞/播放）和目标达成率。发布节奏自己定。</div>'+
+  '<div class="tblwrap"><table><thead><tr><th>日期</th><th>主题</th><th>播放</th><th>点赞</th><th>涨粉</th><th>目标播放</th><th>平台</th><th>状态</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+  '<div class="row" style="margin-top:14px"><button class="btn pri" id="scSave">保存</button><button class="btn" id="scAdd">+ 加一行</button><button class="btn" id="scCalc">算互动率</button></div>'+
+  '<div id="scOut" style="margin-top:14px"></div></div></section>';
+  $$('#panel-schedule [data-sc]').forEach(function(el){el.onchange=function(){var i=+el.dataset.sc,k=el.dataset.k;STATE.media.schedule[i][k]=el.value}});
+  $('#scAdd').onclick=function(){STATE.media.schedule.push({date:'',platform:'抖音',topic:'',status:'待发布',views:'',likes:'',fans:'',goalViews:''});save();renderSchedule()};
+  $('#scSave').onclick=function(){save();toast('已保存')};
+  $('#scCalc').onclick=function(){var h='<div class="tblwrap"><table><thead><tr><th>主题</th><th>平台</th><th class="num">播放</th><th class="num">目标播放</th><th class="num">达成率</th><th class="num">点赞</th><th class="num">互动率</th></tr></thead><tbody>';
+    STATE.media.schedule.forEach(function(r){var vw=num(r.views),lk=num(r.likes),gv=num(r.goalViews),rate=vw>0?lk/vw*100:0,reach=gv>0?vw/gv*100:0;h+='<tr><td>'+esc(r.topic||'—')+'</td><td>'+esc(r.platform)+'</td><td class="num">'+fmt(vw)+'</td><td class="num">'+fmt(gv)+'</td><td class="num"><b>'+(gv>0?fmt(reach,1)+'%':'—')+'</b></td><td class="num">'+fmt(lk)+'</td><td class="num"><b>'+fmt(rate,1)+'%</b></td></tr>'});
+    h+='</tbody></table></div>';$('#scOut').innerHTML=h};
+}
+
+/* ===== 自媒体 6 账号规范 ===== */
+function renderRules(){
+  $('#panel-rules').innerHTML=
+  '<section><h2><span class="idx">6</span>账号规范<span class="sub">署名分线 · 表达红线 · 身体约束</span></h2><div class="body">'+
+  '<div class="note">这些是你定过的硬规矩，写在这里随时对照，避免生成内容时踩线。</div>'+
+  '<div class="g2">'+
+  '<div class="dimcard"><div class="dh">署名分线</div><div class="dd">· 跨境内容（选品/亚马逊/沃尔玛/内训课件）→ 署名 <b>跨境李哥</b><br>· 自媒体内容（抖音口播/成长/声卡/AI）→ 署名 <b>长安李哥</b></div></div>'+
+  '<div class="dimcard"><div class="dh">账号 handle</div><div class="dd">固定 <b>'+CONFIG.handle+'</b>（账号名：长安北归人）。它是账号入口，不是自称，结尾统一带上。</div></div>'+
+  '<div class="dimcard"><div class="dh">脑出血表达红线</div><div class="dd">一律<b>一带而过</b>：不展开、不煽情、不类比、不反复提。老粉已知，新粉无需科普。人设主线是"爱折腾、持续学新东西的普通人"。</div></div>'+
+  '<div class="dimcard"><div class="dh">口播协作方式</div><div class="dd">自媒体口播<b>只给分层大纲</b>，不写逐字稿（背词不自然、没流量），真实感受由本人发挥。</div></div>'+
+  '<div class="dimcard"><div class="dh">内容主线</div><div class="dd">抖音主打<b>自媒体创业 / 自媒体AI / 剪辑 / Skill / 数字人</b>；跨境是主业但<b>不再作为抖音主线</b>。</div></div>'+
+  '<div class="dimcard"><div class="dh">跨境话题红线</div><div class="dd">不要把跨境话题硬扯成抖音切片；跨境内容走跨境李哥线，自媒体内容走长安李哥线，两条线分开。</div></div>'+
+  '<div class="dimcard"><div class="dh">声卡/唱歌</div><div class="dd">只唱抒情慢歌，轻唱为主；身体状态以当天为准，不硬撑。具体的声卡参数调试不在本工作台里做。</div></div>'+
+  '</div></div></section>';
+}
+
+/* ================= 业务线 / 平台切换 ================= */
+function setLine(line){
+  STATE.line=line;document.documentElement.setAttribute('data-line',line);
+  $('#lnCross').classList.toggle('on',line==='cross');$('#lnMedia').classList.toggle('on',line==='media');
+  $('#platSeg').style.display=line==='cross'?'flex':'none';
+  renderNav();
+  var first=line==='cross'?'pick':'topic';go(first);save();
+}
+function setPlatform(p){
+  STATE.platform=p;document.documentElement.setAttribute('data-platform',p);
+  $('#swAmz').classList.toggle('on',p==='amazon');$('#swWm').classList.toggle('on',p==='walmart');
+  var st=P();$('#rawText').value=st.rawRows.map(function(r){return r.join('\t')}).join('\n');
+  renderNav();renderPick();renderMarket();renderCheckup();renderRival();renderProduct();renderListing();renderAds();renderService();renderLogistics();
+  go(NAV.cross.some(function(it){return it.id===STATE.panel})?STATE.panel:'pick');save();
+  toast('已切换到'+CFG().name+'，数据独立保存');
+}
+
+/* ================= 存 / 取 / 导出 / 接口 ================= */
+function save(){try{localStorage.setItem(KEY,JSON.stringify(STATE))}catch(e){}}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;
+  STATE.line=d.line||'cross';STATE.platform=d.platform||'amazon';
+  ['pick','market','checkup','rival','product','listing','ads','service','logistics','media'].forEach(function(k){if(d[k])STATE[k]=d[k]});
+  document.documentElement.setAttribute('data-line',STATE.line);document.documentElement.setAttribute('data-platform',STATE.platform);
+  $('#lnCross').classList.toggle('on',STATE.line==='cross');$('#lnMedia').classList.toggle('on',STATE.line==='media');
+  $('#swAmz').classList.toggle('on',STATE.platform==='amazon');$('#swWm').classList.toggle('on',STATE.platform==='walmart');
+  $('#platSeg').style.display=STATE.line==='cross'?'flex':'none';
+  renderNav();renderAllPanels();setLine(STATE.line);setPlatform(STATE.platform);toast('已读取本机存档')}catch(e){toast('读取失败：'+e.message)}}
+function exportAll(){var payload={exportedAt:new Date().toISOString(),config:CONFIG,state:STATE};download('跨境李哥_全业务工作台_全部数据_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(payload,null,2),'application/json;charset=utf-8');toast('全部数据已导出 JSON')}
+
+$('#lnCross').onclick=function(){setLine('cross')};
+$('#lnMedia').onclick=function(){setLine('media')};
+$('#swAmz').onclick=function(){setPlatform('amazon')};
+$('#swWm').onclick=function(){setPlatform('walmart')};
+$('#btnSave').onclick=function(){save();toast('已保存到本机浏览器')};
+$('#btnLoad').onclick=load;
+$('#btnExportAll').onclick=exportAll;
+window.addEventListener('scroll',function(){var st=window.scrollY||document.documentElement.scrollTop,h=document.documentElement.scrollHeight-window.innerHeight;$('#progress').style.width=(h>0?st/h*100:0)+'%'},{passive:true});
+
+/* ===== 多项目存档（v4 新增）：单槽保存之外，按类目存多个项目 ===== */
+var PKEY='lj_wb_v4_projects';
+function getProjects(){try{return JSON.parse(localStorage.getItem(PKEY)||'[]')}catch(e){return[]}}
+function refreshProjSel(){var sel=$('#projSel');if(!sel)return;var list=getProjects();sel.innerHTML='<option value="">切换项目…</option>'+list.map(function(p,i){return'<option value="'+i+'">'+esc(p.name)+' · '+esc((p.at||'').slice(0,10))+'</option>'}).join('')}
+function saveProject(){var name=($('#projName').value||'').trim()||('项目 '+(new Date().toLocaleString('zh-CN')));var list=getProjects().filter(function(p){return p.name!==name});list.unshift({name:name,at:new Date().toISOString(),state:JSON.parse(JSON.stringify(STATE))});try{localStorage.setItem(PKEY,JSON.stringify(list))}catch(e){toast('存档失败：浏览器空间不足');return}refreshProjSel();save();toast('项目已存档：'+name)}
+function loadProject(i){var list=getProjects(),p=list[+i];if(!p)return;var d=JSON.parse(JSON.stringify(p.state));STATE.line=d.line||'cross';STATE.platform=d.platform||'amazon';['pick','market','checkup','rival','product','listing','ads','service','logistics','media'].forEach(function(k){if(d[k])STATE[k]=d[k]});document.documentElement.setAttribute('data-line',STATE.line);document.documentElement.setAttribute('data-platform',STATE.platform);$('#lnCross').classList.toggle('on',STATE.line==='cross');$('#lnMedia').classList.toggle('on',STATE.line==='media');$('#swAmz').classList.toggle('on',STATE.platform==='amazon');$('#swWm').classList.toggle('on',STATE.platform==='walmart');$('#platSeg').style.display=STATE.line==='cross'?'flex':'none';renderNav();renderAllPanels();save();toast('已切换到项目：'+p.name)}
+$('#btnProjSave').onclick=saveProject;
+$('#projSel').onchange=function(){if(this.value==='')return;loadProject(this.value);this.value=''};
+refreshProjSel();
+
+/* AI / 卖家精灵 MCP 读写接口 */
+window.__WORKBENCH__={
+  version:'4.0',author:'跨境李哥',handle:CONFIG.handle,CONFIG:CONFIG,
+  getLine:function(){return STATE.line},setLine:setLine,
+  getPlatform:function(){return STATE.platform},setPlatform:setPlatform,
+  getConfig:function(){return JSON.parse(JSON.stringify(CONFIG))},
+  getRates:function(p){return CONFIG.platforms[p||STATE.platform].rates},
+  setRate:function(p,k,v){if(CONFIG.platforms[p]&&CONFIG.platforms[p].rates[k]){CONFIG.platforms[p].rates[k].v=v;return true}return false},
+  importData:function(p,tsv){setPlatform(p);$('#rawText').value=tsv;doParse();analyzeAll();return true},
+  analyze:function(){analyzeAll()},
+  getResults:function(p){return STATE.pick[p||STATE.platform].products},
+  setLayer:function(p,layer,text){if(STATE.market[p]&&layer in STATE.market[p]){STATE.market[p][layer]=text;return true}return false},
+  getCheckupItems:function(){return JSON.parse(JSON.stringify(CONFIG.checkup))},
+  getCheckup:function(p){p=p||STATE.platform;return JSON.parse(JSON.stringify(STATE.checkup[p]||{}))},
+  setCheckup:function(p,id,lv,note){if(!/^[gyrn]$/.test(lv)||!CONFIG.checkup.some(function(it){return it.id===id}))return false;if(!STATE.checkup[p])return false;STATE.checkup[p][id]={lv:lv,note:note||''};save();if($('#panel-checkup')&&$('#panel-checkup').innerHTML&&STATE.platform===p)renderCheckup();return true},
+  getCheckupSummary:function(p){p=p||STATE.platform;var done=0,g=0,y=0,r=0;CONFIG.checkup.forEach(function(it){var v=(STATE.checkup[p]||{})[it.id];if(!v)return;if(v.lv==='g'){g++;done++}else if(v.lv==='y'){y++;done++}else if(v.lv==='r'){r++;done++}});return{done:done,g:g,y:y,r:r,total:CONFIG.checkup.length}},
+  getPrompts:function(){return JSON.parse(JSON.stringify(CONFIG.prompts))},
+  getState:function(){return JSON.parse(JSON.stringify(STATE))},
+  getReport:function(){return $('#reportText').value}
+};
+
+renderNav();renderAllPanels();
+})();
+</script>
+<footer id="lige-footer"><b>跨境长安李哥</b> · CROSS-BORDER · 今天就分享到这里，希望内容对你有帮助。跨境之路，咱们同行，一起加油。</footer>
+</body>
+</html>
