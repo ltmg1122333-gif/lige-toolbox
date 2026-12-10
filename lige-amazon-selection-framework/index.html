@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>跨境长安李哥 · 亚马逊选品判断框架（学习分享讲义）</title>
+<meta name="description" content="跨境长安李哥学习分享：亚马逊选品判断框架——九宫格差评挖矿、竞品三层次、场景动作链、Top30 属性统计与四种定位策略，含别照搬红线与 6 条口播骨架。">
+<meta name="author" content="跨境长安李哥">
+<style>
+:root{--black:#0a0a0a;--ink:#191919;--sub:#5c5c5c;--faint:#8a8a8a;--line:#e7e2da;--bg:#f5f3ef;--card:#fff;--orange:#ff7a00;--orange-d:#c24e00;--orange-soft:#fff1e2;--radius:16px;--shadow:0 1px 2px rgba(20,12,0,.05),0 10px 28px rgba(20,12,0,.06)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--orange-d)}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid rgba(255,122,0,.55);outline-offset:2px;border-radius:8px}
+/* ===== 抬头（以 09 为标准，按产品版心对齐） ===== */
+.site-head{background:radial-gradient(720px 300px at 88% -80px,rgba(255,122,0,.34),transparent 62%),linear-gradient(102deg,#050505 52%,#181008 82%,#2e1a04);color:#fff}
+.head-in{max-width:var(--head-w);margin:0 auto;padding:24px 28px 18px;display:grid;grid-template-columns:1fr auto;gap:6px 28px;align-items:end}
+.head-en{color:var(--orange);font-size:11px;font-weight:800;letter-spacing:.42em}
+.head-brand{font-size:clamp(28px,3.4vw,38px);font-weight:900;line-height:1.18;letter-spacing:.02em;margin:3px 0 2px}
+.head-brand b{color:var(--orange)}
+.head-sub{color:#d9d4cc;font-size:13.5px;letter-spacing:.14em}
+.head-side{text-align:right;padding-bottom:2px}
+.head-side-n{font-size:26px;font-weight:900;color:var(--orange);line-height:1.15;font-variant-numeric:tabular-nums}
+.head-side-l{color:#bdb6aa;font-size:12px;letter-spacing:.1em;margin-top:2px}
+.head-line{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:12px}
+.head-line i{display:block;width:72px;height:3px;border-radius:2px;background:var(--orange)}
+.head-line em{display:block;width:9px;height:9px;background:var(--orange);transform:rotate(45deg);flex:none}
+.head-line s{display:block;height:1px;background:rgba(255,255,255,.28);flex:1;text-decoration:none}
+.site-foot{background:var(--black);color:#eee;border-top:3px solid var(--orange)}
+.foot-in{max-width:1180px;margin:0 auto;padding:26px 28px;text-align:center}
+.foot-in b{color:var(--orange);font-size:17px;letter-spacing:.06em}
+.foot-in span{display:block;color:#9a958c;font-size:10.5px;letter-spacing:.42em;margin:4px 0 8px}
+.foot-in p{margin:0;color:#cfc9bf;font-size:13.5px}
+@media(max-width:640px){.head-in{padding:18px 18px 14px;grid-template-columns:1fr}.head-side{display:none}.head-en{letter-spacing:.26em}.head-sub{letter-spacing:.06em}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* 幻灯产品：抬头收成一条窄黑栏，幻灯占满剩余高度，不割裂 */
+body{height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#111}
+.site-head{flex:none}
+.head-in{max-width:none;padding:13px 34px 11px;align-items:center}
+.head-brand{font-size:24px;margin:1px 0 0;display:inline-block}
+.head-en{display:inline-block;margin-right:16px;vertical-align:3px}
+.head-sub{display:inline-block;margin-left:16px}
+.head-side-n{font-size:19px}
+.head-side-l{font-size:11px}
+.head-line{margin-top:9px}
+#deck{position:relative;flex:1;min-height:0}
+.slide{position:absolute;inset:0;display:none;background:linear-gradient(180deg,#fdfcfa,#f5f3ef);padding:4.6vh 6vw 9vh;flex-direction:column;justify-content:flex-start;overflow-y:auto}
+.slide.on{display:flex}
+.slide.cover{justify-content:center;color:#fff;background:radial-gradient(900px 520px at 85% -10%,rgba(255,122,0,.38),transparent 60%),linear-gradient(128deg,#050505 45%,#1c1106 85%,#331c04)}
+.kicker{font-size:14px;letter-spacing:.28em;color:var(--orange-d);font-weight:800;margin-bottom:13px}
+.cover .kicker{color:var(--orange)}
+h1{font-size:clamp(34px,5.4vw,76px);line-height:1.16;font-weight:900;letter-spacing:.01em;margin:0}
+h1 .hl{color:var(--orange)}
+h2{font-size:clamp(25px,3.1vw,42px);line-height:1.28;font-weight:900;margin:0 0 10px}
+.cover .lead{font-size:clamp(16px,1.9vw,24px);color:#e6ded2;margin-top:24px;line-height:1.75}
+.cover .tag{display:inline-block;align-self:flex-start;margin-top:36px;padding:11px 22px;border:1.5px solid rgba(255,122,0,.65);border-radius:99px;font-size:15px;font-weight:700;color:#ffd9ae;background:rgba(255,122,0,.1)}
+.sub{font-size:clamp(14.5px,1.55vw,19px);color:var(--sub);margin:0 0 26px;line-height:1.65}
+.on .anim{opacity:0;transform:translateY(16px);animation:rise .5s cubic-bezier(.2,.7,.3,1) forwards}
+.on .anim.d1{animation-delay:.06s}.on .anim.d2{animation-delay:.14s}.on .anim.d3{animation-delay:.22s}
+.on .anim.d4{animation-delay:.30s}.on .anim.d5{animation-delay:.38s}.on .anim.d6{animation-delay:.46s}
+@keyframes rise{to{opacity:1;transform:none}}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--black);border-radius:16px;padding:21px 23px;box-shadow:var(--shadow)}
+.card h3{font-size:clamp(16.5px,1.65vw,21px);font-weight:900;margin:0 0 10px;display:flex;align-items:center;gap:11px}
+.card p,.card li{font-size:clamp(13.5px,1.32vw,17px);color:#3d3a35;line-height:1.72;margin:0}
+.num{display:inline-flex;align-items:center;justify-content:center;width:31px;height:31px;border-radius:50%;font-size:15px;font-weight:900;color:#fff;flex:none;background:var(--black)}
+.n-green{background:#1d7a52}.n-amber{background:var(--orange);color:#1a0e00}.n-blue{background:#2f6db8}.n-red{background:#b23b3b}
+.pill{display:inline-block;padding:3px 13px;border-radius:99px;font-size:13px;font-weight:800;white-space:nowrap}
+.p-green{background:#e7f4ec;color:#14603f}.p-amber{background:var(--orange-soft);color:var(--orange-d)}
+.p-red{background:#fbeaea;color:#9c2b2b}.p-blue{background:#eaf2fb;color:#245a94}
+.quote{margin-top:auto;padding:17px 24px;border-left:5px solid var(--orange);background:var(--orange-soft);border-radius:0 14px 14px 0;font-size:clamp(15.5px,1.8vw,23px);font-weight:800;color:#4a2c08;line-height:1.55}
+.note{font-size:14px;color:var(--sub);margin-top:15px;line-height:1.7}
+.flow{display:flex;align-items:stretch;gap:12px;flex-wrap:wrap}
+.flow .step{flex:1;min-width:160px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--orange);border-radius:15px;padding:19px;box-shadow:var(--shadow)}
+.flow .step .t{font-weight:900;font-size:17.5px;margin-bottom:8px}
+.flow .step .d{font-size:14.5px;color:var(--sub);line-height:1.65}
+.arrow{align-self:center;font-size:25px;color:var(--orange);font-weight:900}
+.nine{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;max-width:900px;margin:0 auto;width:100%}
+.nine .cell{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;text-align:center;min-height:102px;display:flex;flex-direction:column;justify-content:center}
+.nine .cell .h{font-weight:900;font-size:17.5px;margin-bottom:6px}
+.nine .cell .d{font-size:13.5px;color:var(--sub);line-height:1.55}
+.nine .cell.core{background:linear-gradient(140deg,#1a1a1a,#000);color:#fff;border:none}
+.nine .cell.core .h{color:var(--orange);font-size:21px}.nine .cell.core .d{color:#ddd6ca}
+.nine .cell.hot{background:var(--orange-soft);border-color:var(--orange);box-shadow:0 0 0 2px var(--orange) inset}
+.layer{display:flex;align-items:center;gap:20px;padding:17px 22px;border-radius:15px;border:1px solid var(--line);border-left:5px solid var(--black);background:#fff;margin-bottom:13px;box-shadow:var(--shadow)}
+.layer .badge{width:112px;flex:none;font-weight:900;font-size:18px}
+.layer .desc{font-size:15.5px;color:#3d3a35;line-height:1.65}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:clamp(13px,1.28vw,16.5px);background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:var(--shadow)}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.55}
+tr:last-child td{border-bottom:none}
+th{background:var(--black);color:#fff;font-weight:800}
+tbody tr:hover td{background:#fffaf3}
+td.k{font-weight:900;white-space:nowrap}
+.tpl{display:flex;flex-direction:column;gap:11px}
+.tpl .row{display:flex;gap:13px;align-items:flex-start;font-size:14.5px;line-height:1.6}
+.tpl .row .lab{flex:none;width:44px;font-weight:900;color:var(--orange-d);background:var(--orange-soft);border-radius:8px;text-align:center;padding:2px 0;font-size:13px}
+.tpl .row .txt{color:#3d3a35}
+.foot{position:absolute;left:6vw;right:6vw;bottom:3vh;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:13px;color:var(--faint);pointer-events:none}
+.bar{height:5px;background:#e9e3d8;border-radius:5px;flex:1;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),#ffb25e);width:0;transition:width .35s}
+#pg{font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums}
+.nav{position:absolute;right:26px;bottom:6.4vh;display:flex;gap:9px;z-index:20}
+.nav button{background:var(--black);color:#fff;border:1.5px solid rgba(255,122,0,.55);border-radius:50%;width:46px;height:46px;font-size:22px;line-height:1;transition:background .15s,transform .15s}
+.nav button:hover{background:var(--orange);color:#1a0e00;transform:translateY(-1px)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+ul.clean{list-style:none;margin:0;padding:0}
+ul.clean li{padding:6px 0 6px 26px;position:relative}
+ul.clean li:before{content:"";position:absolute;left:4px;top:15px;width:8px;height:8px;border-radius:2px;background:var(--orange);transform:rotate(45deg)}
+@media(max-width:900px){.g3,.g4{grid-template-columns:1fr 1fr}.head-sub{display:none}}
+@media(max-width:640px){.head-in{padding:11px 18px 9px}.head-en{display:none}.head-brand{font-size:20px}.head-side{display:block}.head-side-n{font-size:15px}.slide{padding:26px 20px 96px}.g2,.g3,.g4,.two{grid-template-columns:1fr}.nine{gap:8px}.nine .cell{min-height:84px;padding:10px 6px}.layer{flex-direction:column;align-items:flex-start;gap:6px}table{display:block;overflow-x:auto}.foot{left:20px;right:20px}#ttl{display:none}.nav{right:16px;bottom:52px}.arrow{transform:rotate(90deg);margin:0 auto}}
+</style>
+
+
+</head>
+<body><header class="site-head"><div class="head-in" style="--head-w:100%">
+<div class="head-main"><span class="head-en">PRODUCT SELECTION FRAMEWORK</span><span class="head-brand">跨境长安<b>李哥</b></span><span class="head-sub">亚马逊选品判断框架 · 学习分享讲义</span></div>
+<div class="head-side"><div class="head-side-n">12 页</div><div class="head-side-l">← → 或滑动翻页</div></div>
+<div class="head-line" aria-hidden="true"><i></i><em></em><s></s></div></div></header>
+<div id="deck">
+
+  <!-- 1 封面 -->
+  <section class="slide cover on">
+    <div class="kicker anim d1">跨境学习分享 · 先判断，再算钱</div>
+    <h1 class="anim d2">亚马逊选品<br><span class="hl">判断框架</span></h1>
+    <div class="lead anim d3">不从「什么好卖」出发 —— 那是结果，人人看得见，必然内卷。<br>而从「用户为什么买 / 在骂什么 / 没被满足的动作」出发。</div>
+    <div class="tag anim d4">5 个方法细讲 · 5 条红线别照搬 · 6 条口播骨架</div>
+  </section>
+
+  <!-- 2 核心逻辑 -->
+  <section class="slide">
+    <div class="kicker anim d1">01 · 整套体系的一句话</div>
+    <h2 class="anim d2">先判断「值不值得做」，再谈「怎么算钱」</h2>
+    <p class="sub anim d3">很多核算表只算钱，不算「品」——这套框架补的正是判断层。</p>
+    <div class="grid g3 anim d4" style="margin-top:8px">
+      <div class="card"><h3><span class="num n-green">1</span>找早期品</h3><p>看刚冒头的新品、看产业带的新模具、看悄悄卖的品——不等它烂大街。</p></div>
+      <div class="card"><h3><span class="num n-blue">2</span>验证需求</h3><p>扒差评、看动作链、抄 Top30 属性——用消费者的钱投票，不靠猜。</p></div>
+      <div class="card"><h3><span class="num n-amber">3</span>小成本跑</h3><p>先跑数据、探底价、有量再压成本；用核算表算利润，一票否决负毛利。</p></div>
+    </div>
+    <div class="quote anim d5">「你现在选品是靠猜，还是靠测？」</div>
+  </section>
+
+  <!-- 3 全景 -->
+  <section class="slide">
+    <div class="kicker anim d1">02 · 16 个要点归成 4 组</div>
+    <h2 class="anim d2">一张图记住整套框架</h2>
+    <div class="grid g2 anim d3" style="margin-top:8px">
+      <div class="card"><h3><span class="num n-green">A</span>找什么品</h3><p>不可能滞销法 · 增长类目优先 · 产业带早期品 · 拼脑子差异化</p></div>
+      <div class="card"><h3><span class="num n-blue">B</span>怎么验证</h3><p>九宫格挖差评 · 场景动作链 · Top30 属性统计 · 竞品三层次 · 主图心理</p></div>
+      <div class="card"><h3><span class="num n-amber">C</span>怎么切入</h3><p>四种定位策略 · 成本底价先探后跑 · 加购率淘金（阈值要改）</p></div>
+      <div class="card"><h3><span class="num n-red">D</span>别照搬</h3><p>广告5-8% · 核心词只能一个 · 达人免费流量 · 本土店/执照入驻</p></div>
+    </div>
+    <p class="note anim d4">A/B/C 是思维框架，跨平台通用；D 是东南亚平台参数，套到亚马逊欧美日站会出错。</p>
+  </section>
+
+  <!-- 4 九宫格 -->
+  <section class="slide">
+    <div class="kicker anim d1">03 · 可直接用</div>
+    <h2 class="anim d2">九宫格差评挖矿</h2>
+    <p class="sub anim d2">扒 10 个竞品全部差评 → 一条条填格 → 挨骂最多的那格就是改良点</p>
+    <div class="nine anim d3">
+      <div class="cell"><div class="h">价格</div><div class="d">比竞品贵一点点</div></div>
+      <div class="cell hot"><div class="h">尺寸</div><div class="d">开口太小猫进不去</div></div>
+      <div class="cell hot"><div class="h">材质</div><div class="d">太闷不透气</div></div>
+      <div class="cell"><div class="h">外观</div><div class="d">配色老气不上镜</div></div>
+      <div class="cell core"><div class="h">产品</div><div class="d">宠物外出背包<br>原案例月销约 5–6 千</div></div>
+      <div class="cell hot"><div class="h">功能</div><div class="d">背带太勒肩</div></div>
+      <div class="cell"><div class="h">售后</div><div class="d">坏了没配件</div></div>
+      <div class="cell"><div class="h">便携</div><div class="d">收纳占空间</div></div>
+      <div class="cell"><div class="h">安全</div><div class="d">拉链容易卡</div></div>
+    </div>
+    <p class="note anim d4">橙框 = 原案例里挨骂最多的三格。关键：不用开模，去 1688 找「已经解决这问题」的成品上架。</p>
+    <div class="quote anim d5">「哪一格骂得最多，钱就在哪一格。」</div>
+  </section>
+
+  <!-- 5 三层次 -->
+  <section class="slide">
+    <div class="kicker anim d1">04 · 可直接用</div>
+    <h2 class="anim d2">竞品三层次分析</h2>
+    <p class="sub anim d2">看到品卖得好就降价、改图、送小东西 —— 永远慢一拍。真正机会藏在三层里。</p>
+    <div class="anim d3" style="margin-top:6px">
+      <div class="layer"><div class="badge p-blue pill">物理层</div><div class="desc">产品本身怎么样 —— 材质、结构、功能、规格。</div></div>
+      <div class="layer"><div class="badge p-green pill">交互层</div><div class="desc">用户从搜索、下单到回家使用，哪一步会遇到麻烦？</div></div>
+      <div class="layer"><div class="badge p-amber pill">心理层</div><div class="desc">用户为什么需要它、为什么愿意为它掏钱？—— 美甲女友怕弄坏指甲、大爷手关节不便、服务员一天重复几十次。</div></div>
+    </div>
+    <div class="quote anim d4">「有需求，和愿不愿意掏钱，是两回事。」</div>
+    <p class="note anim d5">用法：把三层拆成指令发给 AI，列出来，找 3-5 个竞品对着填。</p>
+  </section>
+
+  <!-- 6 动作链 -->
+  <section class="slide">
+    <div class="kicker anim d1">05 · 可直接用</div>
+    <h2 class="anim d2">场景动作链选品</h2>
+    <p class="sub anim d2">工具只告诉你「什么在卖」，不告诉你「没被满足的动作」—— 那才是悄悄卖的品。</p>
+    <div class="flow anim d3" style="margin-top:10px">
+      <div class="step"><div class="t">① 让 AI 列动作</div><div class="d">一个钓鱼人从出门→下杆→收装备回家，每个环节需要什么、担心什么，全列出来。</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="t">② 抓关键动作词</div><div class="d">中鱼后要把鱼「取」下来 —— 抓住「取」这个动作，不要 AI 给你的品名。</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="t">③ 拿动作词去搜</div><div class="d">搜「取鱼」→ 冒出抓鱼毛巾、防刺手套……工具不收录的细分需求全出来了。</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="t">④ 海外验证</div><div class="d">海外购物 APP 图搜同款，有 1–2 家在卖、有量有利就上；没人卖，也可能说明需求还没被验证，先小成本测。</div></div>
+    </div>
+    <div class="quote anim d4">「靠脑袋想，只能想出你见过的；真正好的品都是悄悄卖的。」</div>
+  </section>
+
+  <!-- 7 Top30 -->
+  <section class="slide">
+    <div class="kicker anim d1">06 · 可直接用</div>
+    <h2 class="anim d2">Top30 属性统计：不问什么能卖，只问什么在卖</h2>
+    <div class="flow anim d3" style="margin-top:14px">
+      <div class="step"><div class="t">① 建表头</div><div class="d">1688 搜品类，把左侧的款式/功能/材质维度 + 价格，直接做成表头。</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="t">② 抄 Top30</div><div class="d">把类目卖得好的 Top30 一个个点开，抄作业填进去。</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="t">③ 抬头看规律</div><div class="d">填完 30 条看规律（原案例示例）：80% 是渔夫帽、80% 带防晒透气、价格带也集中——数字要按自己类目重算。</div></div>
+    </div>
+    <div class="quote anim d4">「这不是你猜的，是消费者用钱投票投出来的答案。」</div>
+    <p class="note anim d5">亚马逊版：把 Top30 换成类目 Bestseller 的款式/功能/材质/价格分布统计。</p>
+  </section>
+
+  <!-- 8 四种定位 -->
+  <section class="slide">
+    <div class="kicker anim d1">07 · 可直接用</div>
+    <h2 class="anim d2">四种定位策略：不要研究同行</h2>
+    <div class="grid g4 anim d3" style="margin-top:10px">
+      <div class="card" style="border-top-color:#b23b3b"><h3>对抗</h3><p>看别人卖得好就降价，少挣甚至不挣也要卖。</p><p><span class="pill p-red">活不长</span></p></div>
+      <div class="card" style="border-top-color:#b23b3b"><h3>并列</h3><p>不降价，加大一号、多出几个颜色。</p><p><span class="pill p-red">活不长</span></p></div>
+      <div class="card" style="border-top-color:#1d7a52"><h3>重新定位</h3><p>下面开口加小碗，卖给养猫的当宠物饮水机。</p><p><span class="pill p-green">活路</span></p></div>
+      <div class="card" style="border-top-color:#1d7a52"><h3>填补</h3><p>下面加软管分出去，卖给「出远门家里花没人浇」。</p><p><span class="pill p-green">活路</span></p></div>
+    </div>
+    <div class="quote anim d4">「盯着同行，你大概就只能走到并列和对抗 —— 那往往就是内卷的开始。」</div>
+  </section>
+
+  <!-- 9 适配红线 -->
+  <section class="slide">
+    <div class="kicker anim d1">08 · 亚马逊适配红线</div>
+    <h2 class="anim d2">这些别照搬 —— 平台机制不同</h2>
+    <table class="anim d3">
+      <tr><th class="k">方法 / 参数</th><th>原出处（Shopee / TikTok 东南亚）</th><th>亚马逊欧美日站</th></tr>
+      <tr><td class="k">加购率 13% 阈值</td><td>判「有潜力、临门一脚」</td><td><span class="pill p-amber">要改</span> 看 CVR、购物车添加率，阈值不同</td></tr>
+      <tr><td class="k">广告占销售额 5-8%</td><td>东南亚低客单逻辑</td><td><span class="pill p-amber">要改</span> ACOS 受类目影响，家居等中客单类目另算</td></tr>
+      <tr><td class="k">核心关键词只能一个</td><td>Shopee/TK 规则</td><td><span class="pill p-red">别照搬</span> 亚马逊标题可合理布局多个相关词</td></tr>
+      <tr><td class="k">达人视频免费流量</td><td>靠达人带货起量</td><td><span class="pill p-amber">要改</span> 靠 Listing 权重 + 站内广告 + 评论</td></tr>
+      <tr><td class="k">本土店 / 个人执照入驻</td><td>纯东南亚入驻知识</td><td><span class="pill p-red">无关</span> 与亚马逊运营没有关系</td></tr>
+    </table>
+    <div class="quote anim d4">当「选品判断的思维框架」用，别当「亚马逊操作手册」用。</div>
+  </section>
+
+  <!-- 10 口播骨架 1-3 -->
+  <section class="slide">
+    <div class="kicker anim d1">09 · 口播骨架（1/2）</div>
+    <h2 class="anim d2">6 条口播 · 只给骨架，按自己的习惯自然说</h2>
+    <div class="grid g3 anim d3" style="margin-top:8px">
+      <div class="card"><h3><span class="num n-green">1</span>不可能滞销</h3>
+        <div class="tpl">
+          <div class="row"><div class="lab">钩子</div><div class="txt">一个店顶我三个，差别不在技术货源，在选品逻辑</div></div>
+          <div class="row"><div class="lab">层1</div><div class="txt">什么叫所谓「不可能滞销」：刚需、高复购（猫抓板）</div></div>
+          <div class="row"><div class="lab">层2</div><div class="txt">前端引流后端赚：单品5个点没关系，猫窝才赚</div></div>
+          <div class="row"><div class="lab">收尾</div><div class="txt">你的品是在猜，还是在测？</div></div>
+        </div>
+      </div>
+      <div class="card"><h3><span class="num n-green">2</span>九宫格挖差评</h3>
+        <div class="tpl">
+          <div class="row"><div class="lab">钩子</div><div class="txt">人家月销五六千还更便宜，你怎么打？</div></div>
+          <div class="row"><div class="lab">层1</div><div class="txt">画九宫格，产品放中间，八格填维度</div></div>
+          <div class="row"><div class="lab">层2</div><div class="txt">扒10个竞品差评，一条条填进格</div></div>
+          <div class="row"><div class="lab">层3</div><div class="txt">不用开模，1688找已解决该问题的成品</div></div>
+        </div>
+      </div>
+      <div class="card"><h3><span class="num n-green">3</span>竞品三层次</h3>
+        <div class="tpl">
+          <div class="row"><div class="lab">钩子</div><div class="txt">看到卖得好就降价改图，你永远慢一拍</div></div>
+          <div class="row"><div class="lab">层1</div><div class="txt">物理层：产品本身怎么样</div></div>
+          <div class="row"><div class="lab">层2</div><div class="txt">交互层：从搜索到使用哪里麻烦</div></div>
+          <div class="row"><div class="lab">层3</div><div class="txt">心理层：为什么买、为什么愿掏钱</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 口播骨架 4-6 -->
+  <section class="slide">
+    <div class="kicker anim d1">10 · 口播骨架（2/2）</div>
+    <h2 class="anim d2">6 条口播 · 拍完就是你的学习闭环</h2>
+    <div class="grid g3 anim d3" style="margin-top:8px">
+      <div class="card"><h3><span class="num n-blue">4</span>场景动作链</h3>
+        <div class="tpl">
+          <div class="row"><div class="lab">钩子</div><div class="txt">好品都是悄悄卖的，热搜词根本不收录</div></div>
+          <div class="row"><div class="lab">层1</div><div class="txt">让AI列用户全流程动作</div></div>
+          <div class="row"><div class="lab">层2</div><div class="txt">抓关键动作词（「取」鱼）</div></div>
+          <div class="row"><div class="lab">层3</div><div class="txt">拿词去搜 + 海外图搜验证</div></div>
+        </div>
+      </div>
+      <div class="card"><h3><span class="num n-blue">5</span>Top30 统计</h3>
+        <div class="tpl">
+          <div class="row"><div class="lab">钩子</div><div class="txt">10个品跑出7个，只换了一个问题</div></div>
+          <div class="row"><div class="lab">层1</div><div class="txt">把款式/功能/材质/价格建成表头</div></div>
+          <div class="row"><div class="lab">层2</div><div class="txt">抄 Top30，一个个填</div></div>
+          <div class="row"><div class="lab">层3</div><div class="txt">抬头看：钱投票出来的规律</div></div>
+        </div>
+      </div>
+      <div class="card"><h3><span class="num n-blue">6</span>别研究同行</h3>
+        <div class="tpl">
+          <div class="row"><div class="lab">钩子</div><div class="txt">工厂老板一句话：不要研究同行</div></div>
+          <div class="row"><div class="lab">层1</div><div class="txt">对抗、并列 = 内卷死路</div></div>
+          <div class="row"><div class="lab">层2</div><div class="txt">重新定位、填补 = 活路</div></div>
+          <div class="row"><div class="lab">金句</div><div class="txt">盯着同行，只能走到对抗和并列</div></div>
+        </div>
+      </div>
+    </div>
+    <p class="note anim d4">口播只给分层骨架、不写逐字稿 —— 自然说出来才有流量，真实感受只有自己能讲。</p>
+  </section>
+
+  <!-- 12 结尾 -->
+  <section class="slide cover">
+    <div class="kicker anim d1">收尾</div>
+    <h1 class="anim d2">学到 → 输出 → 再学</h1>
+    <div class="lead anim d3">把方法做成讲义是「学明白」，<br>拍成 6 条口播是「讲清楚」—— 讲得出来，才算真学会。</div>
+    <div class="tag anim d4">跨境长安李哥 · @长安北归人</div>
+  </section>
+
+  <div class="foot"><span id="ttl">跨境长安李哥 · 亚马逊选品判断框架</span><span class="bar"><i id="bar"></i></span><span id="pg">1 / 12</span></div>
+  <div class="nav"><button onclick="go(-1)" aria-label="上一页">‹</button><button onclick="go(1)" aria-label="下一页">›</button></div>
+</div>
+<script>
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var i=0;
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,k){
+      s.classList.remove('on');
+      if(k===i){ void s.offsetWidth; s.classList.add('on'); }
+    });
+    document.getElementById('pg').textContent=(i+1)+' / '+slides.length;
+    document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';
+  }
+  function go(d){ show(i+d); }
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(1);}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1);}
+    if(e.key==='Home'){show(0);} if(e.key==='End'){show(slides.length-1);}
+  });
+  var x0=null;
+  document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;});
+  document.addEventListener('touchend',function(e){ if(x0!==null){var dx=e.changedTouches[0].clientX-x0; if(dx<-40)go(1); if(dx>40)go(-1); x0=null;} });
+  show(0);
+</script>
+
+
+</body>
+</html>
