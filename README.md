@@ -8,19 +8,19 @@
 
 | # | 工具 | 一句话说明 | 在线使用 |
 |---|---|---|---|
-| 1 | [亚马逊利润速算](lige-amazon-profit-calculator/) | FBA/FBM 利润、佣金、广告保本一页算清。 | [打开使用](https://ltmg1122333-gif.github.io/lige-toolbox/lige-amazon-profit-calculator/) |
-| 2 | [沃尔玛利润速算](lige-walmart-profit-calculator/) | WFS 履约费、佣金、利润一页算清。 | [打开使用](https://ltmg1122333-gif.github.io/lige-toolbox/lige-walmart-profit-calculator/) |
-| 3 | [亚马逊选品工作台 · 粉丝模板](lige-amazon-selection-workbench/) | 选品判断、市场体检、利润核算工作台。 | [打开使用](https://ltmg1122333-gif.github.io/lige-toolbox/lige-amazon-selection-workbench/) |
-| 4 | [亚马逊选品工作台 · 粉丝体验版](lige-amazon-selection-workbench-lite/) | 选品工作台体验版。 | [打开使用](https://ltmg1122333-gif.github.io/lige-toolbox/lige-amazon-selection-workbench-lite/) |
-| 5 | [全业务工作台 v4](lige-full-business-workbench/) | 亚马逊 + 沃尔玛 + 自媒体全业务工作台。 | [打开使用](https://ltmg1122333-gif.github.io/lige-toolbox/lige-full-business-workbench/) |
-| 6 | [卖家精灵 Jenny老师课程清单](lige-sellersprite-jenny-courses/) | 54 节课程清单，可搜索筛选。 | [打开使用](https://ltmg1122333-gif.github.io/lige-toolbox/lige-sellersprite-jenny-courses/) |
-| 7 | [卖家精灵直播课](lige-sellersprite-live-courses/) | 60 位讲师直播课清单。 | [打开使用](https://ltmg1122333-gif.github.io/lige-toolbox/lige-sellersprite-live-courses/) |
-| 8 | [亚马逊选品判断框架](lige-amazon-selection-framework/) | 选品判断思维框架讲义。 | [打开使用](https://ltmg1122333-gif.github.io/lige-toolbox/lige-amazon-selection-framework/) |
-| 9 | [GitHub Skill 仓库](lige-github-skill-library/) | 334 个 Skill 工具导航与筛选。 | [打开使用](https://ltmg1122333-gif.github.io/lige-toolbox/lige-github-skill-library/) |
-| 10 | [全球跨境平台流量查询](lige-global-platform-traffic/) | 21 个跨境平台月访问量查询。 | [打开使用](https://ltmg1122333-gif.github.io/lige-toolbox/lige-global-platform-traffic/) |
-| 11 | [全域智选 ERP](lige-erp-ui/) | Ozon ERP 界面演示（示例数据）。 | [打开使用](https://ltmg1122333-gif.github.io/lige-toolbox/lige-erp-ui/) |
-| 12 | [Ozon 选品定价学习课件](lige-ozon-learning-courseware/) | 选品、定价、物流、运营速查学习课件。 | [打开使用](https://ltmg1122333-gif.github.io/lige-toolbox/lige-ozon-learning-courseware/) |
-| 13 | [18条选品方法](lige-18-selection-methods/) | Shopee/TikTok 博主选品理念整理，通用方法论。 | [打开使用](https://ltmg1122333-gif.github.io/lige-toolbox/lige-18-selection-methods/) |
+| 1 | [亚马逊利润速算](lige-amazon-profit-calculator/) `lige-amazon-profit-calculator` | FBA/FBM 利润、佣金、广告保本一页算清。 | [打开使用](https://ltmg1122333-gif.github.io/lige-toolbox/lige-amazon-profit-calculator/) |
+| 2 | [沃尔玛利润速算](lige-walmart-profit-calculator/) `lige-walmart-profit-calculator` | WFS 履约费、佣金、利润一页算清。 | [打开使用](https://ltmg1122333-gif.github.io/lige-toolbox/lige-walmart-profit-calculator/) |
+| 3 | [亚马逊选品工作台 · 粉丝模板](lige-amazon-selection-workbench/) `lige-amazon-selection-workbench` | 选品判断、市场体检、利润核算工作台。 | [打开使用](https://ltmg1122333-gif.github.io/lige-toolbox/lige-amazon-selection-workbench/) |
+| 4 | [亚马逊选品工作台 · 粉丝体验版](lige-amazon-selection-workbench-lite/) `lige-amazon-selection-workbench-lite` | 选品工作台体验版。 | [打开使用](https://ltmg1122333-gif.github.io/lige-toolbox/lige-amazon-selection-workbench-lite/) |
+| 5 | [全业务工作台 v4](lige-full-business-workbench/) `lige-full-business-workbench` | 亚马逊 + 沃尔玛 + 自媒体全业务工作台。 | [打开使用](https://ltmg1122333-gif.github.io/lige-toolbox/lige-full-business-workbench/) |
+| 6 | [卖家精灵 Jenny老师课程清单](lige-sellersprite-jenny-courses/) `lige-sellersprite-jenny-courses` | 54 节课程清单，可搜索筛选。 | [打开使用](https://ltmg1122333-gif.github.io/lige-toolbox/lige-sellersprite-jenny-courses/) |
+| 7 | [卖家精灵直播课](lige-sellersprite-live-courses/) `lige-sellersprite-live-courses` | 60 位讲师直播课清单。 | [打开使用](https://ltmg1122333-gif.github.io/lige-toolbox/lige-sellersprite-live-courses/) |
+| 8 | [亚马逊选品判断框架](lige-amazon-selection-framework/) `lige-amazon-selection-framework` | 选品判断思维框架讲义。 | [打开使用](https://ltmg1122333-gif.github.io/lige-toolbox/lige-amazon-selection-framework/) |
+| 9 | [GitHub Skill 仓库](lige-github-skill-library/) `lige-github-skill-library` | 334 个 Skill 工具导航与筛选。 | [打开使用](https://ltmg1122333-gif.github.io/lige-toolbox/lige-github-skill-library/) |
+| 10 | [全球跨境平台流量查询](lige-global-platform-traffic/) `lige-global-platform-traffic` | 21 个跨境平台月访问量查询。 | [打开使用](https://ltmg1122333-gif.github.io/lige-toolbox/lige-global-platform-traffic/) |
+| 11 | [全域智选 ERP](lige-erp-ui/) `lige-erp-ui` | Ozon ERP 界面演示（示例数据）。 | [打开使用](https://ltmg1122333-gif.github.io/lige-toolbox/lige-erp-ui/) |
+| 12 | [Ozon 选品定价学习课件](lige-ozon-learning-courseware/) `lige-ozon-learning-courseware` | 选品、定价、物流、运营速查学习课件。 | [打开使用](https://ltmg1122333-gif.github.io/lige-toolbox/lige-ozon-learning-courseware/) |
+| 13 | [18条选品方法](lige-18-selection-methods/) `lige-18-selection-methods` | Shopee/TikTok 博主选品理念整理，通用方法论。 | [打开使用](https://ltmg1122333-gif.github.io/lige-toolbox/lige-18-selection-methods/) |
 
 ---
 
